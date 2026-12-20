@@ -7,4 +7,4 @@ Maquette de concept (décembre 2026) d'une app iPad de révision pour les élèv
 
 Les données affichées sont fictives (élève « Léa »). La page « CGV et confidentialité » est un brouillon à faire valider par un juriste.
 
-Démo en ligne : https://<ton-compte>.github.io/plume-prototype/
+Démo en ligne : https://yrogui.github.io/plume-prototype/
