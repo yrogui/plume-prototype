@@ -745,7 +745,7 @@ const newSet=(bonus)=>{if(bonus)return[pickBonus()];
     const en=oth.filter(g=>g().s==='Anglais'),ia=oth.filter(g=>g().s!=='Anglais');c=PICK(en.length&&(!ia.length||dayNum()%3)?en:ia.length?ia:notMastered(maths))}
   else{const l=notMastered(oth);[a,b]=two(l);c=PICK(l)}
   return[a(),b(),c()]};
-let bonusMode=false,freeRun=false;
+let bonusMode=false,freeRun=false,practice=false;
 let set,cur=0,tries=0,hintsUsed=0,lastHints=[],done=false;
 if(S.run&&S.run.d===today()&&Array.isArray(S.run.set)&&S.run.set.length===3){set=S.run.set;cur=S.run.cur||0;if(S.run.doneIdx===cur){if(cur<2){cur++;S.run.cur=cur;S.run.tries=0;S.run.hints=0}else{set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0}}}}else{set=newSet();S.run={d:today(),set,cur:0,ok:0}}
 const advanceIfDone=()=>{if(bonusMode||!S.run||S.run.doneIdx!==cur||S.run.set!==set)return false;if(cur<set.length-1){cur++;S.run.cur=cur;S.run.tries=0;S.run.hints=0}else{set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0}}renderEx();return true};
@@ -792,7 +792,7 @@ new MutationObserver(()=>typo(document.body)).observe(document.body,{childList:t
 /* ---------- Navigation ---------- */
 const VIEWS=['aujourdhui','cours','cahier','moi','parent','legal'];
 let lastView='';
-function route(){let h=location.hash.slice(1);if(h==='defi'&&!(S.doneToday[today()]||{}).cahier){h='cahier';history.replaceState(null,'','#cahier')}if(h==='defi'&&(S.doneToday[today()]||{}).bonus&&!bonusMode){h='aujourdhui';history.replaceState(null,'','#aujourdhui');setTimeout(()=>{$('sharedLine').textContent='Défi du jour déjà relevé : reviens demain pour un nouveau !'},0)}if(h==='defi'){h='cahier';if(!bonusMode){bonusMode=true;set=S.bonusDay===today()&&S.bonusQ?[S.bonusQ]:newSet(true);S.bonusDay=today();S.bonusQ=set[0];save();cur=0;renderEx()}}else if(h==='cahier'&&bonusMode){bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx()}else if(h==='cahier')advanceIfDone()
+function route(){let h=location.hash.slice(1);if(h==='defi'&&!(S.doneToday[today()]||{}).cahier){h='cahier';history.replaceState(null,'','#cahier')}if(h==='defi'&&(S.doneToday[today()]||{}).bonus&&!bonusMode){h='aujourdhui';history.replaceState(null,'','#aujourdhui');setTimeout(()=>{$('sharedLine').textContent='Défi du jour déjà relevé : reviens demain pour un nouveau !'},0)}if(h==='defi'){h='cahier';if(!bonusMode){bonusMode=true;set=S.bonusDay===today()&&S.bonusQ?[S.bonusQ]:newSet(true);S.bonusDay=today();S.bonusQ=set[0];save();cur=0;renderEx()}}else if(h==='cahier'&&bonusMode&&!practice){bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx()}else if(h==='cahier')advanceIfDone()
   const v=VIEWS.includes(h)?h:'aujourdhui';
   if(v!=='parent'&&v!=='legal'){$('parentLocked').hidden=false;$('parentOpen').hidden=true;$('vidParentCard').hidden=false}
   const changed=v!==lastView;
@@ -851,13 +851,13 @@ let subj='Maths',ficheAt=null;
 function renderCours(){
   $('subjects').innerHTML=Object.keys(SUBJECTS).map(k=>`<button type="button" class="chip" aria-pressed="${k===subj}" data-s="${k}">${k}</button>`).join('')+'<span class="chip soon" style="display:inline-flex;align-items:center">+ 3 matières bientôt : français, histoire-géo, sciences</span>';
   const F=SUBJECTS[subj],list=ficheList(subj),fday=ficheOfDay(subj),fi=ficheAt!==null&&list.find(x=>x.at===ficheAt)||fday;
-  $('fiche').innerHTML=fi.fiche;$('ficheDone').textContent=(S.doneToday[today()]||{}).cahier?'J\'ai relu : mission terminée !':'J\'ai relu, place aux exercices';
+  $('fiche').innerHTML=fi.fiche;$('ficheDone').textContent=subj!=='Maths'?`J'ai relu : 3 exercices ${subj==='Anglais'?'d\'anglais':'sur l\'IA'}`:(S.doneToday[today()]||{}).cahier?'J\'ai relu : mission terminée !':'J\'ai relu, place aux exercices';
   $('chapters').innerHTML=F.chapters.map((c,i)=>{const has=list.some(x=>x.at===i);return i===fi.at?`<li style="border-left:3px solid var(--blue);padding-left:10px"><b>${esc(c)}</b><span class="tag">${fi===fday?'fiche du jour':'fiche ouverte'}</span></li>`:has?`<li><span>${esc(c)}</span><button type="button" class="linkish" data-fa="${i}">Lire la fiche${i===fday.at?' du jour':''}</button></li>`:`<li><span>${esc(c)}</span><span class="muted">${SKILLS.includes(c)||/Have got|Present simple|Les nombres/.test(c)?'exercices dispo · fiche bientôt':'bientôt'}</span></li>`}).join('');
   $('aiExplain').classList.remove('show');
 }
 $('subjects').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;subj=b.dataset.s;ficheAt=null;renderCours()});
 $('chapters').addEventListener('click',e=>{const b=e.target.closest('[data-fa]');if(!b)return;ficheAt=+b.dataset.fa;renderCours();$('fiche').scrollIntoView({block:'start',behavior:'smooth'})});
-$('ficheDone').addEventListener('click',e=>{const d=today();const was=(S.doneToday[d]||{}).cahier;S.doneToday[d]={...(S.doneToday[d]||{}),fiche:true};save();if(was){e.preventDefault();location.hash='#aujourdhui'}});
+$('ficheDone').addEventListener('click',e=>{const d=today();const was=(S.doneToday[d]||{}).cahier;S.doneToday[d]={...(S.doneToday[d]||{}),fiche:true};save();if(subj!=='Maths'){const l=GEN.filter(g=>g().s===subj);const pick=[];const bag=[...l];for(let i=0;i<3;i++){if(!bag.length)bag.push(...l);pick.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0])}practice=true;bonusMode=true;set=pick.map(g=>g());cur=0;renderEx();return}if(was){e.preventDefault();location.hash='#aujourdhui'}});
 
 /* ---------- IA (capacité sample) ---------- */
 let sample=null,canImg=false,demoMode=true;
@@ -904,7 +904,7 @@ function snapshot(){ /* image recadrée, encre noire sur blanc : rien d'autre qu
 
 /* ---------- Cahier : déroulé ---------- */
 function renderEx(){const ex=set[cur];$('exTag').textContent=ex.s+' · '+ex.skill;$('exCount').textContent=`Exercice ${cur+1} sur ${set.length}`;
-  $('exQ').textContent=ex.q;$('exHelp').textContent=ex.help;$('exCount').textContent=bonusMode?'Défi bonus':(S.doneToday[today()]||{}).cahier?`Entraînement libre · ${cur+1} sur ${set.length}`:`Exercice ${cur+1} sur ${set.length}`;strokes=[];redraw();tries=0;hintsUsed=0;lastHints=[];$('typed').value='';
+  $('exQ').textContent=ex.q;$('exHelp').textContent=ex.help;$('exCount').textContent=bonusMode?(set[0].s==='Défi'?'Défi bonus':`Entraînement ${set[0].s==='Anglais'?'d\'anglais':set[0].s==='IA pour les jeunes'?'sur l\'IA':''} · ${cur+1} sur ${set.length}`):(S.doneToday[today()]||{}).cahier?`Entraînement libre · ${cur+1} sur ${set.length}`:`Exercice ${cur+1} sur ${set.length}`;strokes=[];redraw();tries=0;hintsUsed=0;lastHints=[];$('typed').value='';
   $('fb').className='feedback';$('fb').innerHTML='';done=false;$('typedBox').hidden=false;$('checkBtn').hidden=false;$('typed').disabled=false;$('typedBtn').disabled=false;renderHints();saveRun()}
 function hintAt(ex,i){return lastHints[i]?'Indice de l\'IA : '+lastHints[i]:(ex.h&&ex.h[i])||ex.help}
 function renderHints(){const ex=set[cur];[...$('hintDots').children].forEach((d,i)=>d.classList.toggle('on',i<hintsUsed));$('hintText').innerHTML=hintsUsed?'<ol>'+[...Array(Math.min(hintsUsed,2))].map((_,i)=>'<li>'+esc(hintAt(ex,i))+'</li>').join('')+'</ol>':'Aucun pour l\'instant.';const hb=$('hintBtn');hb.hidden=hintsUsed>=2||done;if(S.run&&!bonusMode){S.run.tries=tries;S.run.hints=hintsUsed;save()}}
@@ -933,7 +933,7 @@ function judge(ex,read,typed){
   const finish=()=>{done=true;$('typed').disabled=true;$('typedBtn').disabled=true;$('checkBtn').hidden=true;$('hintBtn').hidden=true;
     const isDefi=bonusMode&&ex.s==='Défi',firstBonus=isDefi&&!(S.doneToday[day]||{}).bonus;
     S.log.unshift({d:day,t:stamp,ex:ex.skill,ok,tries,h:hintsUsed,with:S.with||'En solo',a:String(read).slice(0,40),x:String(ex.show).slice(0,40)});S.log=S.log.slice(0,300);
-    const kind=isDefi?'défi':bonusMode?'vérif':freeRun?'libre':'mission';S.log[0].k=kind;
+    const kind=isDefi?'défi':practice?'libre':bonusMode?'vérif':freeRun?'libre':'mission';S.log[0].k=kind;
     if(kind==='libre'&&ok)S.tot.free=(S.tot.free||0)+1;
     if(kind==='mission'||firstBonus){if(ok){S.tot.ok++;if(tries===1&&!hintsUsed){S.tot.first++;S.tot.nohint++}else if(tries===1)S.tot.first++;else S.tot.persev++;if(ex.skill==='Be (présent)')S.tot.en=true;if(ex.s==='IA pour les jeunes')S.tot.ia=true;if(S.with&&S.with!=='En solo')S.tot.fam=true}}
     if(kind==='mission'){const b=S.agg[ex.skill]=S.agg[ex.skill]||{f:0,a:0,k:0,n:0};b.n++;!ok?b.k++:tries===1&&!hintsUsed?b.f++:b.a++}
@@ -960,7 +960,7 @@ function judge(ex,read,typed){
   if(tries<3&&ex.type==='fracIrr'){const m=String(read).match(/(\d+)\s*\/\s*(\d+)/g);if(m){const f=m[m.length-1].split('/').map(Number);if(f[1]&&f[0]*ex.ans[1]===f[1]*ex.ans[0])hint='Ta fraction est bien égale, mais on peut encore la simplifier. '+hint}}
   fb('ko',`${typed?echo:`<div class="muted" style="font-size:14px">${esc(ex.q)}</div><div><span class="muted">J'ai lu :</span> <span class="read">${esc(read)}</span> <button class="btn alt" type="button" id="misread" style="min-height:36px;padding:6px 12px;font-size:14px">Ce n'est pas ce que j'ai écrit</button></div>`}<b>${tries>=3?'On regarde ensemble.':'Pas encore.'}</b><div>${esc(hint)}</div>${tries>=3&&last?doneCard(valid):''}${tries>=3?`<div class="row"><button class="btn" type="button" id="nextBtn">${bonusMode?(ex.s==='Défi'?'Retour à ma journée':'Continuer'):!last?'Exercice suivant':valid||freeRun?'Voir ma journée':'3 nouveaux exercices'}</button>${!bonusMode&&GEN.some(g=>g().skill===ex.skill)?'<button class="btn alt" type="button" id="againBtn">Un exercice du même type</button>':''}</div>`:''}`);
   $('nextBtn')?.addEventListener('click',next);$('againBtn')?.addEventListener('click',()=>{const l=GEN.filter(g=>g().skill===ex.skill);bonusMode=true;set=[PICK(l)()];cur=0;renderEx();$('exCount').textContent='Pour vérifier · même type';scrollTo({top:0,behavior:'smooth'})});$('misread')?.addEventListener('click',()=>{tries--;$('typed').closest('details').open=true;$('typed').focus()});}
-function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMode&&set[0].s!=='Défi'){bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(S.run.doneIdx===cur){if(cur<2){cur++;S.run.cur=cur}else{set=newSet();cur=0;S.run={d,set,cur:0,ok:0}}}renderEx();if((S.doneToday[d]||{}).cahier&&cur===0&&S.run.ok===0)location.hash='#aujourdhui';else scrollTo({top:0,behavior:'smooth'});return}if(bonusMode){S.doneToday[d]={...(S.doneToday[d]||{}),bonus:true};save();bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx();location.hash='#aujourdhui';return}
+function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMode&&set[0].s!=='Défi'){if(cur<set.length-1){cur++;renderEx();scrollTo({top:0,behavior:'smooth'});return}const wasPr=practice;practice=false;bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(S.run.doneIdx===cur){if(cur<2){cur++;S.run.cur=cur}else{set=newSet();cur=0;S.run={d,set,cur:0,ok:0}}}renderEx();if(wasPr||(S.doneToday[d]||{}).cahier&&cur===0&&S.run.ok===0)location.hash='#aujourdhui';else scrollTo({top:0,behavior:'smooth'});return}if(bonusMode){S.doneToday[d]={...(S.doneToday[d]||{}),bonus:true};save();bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx();location.hash='#aujourdhui';return}
   if(cur<set.length-1){cur++;renderEx();scrollTo({top:0,behavior:'smooth'});$('exQ').focus({preventScroll:true});return}
   const valid=(S.doneToday[d]||{}).cahier;set=newSet();cur=0;S.run={d,set,cur:0,ok:0};renderEx();if(valid)location.hash='#aujourdhui';else{scrollTo({top:0,behavior:'smooth'});$('exQ').focus({preventScroll:true})}}
 $('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('checkBtn');b.disabled=true;fb('wait','Je lis ta copie…');
