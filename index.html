@@ -230,7 +230,29 @@ header.top{align-items:center}
 @media(max-width:600px){#sessionLog li{flex-direction:column;align-items:flex-start}#sessionLog .muted{white-space:normal!important}}
 #chapters li{gap:12px}#chapters .muted{text-align:right}#chapters li.nchap{display:block;padding:2px 0}#chapters .nch{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}#chapters .nch::-webkit-details-marker{display:none}#chapters .nch::before{content:'';flex:none;width:8px;height:8px;margin:0 4px 0 2px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .15s}#chapters details[open]>.nch::before{transform:rotate(45deg)}#chapters .ncht{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.3;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}#chapters .nchn{flex:none;font-size:13px;opacity:.8;white-space:nowrap}#chapters .nch:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}#chapters .notions{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:2px}@media (prefers-reduced-motion: reduce){#chapters .nch::before{transition:none}}#chapters .notions li{display:block;border:0;padding:0;margin:0;font-size:15px}#chapters .nrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:6px 8px 6px 12px;border:0;border-left:3px solid var(--line);border-radius:0 10px 10px 0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}#chapters button.nrow:hover{background:var(--blueBg)}#chapters button.nrow:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}#chapters .nrow .nt{flex:1;min-width:0;overflow-wrap:anywhere}#chapters .nrow .nl{flex:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}#chapters .nrow .nlu{flex:none;font-size:13px;font-weight:700;color:var(--ok);white-space:nowrap}#chapters .nrow.cur{border-left-color:var(--blue);background:var(--blueBg);cursor:default}#chapters .nrow .tag{flex:none;align-self:center}@media (max-width:600px){#chapters .nrow{padding:4px 6px 4px 10px;gap:6px}}#fiche:focus{outline:none}#fiche:focus-visible{outline:3px solid var(--blue);outline-offset:3px}#ficheLinkP{margin:12px 0 0}#ficheLink{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:48px;padding:10px 16px;border:2px solid var(--blue);border-radius:14px;background:none;color:var(--blue);font-weight:700;font-size:15px;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}#ficheLink svg{flex:none}#ficheLink:hover{background:var(--blueBg)}#ficheLink:focus-visible{outline:3px solid var(--blue);outline-offset:3px}#ficheBack{display:inline-flex;align-items:center;align-self:start;justify-self:start}
 input[type=checkbox]{accent-color:var(--blue)}
-#exTag{white-space:normal;max-width:100%;overflow-wrap:anywhere}</style>
+#exTag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.ctlb{display:grid;gap:8px;background:color-mix(in srgb,var(--heroInk) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--heroInk) 35%,transparent);border-radius:16px;padding:14px 16px}
+.ctlb .row{gap:8px}.ctlb .btn{min-height:44px}.ctlb .ctlh{font-size:17px;opacity:1!important}.ctlb .btn.ctlgo{background:var(--heroFill);color:#1b1b1b}
+html[data-pal=tournesol] .ctlb .btn.ctlgo{color:light-dark(#fff,#1b1b1b)}
+#ctlAddRow .btn{min-height:44px;width:100%}
+#ctlGate .card{max-width:560px;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+#ctlGate fieldset{border:0;padding:0;margin:0;min-inline-size:0}#ctlGate legend{font-weight:600;margin-bottom:6px;padding:0}
+#ctlGate input[type=radio],#ctlGate input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blue)}
+.ctlc{border:1.5px solid var(--line);border-radius:12px;padding:2px 10px;margin-bottom:6px}
+.ctlc>label{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-weight:500;overflow-wrap:anywhere}
+#ctlGate .ctln{margin:0 0 8px 32px}#ctlGate .ctln legend{font-weight:400;font-size:14px;color:var(--soft)}
+.ctln label{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-weight:400;overflow-wrap:anywhere}
+.ctlwarn{background:light-dark(#fff1e6,#3a2a1c);color:var(--ink);border-radius:12px;padding:10px 12px;margin-top:8px}
+#ctlPBody>p+p{margin-top:6px}#ctlPBody .row{margin-top:10px}#ctlPBody .btn{min-height:44px}
+#ctlGate .ctlfoot{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 16px;background:var(--paper);border-top:1px solid var(--line);z-index:1}
+#ctlGate .ctlfoot .err:empty{display:none}#ctlGate .ctlfoot .btn{min-height:48px}
+#ctlGate .note{margin:6px 0 0;text-align:left}
+.hero .btn.ctlsec{background:transparent!important;color:var(--heroInk)!important;border:2px solid color-mix(in srgb,var(--heroInk) 55%,transparent);box-shadow:none;font-size:16px;min-height:48px}
+#ctlPJump{display:none;width:100%;min-height:44px;margin:0 0 16px;text-align:left}
+@media(max-width:899px){#ctlPJump{display:block}}
+#ctlPNote .btn{min-height:44px;margin-left:8px}
+#ctlBox:focus{outline:3px solid var(--heroFill);outline-offset:3px}
+#ctlPBody .log li{font-size:14px}#ctlPBody .log .muted{text-align:left}</style>
 </head>
 <body>
 <div class="app">
@@ -258,8 +280,10 @@ input[type=checkbox]{accent-color:var(--blue)}
         <div class="bar" style="background:#4a63c4"><i id="goalBar" style="width:0%"></i></div>
         <p id="goalCount" style="margin-top:6px;font-size:14px"></p>
       </div>
+      <div class="ctlb" id="ctlBox" role="region" aria-label="Mon contrôle" tabindex="-1" hidden></div>
       <a class="btn hi" id="heroReward" href="#moi" hidden>Ta récompense t'attend : choisis-la</a>
       <a class="btn cta" id="cta" href="#cours">Commencer ma mission <small>15 min</small></a>
+      <div id="ctlAddRow"><button class="btn alt" type="button" id="ctlAdd">J'ai un contrôle</button></div>
       <div>
         <p style="font-weight:700;margin-bottom:8px">Avec qui révises-tu aujourd'hui ?</p>
         <div class="who" id="who"></div>
@@ -424,6 +448,7 @@ input[type=checkbox]{accent-color:var(--blue)}
   </div>
 <div id="parentOpen" hidden>
     <div class="row" style="justify-content:space-between;margin:16px 0"><h2 id="parentH" tabindex="-1">Votre espace parent</h2><button class="btn alt" type="button" id="lockBtn">Verrouiller</button></div>
+    <button class="btn alt" type="button" id="ctlPJump">Prochain contrôle</button>
     <div class="card" id="claimsCard" style="margin-bottom:16px"><h2>Demandes de votre enfant</h2><ul class="log" id="claims" style="margin-top:8px"></ul><p class="note">Les récompenses ne passent jamais par l'app : c'est vous qui les donnez, en vrai.</p><p class="note">L'IA lit l'écriture de votre enfant et propose des indices ; c'est le programme, pas l'IA, qui décide si une réponse est juste. Les copies ne servent jamais à entraîner une IA.</p></div>
     <div class="grid g2">
       <form class="card grid" id="goalForm" novalidate style="gap:14px;align-content:start;align-self:start">
@@ -447,6 +472,11 @@ input[type=checkbox]{accent-color:var(--blue)}
         <p class="note">Les accompagnants (l'autre parent, les grands-parents) reçoivent un accès « suivi » : ils voient la mission du jour et les progrès, sans modifier l'objectif.</p>
       </form>
       <div class="grid" style="align-content:start">
+        <div class="card" id="ctlPCard">
+          <h2 id="ctlPH" tabindex="-1">Prochain contrôle</h2>
+          <div id="ctlPBody" style="margin-top:8px"></div>
+          <p class="muted" id="ctlPNote" aria-live="polite" style="text-align:left;margin-top:6px"></p>
+        </div>
         <div class="card">
           <h2>Cette semaine</h2>
           <div class="week" id="weekParent" style="margin-top:12px"></div>
@@ -580,6 +610,19 @@ input[type=checkbox]{accent-color:var(--blue)}
     <button class="btn" type="submit">C'est parti</button>
   </form>
 </div>
+<div class="gate" id="ctlGate" role="dialog" aria-modal="true" aria-labelledby="ctlT">
+  <form class="card grid" id="ctlForm" novalidate style="gap:12px">
+    <h2 id="ctlT" tabindex="-1">Ton prochain contrôle</h2>
+    <p class="muted" id="ctlIntro" style="text-align:left"></p>
+    <fieldset><legend>Matière</legend><div class="checks" id="ctlSubj"></div><p class="ctlwarn" id="ctlPaused" hidden></p></fieldset>
+    <fieldset><legend>Quand ?</legend><div class="checks" id="ctlWhen"><label><input type="radio" name="ctlW" value="1"> <span>Demain</span></label><label><input type="radio" name="ctlW" value="2"> <span>Après-demain</span></label><label><input type="radio" name="ctlW" value="3"> <span>Dans 3 jours</span></label><label><input type="radio" name="ctlW" value="x"> <span>Autre date</span></label></div>
+      <div id="ctlOther" hidden style="margin-top:8px"><label for="ctlDate">Date du contrôle (dans 14 jours au plus)</label><input type="date" id="ctlDate" lang="fr" aria-describedby="ctlErr ctlWk"></div>
+      <p class="ctlwarn" id="ctlWk" aria-live="polite" hidden></p><p class="note" id="ctlHow" hidden></p></fieldset>
+    <fieldset><legend>Chapitres (1 à 4)</legend><div id="ctlCh"></div></fieldset>
+    <div class="row" id="ctlDelRow" hidden><button class="btn alt" type="button" id="ctlDel">Supprimer ce contrôle</button></div>
+    <div class="ctlfoot"><p class="err" id="ctlErr" aria-live="polite"></p><div class="row"><button class="btn" type="submit" id="ctlSave">Enregistrer</button><button class="btn alt" type="button" id="ctlCancel">Annuler</button></div></div>
+  </form>
+</div>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
   <form class="card grid" id="gateForm" style="gap:12px">
     <h2 id="gateT">Code parent</h2>
@@ -612,7 +655,7 @@ if(!S.agg){S.agg={};S.log.forEach(l=>{if(l.ex==='Question piège')return;const b
 if(!S.badges)S.badges=[];if(!S.mR9){S.mastered=Object.keys(S.agg).filter(k=>{const v=S.agg[k];return k!=='Question piège'&&v.f>=3&&v.k<=1&&v.f>=0.7*(v.f+v.a+v.k)});S.tot.free=S.tot.free||0;S.mR9=1}
 if(!S.pwLog)S.pwLog=[{from:'2000-01-01',n:+S.perWeek}];
 if(S.goalSet===undefined)S.goalSet=!!localStorage.getItem(KEY);
-if(!S.bonusSeen)S.bonusSeen=[];if(S.level!=='CM1'&&S.level!=='CM2')S.level='6e';if(!S.lvData)S.lvData={};
+if(!S.bonusSeen)S.bonusSeen=[];if(!S.ctl||typeof S.ctl!=='object'||Array.isArray(S.ctl))S.ctl={};if(!Array.isArray(S.ctlHist))S.ctlHist=[];if(!S.ctlBoost||typeof S.ctlBoost!=='object'||Array.isArray(S.ctlBoost))S.ctlBoost={};if(!S.ctlDel||typeof S.ctlDel!=='object'||Array.isArray(S.ctlDel))S.ctlDel={};if(S.level!=='CM1'&&S.level!=='CM2')S.level='6e';if(!S.lvData)S.lvData={};
 if(S.withDay!==today()||(S.withT&&Date.now()-S.withT>3*36e5)){S.with='';S.withDay=today();S.withT=0}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -736,7 +779,7 @@ function people(){const h=S.helpers.split(',').map(x=>x.trim()).filter(Boolean);
 const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const ficheList=k=>{const F=SUBJECTS[k];if(F.list)return F.list;if(!F._l)F._l=[{at:F.at||0,fiche:F.fiche},...(F.more||[])];return F._l};
 const nkSubj=k=>!!SUBJECTS[k]&&ficheList(k).some(x=>x.nk);
-const ficheOfDay=k=>{const l=ficheList(k);if(k!=='Maths'||!l.some(x=>x.nk))return ficheOfDay0(k);const d=today(),lv=S.level,by=S.fday&&S.fday.d===d&&S.fday.by||{};let f=by[lv]&&l.find(x=>x.nk===by[lv]);if(f)return f;const R=S.run&&S.run.d===d&&Array.isArray(S.run.set)?S.run.set:[];const ns=[...new Set(R.filter(e=>e&&e.s==='Maths'&&e.nk).map(e=>e.nk))].map(nk=>l.find(x=>x.nk===nk)).filter(Boolean);if(ns.length){const fo=typeof goalFoci==='function'?goalFoci().map(x=>SUBJECTS.Maths.chapters.indexOf(x)):[],pr=ns.filter(x=>fo.includes(x.at)),c=pr.length?pr:ns;f=c[dayNum()%c.length];S.fday={d,by:{...by,[lv]:f.nk}};save();return f}return ficheOfDay0(k)};
+const ficheOfDay=k=>{const _cf=ctlFiche(k);if(_cf)return _cf;const l=ficheList(k);if(k!=='Maths'||!l.some(x=>x.nk))return ficheOfDay0(k);const d=today(),lv=S.level,by=S.fday&&S.fday.d===d&&S.fday.by||{};let f=by[lv]&&l.find(x=>x.nk===by[lv]);if(f)return f;const R=S.run&&S.run.d===d&&Array.isArray(S.run.set)?S.run.set:[];const ns=[...new Set(R.filter(e=>e&&e.s==='Maths'&&e.nk).map(e=>e.nk))].map(nk=>l.find(x=>x.nk===nk)).filter(Boolean);if(ns.length){const fo=typeof goalFoci==='function'?goalFoci().map(x=>SUBJECTS.Maths.chapters.indexOf(x)):[],pr=ns.filter(x=>fo.includes(x.at)),c=pr.length?pr:ns;f=c[dayNum()%c.length];S.fday={d,by:{...by,[lv]:f.nk}};save();return f}return ficheOfDay0(k)};
 const ficheOfDay0=k=>{const l=ficheList(k);if(k==='Maths'&&typeof goalFoci==='function'){const f=goalFoci().map(x=>SUBJECTS.Maths.chapters.indexOf(x)).filter(i=>i>=0).flatMap(i=>l.filter(x=>x.at===i));if(f.length)return f[dayNum()%f.length]}return l[dayNum()%l.length]};
 const ficheSkill=()=>SUBJECTS.Maths.chapters[ficheOfDay('Maths').at];
 const GOALMAP_6E=[[/fraction/i,'Fractions'],[/d[ée]cima/i,'Nombres décimaux'],[/division/i,'Division euclidienne'],[/proportion/i,'Proportionnalité'],[/p[ée]rim[eè]tre|aire/i,'Périmètres et aires'],[/angle/i,'Angles'],[/sym[ée]trie/i,'Symétrie axiale'],[/nombres? entiers?|grands nombres/i,'Nombres entiers'],[/anglais|english/i,'Anglais'],[/\bIA\b|intelligence artificielle/i,'IA pour les jeunes']];
@@ -746,7 +789,7 @@ const SKN_6E={'Fractions':'fractions','Nombres décimaux':'nombres décimaux','D
 const MASTER=v=>!!v&&v.f>=3&&v.k<=1&&v.f>=0.7*(v.f+v.a+v.k);
 const recomputeMastered=()=>{S.mastered=Object.keys(S.agg).filter(k=>k!=='Question piège'&&MASTER(S.agg[k]))};
 const notMastered=l=>{const f=l.filter(g=>!S.mastered.includes(g().skill));return f.length?f:l};
-const newSet=(bonus)=>{if(bonus)return[pickBonus()];
+const newSet=(bonus)=>{if(bonus)return[pickBonus()];const _ctl=ctlSet();if(_ctl)return _ctl;
   const on=GEN.filter(g=>S.subj.includes(g().s));const maths=on.filter(g=>g().s==='Maths'),oth=on.filter(g=>g().s!=='Maths');
   const FO=goalFoci();const inF=f=>on.filter(g=>{const x=g();return x.skill===f||x.s===f});const fo=FO[0];const foc=FO.flatMap(inF);
   const two=(l)=>{const a=PICK(l);let b=PICK(l);for(let i=0;i<8&&b===a&&l.length>1;i++)b=PICK(l);return[a,b]};
@@ -757,6 +800,53 @@ const newSet=(bonus)=>{if(bonus)return[pickBonus()];
     const en=oth.filter(g=>g().s==='Anglais'),ia=oth.filter(g=>g().s!=='Anglais');c=PICK(en.length&&(!ia.length||dayNum()%3)?en:ia.length?ia:notMastered(maths))}
   else{const l=notMastered(oth);[a,b]=two(l);c=PICK(l)}
   return[a(),b(),c()]};
+/* ---------- Contrôle demain (tour 9, p17/controle.py) ---------- */
+function ctlDays(d){return Math.round((Date.parse(d+'T12:00:00')-Date.parse(today()+'T12:00:00'))/864e5)}
+function ctlOf(lv){const c=S.ctl&&S.ctl[lv||S.level];return c&&typeof c==='object'&&typeof c.s==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.d||'')&&Array.isArray(c.ch)?c:null}
+function ctlX(c){if(!c)return null;const F=SUBJECTS[c.s];const ch=F?c.ch.filter((x,i,a)=>F.chapters.includes(x)&&a.indexOf(x)===i):[];if(!ch.length)return null;
+  const l=ficheList(c.s),sel={};(Array.isArray(c.nk)?c.nk:[]).forEach(nk=>{const f=l.find(y=>y.nk===nk),cn=f&&F.chapters[f.at];if(cn&&ch.includes(cn)&&!(sel[cn]||[]).includes(nk))(sel[cn]=sel[cn]||[]).push(nk)});
+  return{c,F,ch,sel,n:c.d?ctlDays(c.d):1,paused:!S.subj.includes(c.s)}}
+function ctlState(){return ctlX(ctlOf())}
+function ctlLive(){const x=ctlState();return x&&x.n>=1&&!x.paused?x:null}
+function ctlMeta(x){const k=S.level+'|'+x.c.s;if(!ctlMeta.c||ctlMeta.c.k!==k||ctlMeta.c.G!==GEN)ctlMeta.c={k,G:GEN,m:GEN.map(g=>{const o=[];for(let i=0;i<12;i++){const e=g();if(!e||e.s!==x.c.s)break;if(!o.some(z=>z[0]===e.skill&&z[1]===(e.nk||'')))o.push([e.skill,e.nk||''])}return{g,o}}).filter(z=>z.o.length)};return ctlMeta.c.m}
+function ctlOk(x,e){if(!e||e.s!==x.c.s||!x.ch.includes(e.skill))return false;const s=x.sel[e.skill];if(!s||!s.length)return true;if(!ctlMeta(x).some(z=>z.o.some(o=>o[0]===e.skill&&s.includes(o[1]))))return true;return s.includes(e.nk)}
+function ctlGroups(x){const G={};ctlMeta(x).forEach(z=>z.o.forEach(([sk,nk])=>{if(!ctlOk(x,{s:x.c.s,skill:sk,nk}))return;const key=nk||sk,g=G[key]=G[key]||{key,sk,nk,gens:[]};if(!g.gens.includes(z.g))g.gens.push(z.g)}));return Object.values(G)}
+function ctlWeak(g){const L=S.log.filter(l=>(l.lv||'6e')===S.level&&(g.nk?l.nk===g.nk:l.ex===g.sk)&&l.k!=='défi');return L.filter(l=>!l.ok||l.tries>1).length-L.filter(l=>l.ok&&l.tries===1&&!l.h).length}
+function ctlPick(x,n){const G=ctlGroups(x);if(!G.length)return null;
+  G.forEach(g=>{g.r=Math.random();const w=ctlWeak(g);g.t=w>0?0:S.mastered.includes(g.sk)?2:1});G.sort((a,b)=>a.t-b.t||a.r-b.r);
+  const order=[],used=new Set();G.forEach(g=>{if(!used.has(g.sk)){order.push(g);used.add(g.sk)}});G.forEach(g=>{if(!order.includes(g))order.push(g)});
+  const out=[],seen=new Set();
+  for(let i=0;out.length<n&&i<n*6;i++){const g=order[i%order.length];let e=null;
+    for(let j=0;j<40&&!e;j++){const f=PICK(g.gens)();if(ctlOk(x,f)&&(f.nk||f.skill)===g.key&&!seen.has(f.q))e=f}
+    for(let j=0;j<40&&!e;j++){const f=PICK(g.gens)();if(ctlOk(x,f)&&!seen.has(f.q))e=f}
+    if(e){seen.add(e.q);out.push(e)}}
+  for(let j=0;out.length<n&&j<200;j++){const f=PICK(PICK(G).gens)();if(ctlOk(x,f))out.push(f)}
+  return out.length===n?out:null}
+function ctlBoostX(){const B=S.ctlBoost&&S.ctlBoost[S.level];if(!B||typeof B!=='object'||!Array.isArray(B.ch)||!Array.isArray(B.days))return null;const d=today();
+  if(B.days.length>=2&&!B.days.includes(d)||B.from&&ctlDays(B.from)<-14){delete S.ctlBoost[S.level];save();return null}const x=ctlX({s:B.s,ch:B.ch,nk:B.nk});return x&&!x.paused?x:null}
+function ctlQuota(x){return x&&x.n>=4?1:3}
+function ctlRunOn(x){const r=S.run;if(!x||!r||r.d!==today()||!Array.isArray(r.set))return true;return r.set.filter(e=>ctlOk(x,e)).length>=ctlQuota(x)}
+function ctlSet(){if(ctlSet.busy)return null;const x=ctlLive();if(x){const q=ctlQuota(x),s=ctlPick(x,q);if(s&&q===3)return s;if(s){ctlSet.busy=1;let base;try{base=newSet()}finally{ctlSet.busy=0}return[s[0],base[0],base[1]]}}
+  const b=!x&&ctlBoostX();if(b){const s=ctlPick(b,2);if(s){ctlSet.busy=1;let base;try{base=newSet()}finally{ctlSet.busy=0}const B=S.ctlBoost[S.level],d=today();if(!B.days.includes(d)){B.days.push(d);save()}return[s[0],s[1],base[2]]}}
+  return null}
+function ctlCand(x){const k=x.c.s,l=ficheList(k);return l.filter(f=>{const cn=x.F.chapters[f.at];if(!x.ch.includes(cn))return false;const s=x.sel[cn];return !s||!s.length||!l.some(y=>y.at===f.at&&s.includes(y.nk))||s.includes(f.nk)})}
+function ctlFiche(k){const x=ctlLive();if(!x||x.c.s!==k||!SUBJECTS[k])return null;const l=ficheList(k),cand=ctlCand(x);if(!cand.length)return null;
+  const d=today(),C=S.ctlFd;if(C&&C.d===d&&C.lv===S.level&&C.k===k&&cand.includes(l[C.i]))return l[C.i];
+  let f=null;
+  if(x.n===1){const sc={};S.log.filter(e=>(e.lv||'6e')===S.level&&e.d>=(x.c.from||'')&&x.ch.includes(e.ex)&&e.k!=='défi').forEach(e=>{const bad=!e.ok?2:e.tries>1||e.h?1:0;if(!bad)return;const key=e.nk&&cand.some(y=>y.nk===e.nk)?'n:'+e.nk:'c:'+e.ex;sc[key]=(sc[key]||0)+bad});
+    const top=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];
+    if(top){if(top[0].startsWith('n:'))f=cand.find(y=>y.nk===top[0].slice(2))||null;else{const cs=cand.filter(y=>x.F.chapters[y.at]===top[0].slice(2));f=cs.length?cs[dayNum()%cs.length]:null}}}
+  if(!f)f=cand[dayNum()%cand.length];
+  S.ctlFd={d,lv:S.level,k,i:l.indexOf(f)};save();return f}
+function ctlRead(sh,k){const x=ctlLive();if(!x||!sh||x.c.s!==k||!ctlCand(x).includes(sh))return;const key=sh.nk||k+'#'+sh.at,fl=Array.isArray(x.c.fl)?x.c.fl:[];if(!fl.includes(key)){x.c.fl=[...fl,key];save()}}
+function ctlStats(c,lv){const ch=Array.isArray(c.ch)?c.ch:[],x=lv===S.level?ctlX(c):null,L=S.log.filter(e=>(e.lv||'6e')===lv&&e.d>=(c.from||'')&&e.d<c.d&&ch.includes(e.ex)&&e.k!=='défi'&&(!x||ctlOk(x,{s:c.s,skill:e.ex,nk:e.nk})));return{n:L.length,ok:L.filter(e=>e.ok).length}}
+function ctlTick(){let w=false;if(!S.ctl||typeof S.ctl!=='object'||Array.isArray(S.ctl)){S.ctl={};w=true}if(!Array.isArray(S.ctlHist)){S.ctlHist=[];w=true}
+  Object.keys(S.ctl).forEach(lv=>{const c=ctlOf(lv);if(!c){delete S.ctl[lv];w=true;return}if(ctlDays(c.d)<-14){S.ctlHist.unshift({lv,s:c.s,ch:c.ch,d:c.d,r:'',at:today(),...ctlStats(c,lv)});delete S.ctl[lv];w=true}});
+  if(S.ctlHist.length>30){S.ctlHist=S.ctlHist.slice(0,30);w=true}if(w)save()}
+function ctlSN(s){return{Maths:'de maths',Anglais:'d\'anglais','IA pour les jeunes':'sur l\'IA'}[s]||'de '+String(s).toLowerCase()}
+function ctlWhen(d){const n=ctlDays(d);return n===1?'demain':new Date(d+'T12:00:00').toLocaleDateString('fr-FR',n>=0&&n<=6?{weekday:'long'}:{weekday:'long',day:'numeric',month:'long'})}
+function ctlChTxt(x,full){return x.ch.map(c=>{const s=x.sel[c];if(!s||!s.length)return c;const l=ficheList(x.c.s);const T=s.map(nk=>(l.find(y=>y.nk===nk)||{}).titre||nk);return full||s.length<=2?c+' ('+T.join(', ')+')':c+' ('+s.length+'\u00a0notions)'}).join(', ')}
+
 
 /* ---------- Niveau CM1 (contenu rédigé à part, programme 2025-2026) ---------- */
 /* ===== Plume · Maths CM1 =====
@@ -3036,7 +3126,7 @@ const SIX_IA_GEN=(()=>{
  ]})();
 
 SUBJECTS_6E['IA pour les jeunes']=fromFiches(SIX_IA_CHAPTERS,SIX_IA_FICHES);
-const LV={'6e':{SUBJECTS:SUBJECTS_6E,GEN:[...GEN_6E.filter(g=>g().s!=='IA pour les jeunes'),...SIX_IA_GEN],BQ:BQ_6E,GOALMAP:GOALMAP_6E,SKN:SKN_6E,SKILLS:SKILLS_6E,age:'11 ans en classe de 6e'},
+const LV={'6e':{SUBJECTS:SUBJECTS_6E,GEN:GEN_6E,BQ:BQ_6E,GOALMAP:GOALMAP_6E,SKN:SKN_6E,SKILLS:SKILLS_6E,age:'11 ans en classe de 6e'},
   'CM1':{SUBJECTS:SUBJECTS_CM1,GEN:[...CM1_MATHS_GEN,...CM1_EN_GEN,...CM1_IA_GEN],BQ:CM1_BQ,GOALMAP:CM1_GOALMAP,SKN:CM1_SKN,SKILLS:CM1_MATHS_CHAPTERS,age:'9 ou 10 ans en classe de CM1'}};
 function ficheAt6(F,at){return (F.at||0)===at||(F.more||[]).some(x=>x.at===at)}
 /* ---------- 6e : chapitres et exercices complétés selon le programme (arrêtés du 10/04/2025 et du 5/05/2025) ---------- */
@@ -6156,7 +6246,7 @@ const CM2_GOALMAP=[...CM2_EN_META.goal.map(([r,c])=>[new RegExp('^(?=[\\s\\S]*(?
 const CM2_SKN=Object.assign({},CM2_MATHS_META.skn,CM2_EN_META.skn,{'Anglais':'anglais','IA pour les jeunes':'IA'});
 LV['CM2']={SUBJECTS:{Maths:fromFiches(CM2_MATHS_CHAPTERS,CM2_MATHS_FICHES),'Anglais':fromFiches(CM2_EN_CHAPTERS,CM2_EN_FICHES),'IA pour les jeunes':fromFiches(CM2_IA_CHAPTERS,CM2_IA_FICHES)},GEN:[...CM2_MATHS_GEN,...CM2_EN_GEN,...CM2_IA_GEN],BQ:CM2_BQ,GOALMAP:CM2_GOALMAP,SKN:CM2_SKN,SKILLS:CM2_MATHS_CHAPTERS,age:'10 ou 11 ans en classe de CM2'};
 let SUBJECTS,GEN,BQ,BONUS,GOALMAP,SKN,SKILLS,GENSK;
-function applyLevel(){const L=LV[S.level]||LV['6e'];({SUBJECTS,GEN,BQ,GOALMAP,SKN,SKILLS}=L);BONUS=mkBonus(BQ);GENSK=new Set(GEN.map(g=>g().skill));
+function applyLevel(){if(!GEN_6E.__ia){for(let i=GEN_6E.length-1;i>=0;i--)if(GEN_6E[i]().s==='IA pour les jeunes')GEN_6E.splice(i,1);GEN_6E.push(...SIX_IA_GEN);GEN_6E.__ia=1}const L=LV[S.level]||LV['6e'];({SUBJECTS,GEN,BQ,GOALMAP,SKN,SKILLS}=L);BONUS=mkBonus(BQ);GENSK=new Set(GEN.map(g=>g().skill));
   const t=document.getElementById('lvTag');if(t)t.textContent='Prototype · '+S.level;const c=document.getElementById('carteH');if(c)c.textContent='Ta carte des maths de '+S.level}
 function switchLevel(lv){if(lv===S.level)return false;S.lvData[S.level]={agg:S.agg,mastered:S.mastered,bonusSeen:S.bonusSeen};const d=S.lvData[lv]||{agg:{},mastered:[],bonusSeen:[]};S.agg=d.agg;S.mastered=d.mastered;S.bonusSeen=d.bonusSeen;delete S.lvData[lv];S.level=lv;applyLevel();ficheSel=null;fromEx=null;ficheShown=null;chOpen.clear();if(S.fromEx)delete S.fromEx;try{ficheAt=null}catch(e){}return true}
 
@@ -6507,7 +6597,7 @@ function renderToday(){
   $('weekKid').innerHTML=weekHTML();
   const nxt=!d.fiche&&!d.cahier&&!(S.run&&S.run.d===today()&&S.run.cur>0)?['#cours',`Commencer ma mission <small>${esc(S.minutes)} min</small>`]:!d.cahier?['#cahier',S.run&&S.run.d===today()&&S.run.cur>0?`Continuer : exercice ${S.run.cur+1} sur 3`:'Continuer : le cahier']:!d.fiche?['#cours','Dernière étape : la fiche']:!d.bonus?['#defi','Défi bonus : on y va !']:['#moi','Bravo, mission du jour terminée'];$('cta').href=nxt[0];$('cta').innerHTML=nxt[1];
   $('sharedLine').textContent=S.with&&S.with!=='En solo'?`Aujourd'hui avec ${S.with} : chaque mission finie compte pour votre semaine.`:'Révise avec un proche : chaque mission finie compte pour votre semaine.';
-  showStreak();
+  renderCtl();showStreak();
 }
 $('who').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;S.with=b.dataset.w;S.withDay=today();S.withT=Date.now();save();renderToday()});
 
@@ -6522,7 +6612,7 @@ function restoreFromEx(){const x=S.fromEx;if(!x)return;const f=location.hash==='
 function renderCours(){
   $('subjects').innerHTML=Object.keys(SUBJECTS).map(k=>`<button type="button" class="chip" aria-pressed="${k===subj}" data-s="${k}">${k}</button>`).join('')+'<span class="chip soon" style="display:inline-flex;align-items:center">+ 3 matières bientôt : français, histoire-géo, sciences</span>';
   const F=SUBJECTS[subj],list=ficheList(subj),fday=ficheOfDay(subj),fi=ficheSel&&list.includes(ficheSel)&&ficheSel||ficheAt!==null&&list.find(x=>x.at===ficheAt)||fday;ficheShown=fi;
-  $('fiche').innerHTML=String(fi.fiche).replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0');$('ficheDone').textContent=subj!=='Maths'?`J'ai relu : 3 exercices ${subj==='Anglais'?'d\'anglais':'sur l\'IA'}`:(S.doneToday[today()]||{}).cahier?'J\'ai relu : mission terminée !':'J\'ai relu, place aux exercices';if(nkSubj(subj)&&fi!==fday&&!(S.doneToday[today()]||{}).fiche)$('ficheDone').textContent='J\'ai relu : retour à la fiche du jour';if(fromEx)$('ficheDone').textContent='J\'ai relu : retour à mon exercice';$('ficheBack').hidden=!fromEx;
+  $('fiche').innerHTML=String(fi.fiche).replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0');$('ficheDone').textContent=subj!=='Maths'?`J'ai relu : 3 exercices ${subj==='Anglais'?'d\'anglais':'sur l\'IA'}`:(S.doneToday[today()]||{}).cahier?'J\'ai relu : mission terminée !':'J\'ai relu, place aux exercices';if(nkSubj(subj)&&fi!==fday&&!(S.doneToday[today()]||{}).fiche)$('ficheDone').textContent='J\'ai relu : retour à la fiche du jour';if(fromEx)$('ficheDone').textContent='J\'ai relu : retour à mon exercice';$('ficheBack').hidden=!fromEx;if(ctlMisGo())$('ficheDone').textContent=(S.doneToday[today()]||{}).cahier?'J\'ai relu : mission terminée !':'J\'ai relu, place aux exercices';
   $('chapters').innerHTML=F.chapters.map((c,i)=>{const ns=list.filter(x=>x.at===i);if(ns.length>1||ns.some(x=>x.nk)){const op=ns.includes(fi)||ns.includes(fday)||chOpen.has(i),nl=ns.filter(x=>isLu(x.nk)).length;return `<li class="nchap"><details data-ch="${i}"${op?' open':''}><summary class="nch"><span class="ncht">${esc(c)}</span><span class="nchn">${ns.length} notion${ns.length>1?'s':''}${nl?' · '+nl+' lue'+(nl>1?'s':''):''}</span></summary><ul class="notions">${ns.map(x=>{const t=esc(x.titre||c),dy=x===fday,lu=isLu(x.nk),m=lu?'<span class="nlu">✓ lue</span>':'';return x===fi?`<li aria-current="true"><div class="nrow cur"><span class="nt"><b>${t}</b></span>${m}<span class="tag">${dy?'fiche du jour':'fiche ouverte'}</span></div></li>`:`<li><button type="button" class="nrow" data-fi="${list.indexOf(x)}" aria-label="Lire la fiche : ${t}${dy?' (fiche du jour)':''}${lu?' (déjà lue)':''}"><span class="nt">${t}</span>${m}${dy?'<span class="tag">du jour</span>':''}<span class="nl" aria-hidden="true">Lire</span></button></li>`}).join('')}</ul></details></li>`}const has=ns.length>0;return i===fi.at?`<li aria-current="true" style="border-left:3px solid var(--blue);padding-left:10px"><b>${esc(c)}</b><span class="tag">${fi===fday?'fiche du jour':'fiche ouverte'}</span></li>`:has?`<li><span>${esc(c)}</span><button type="button" class="linkish" data-fa="${i}">Lire la fiche${i===fday.at?' du jour':''}</button></li>`:`<li><span>${esc(c)}</span><span class="muted">${GENSK.has(c)||(S.level==='6e'&&/Les nombres/.test(c))?'exercices dispo · fiche bientôt':'bientôt'}</span></li>`}).join('');
   $('aiExplain').classList.remove('show');
   if(ficheFocus){ficheFocus=false;requestAnimationFrame(()=>{const f=$('fiche');(fromEx?$('ficheBack'):f).scrollIntoView({block:'start'});f.focus({preventScroll:true})})}
@@ -6530,7 +6620,7 @@ function renderCours(){
 $('subjects').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;subj=b.dataset.s;ficheAt=null;ficheSel=null;chOpen.clear();renderCours()});
 $('chapters').addEventListener('click',e=>{const b=e.target.closest('[data-fa],[data-fi]');if(!b)return;if(b.dataset.fi!==undefined){ficheSel=ficheList(subj)[+b.dataset.fi]||null;ficheAt=null}else{ficheAt=+b.dataset.fa;ficheSel=null}renderCours();$('fiche').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('fiche').focus({preventScroll:true})});
 $('chapters').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.ch!==undefined){if(d.open)chOpen.add(+d.dataset.ch);else chOpen.delete(+d.dataset.ch)}},true);
-$('ficheDone').addEventListener('click',e=>{const sh=ficheShown;if(sh&&sh.nk)markLu(sh.nk);if(fromEx)return;if(nkSubj(subj)&&sh!==ficheOfDay(subj)&&!(S.doneToday[today()]||{}).fiche){e.preventDefault();ficheSel=null;ficheAt=null;renderCours();$('fiche').scrollIntoView({block:'start'});$('fiche').focus({preventScroll:true});return}const d=today();const was=(S.doneToday[d]||{}).cahier;S.doneToday[d]={...(S.doneToday[d]||{}),fiche:true};save();if(subj!=='Maths'){const l=GEN.filter(g=>g().s===subj);const pick=[];const bag=[...l];for(let i=0;i<3;i++){if(!bag.length)bag.push(...l);pick.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0])}practice=true;bonusMode=true;set=pick.map(g=>g());cur=0;renderEx();return}if(was){e.preventDefault();location.hash='#aujourdhui'}});
+$('ficheDone').addEventListener('click',e=>{const sh=ficheShown;if(sh&&sh.nk)markLu(sh.nk);ctlRead(sh,subj);if(ctlMisDone(e))return;if(fromEx)return;if(nkSubj(subj)&&sh!==ficheOfDay(subj)&&!(S.doneToday[today()]||{}).fiche){e.preventDefault();ficheSel=null;ficheAt=null;renderCours();$('fiche').scrollIntoView({block:'start'});$('fiche').focus({preventScroll:true});return}const d=today();const was=(S.doneToday[d]||{}).cahier;S.doneToday[d]={...(S.doneToday[d]||{}),fiche:true};save();if(subj!=='Maths'){const _x=ctlLive();if(_x&&_x.c.s===subj){const pk=ctlPick(_x,3);if(pk){practice=true;bonusMode=true;set=pk;set._ctl=1;cur=0;renderEx();return}}const l=GEN.filter(g=>g().s===subj);const pick=[];const bag=[...l];for(let i=0;i<3;i++){if(!bag.length)bag.push(...l);pick.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0])}practice=true;bonusMode=true;set=pick.map(g=>g());cur=0;renderEx();return}if(was){e.preventDefault();location.hash='#aujourdhui'}});
 
 /* ---------- IA (capacité sample) ---------- */
 let sample=null,canImg=false,demoMode=true;
@@ -6577,7 +6667,7 @@ function snapshot(){ /* image recadrée, encre noire sur blanc : rien d'autre qu
 
 /* ---------- Cahier : déroulé ---------- */
 function renderEx(){const ex=set[cur];$('exTag').textContent=ex.s+' · '+ex.skill;$('exCount').textContent=`Exercice ${cur+1} sur ${set.length}`;
-  $('exQ').textContent=ex.q;$('exHelp').textContent=ex.help;$('exCount').textContent=bonusMode?(set[0].s==='Défi'?'Défi bonus':`Entraînement ${set[0].s==='Anglais'?'d\'anglais':set[0].s==='IA pour les jeunes'?'sur l\'IA':''} · ${cur+1} sur ${set.length}`):(S.doneToday[today()]||{}).cahier?`Entraînement libre · ${cur+1} sur ${set.length}`:`Exercice ${cur+1} sur ${set.length}`;strokes=[];redraw();tries=0;hintsUsed=0;lastHints=[];autoHint=0;$('typed').value='';
+  $('exQ').textContent=ex.q;$('exHelp').textContent=ex.help;$('exCount').textContent=bonusMode?(set[0].s==='Défi'?'Défi bonus':set._ctl?`Pour ton contrôle · ${cur+1} sur ${set.length}`:`Entraînement ${set[0].s==='Anglais'?'d\'anglais':set[0].s==='IA pour les jeunes'?'sur l\'IA':''} · ${cur+1} sur ${set.length}`):(S.doneToday[today()]||{}).cahier?`Entraînement libre · ${cur+1} sur ${set.length}`:`Exercice ${cur+1} sur ${set.length}`;strokes=[];redraw();tries=0;hintsUsed=0;lastHints=[];autoHint=0;$('typed').value='';
   $('fb').className='feedback';$('fb').innerHTML='';done=false;$('typedBox').hidden=false;$('checkBtn').hidden=false;$('typed').disabled=false;$('typedBtn').disabled=false;renderHints();saveRun()}
 function hintAt(ex,i){return lastHints[i]?'Indice de l\'IA : '+lastHints[i]:(ex.h&&ex.h[i])||ex.help}
 function renderFicheLink(){const r=exFiche(set&&set[cur]),f=$('fb'),show=!!r&&(hintsUsed>0||tries>0)&&f.classList.contains('show')&&!f.classList.contains('ok')&&!!f.textContent.trim();$('ficheLinkP').hidden=!show;if(show)$('ficheLinkT').textContent='Revoir la fiche : '+r.t}
@@ -6611,7 +6701,7 @@ function judge(ex,read,typed){
   const last=!bonusMode&&cur===set.length-1;freeRun=!bonusMode&&!!(S.doneToday[day]||{}).cahier;
   const finish=()=>{done=true;$('typed').disabled=true;$('typedBtn').disabled=true;$('checkBtn').hidden=true;$('hintBtn').hidden=true;
     const isDefi=bonusMode&&ex.s==='Défi',firstBonus=isDefi&&!(S.doneToday[day]||{}).bonus;
-    S.log.unshift({d:day,t:stamp,lv:S.level,ex:ex.skill,ok,tries,h:hintsUsed,with:S.with||'En solo',a:String(read).slice(0,40),x:String(ex.show).slice(0,40)});S.log=S.log.slice(0,300);
+    S.log.unshift({d:day,t:stamp,lv:S.level,ex:ex.skill,nk:ex.nk,ok,tries,h:hintsUsed,with:S.with||'En solo',a:String(read).slice(0,40),x:String(ex.show).slice(0,40)});S.log=S.log.slice(0,300);
     const kind=isDefi?'défi':practice?'libre':bonusMode?'vérif':freeRun?'libre':'mission';S.log[0].k=kind;
     if(kind==='libre'&&ok)S.tot.free=(S.tot.free||0)+1;
     if(kind==='mission'||firstBonus){if(ok){S.tot.ok++;if(tries===1&&!hintsUsed){S.tot.first++;S.tot.nohint++}else if(tries===1)S.tot.first++;else S.tot.persev++;if(ex.skill==='Be (présent)'||(ex.s==='Anglais'&&S.level!=='6e'))S.tot.en=true;if(ex.s==='IA pour les jeunes')S.tot.ia=true;if(S.with&&S.with!=='En solo')S.tot.fam=true}}
@@ -6677,6 +6767,7 @@ function renderParent(){
   $('insights').innerHTML=sum+ins.map(i=>`<li><span><b>${esc(i[0])}</b><br><span class="muted">${esc(i[2])}</span></span><span class="tag ${i[1]==='à retravailler'?'warn':i[1]==='maîtrisée'?'good':'prog'}">${esc(i[1])}</span></li>`).join('');
   $('sessionLog').innerHTML=S.log.length?S.log.slice(0,logAll?60:8).map(l=>`<li><span>${(l.lv||'6e')!==S.level?'<span class="tag">'+esc(l.lv||'6e')+'</span> ':''}${l.k&&l.k!=='mission'?'<span class="tag">'+({défi:'défi',vérif:'vérification',libre:'entraînement'}[l.k])+'</span> ':''}${esc(l.ex)} · ${!l.ok?'à revoir'+(l.a?' ('+esc(l.a)+' → attendu '+esc(l.x)+')':''):l.tries>1?'réussi en '+l.tries+' essais':l.h?'réussi avec '+l.h+' indice'+(l.h>1?'s':''):'réussi du premier coup'}</span><span class="muted" style="white-space:nowrap">${esc(l.with)} · ${new Date(l.d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})} ${esc(l.t)}</span></li>`).join(''):'<li class="muted">Aucune séance pour l\'instant.</li>';
   if(S.log.length>8)$('sessionLog').insertAdjacentHTML('beforeend',`<li><button type="button" class="linkish" id="logMore">${logAll?'Voir moins':'Voir tout ('+Math.min(60,S.log.length)+' dernières lignes)'}</button></li>`);
+  renderCtlParent();
 }
 let consentBusy=false;
 function consentState(msg){const el=$('aiConsentState');if(!el)return;el.textContent=msg||(consentBusy?'Enregistrement de votre choix…':!S.aiConsent?(S.aiLost?'Accord retiré ou expiré : recochez les deux cases pour réactiver.':'Lecture par l\'IA désactivée : réponses au clavier.'):S.aiToken||(sample&&canImg)?'Lecture par l\'IA activée sur cet appareil'+(S.aiAt?' depuis le '+new Date(S.aiAt).toLocaleDateString('fr-FR'):'')+'.':'Le serveur de lecture n\'a pas répondu : rien n\'est envoyé, réponses au clavier. Recochez plus tard pour réessayer.')}
@@ -6779,6 +6870,112 @@ function renderRewards(){S.rewards.forEach((l,i)=>$('rw'+i).value=l.join('\n'));
   $('claims').innerHTML=S.claims.length?S.claims.slice(0,6).map((c,i)=>`<li><span><b>${esc(c.reward)}</b><br><span class="muted">Semaine du ${new Date(c.week+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} · ${TIERS[c.tier]}</span></span>${c.status==='accordée'?'<span class="tag good">accordée</span>':`<button type="button" class="btn" data-g="${i}" style="min-height:44px;padding:8px 16px">Accorder</button>`}</li>`).join(''):'<li class="muted">Aucune demande pour l\'instant.</li>'}
 $('claims').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.claims[+b.dataset.g].status='accordée';save();renderRewards();tabDot();$('claimsCard').querySelector('h2').setAttribute('tabindex','-1');$('claimsCard').querySelector('h2').focus()});
 $('rewardForm').addEventListener('submit',e=>{e.preventDefault();const nr=[0,1,2].map(i=>$('rw'+i).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8));const em=nr.findIndex(l=>!l.length);[0,1,2].forEach(i=>$('rw'+i).removeAttribute('aria-invalid'));$('rwErr').textContent='';if(em>=0){$('rwErr').textContent='Ajoutez au moins une idée par palier.';$('rw'+em).setAttribute('aria-invalid','true');$('rw'+em).focus();return}S.rewards=nr;save();renderRewards();$('rwSaved').textContent='Menu enregistré.';setTimeout(()=>$('rwSaved').textContent='',2000)});
+
+/* ---------- Contrôle demain : écrans (tour 9) ---------- */
+let ctlMsg=null,ctlWho='kid',ctlBack=null;var ctlMis=false;
+function ctlWD(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long'})}
+function ctlTypo(el){if(el&&typeof typo==='function')typo(el)}
+/* fiche du jour ouverte depuis la mission (bouton de mission ou « Rappel éclair ») : « J'ai relu » mène à la mission, comme en maths */
+function ctlMisGo(){if(!ctlMis||typeof fromEx!=='undefined'&&fromEx)return false;const x=ctlLive();return !!x&&x.c.s===subj&&subj!=='Maths'&&!!ficheShown&&ficheShown===ficheOfDay(subj)}
+function ctlMisDone(e){if(!ctlMisGo())return false;const d=today(),was=(S.doneToday[d]||{}).cahier;S.doneToday[d]={...(S.doneToday[d]||{}),fiche:true};ctlMis=false;save();e.preventDefault();
+  if(was){location.hash='#aujourdhui';return true}
+  if(bonusMode&&S.run&&S.run.d===d&&Array.isArray(S.run.set)){bonusMode=false;practice=false;set=S.run.set;cur=S.run.cur||0;renderEx()}
+  location.hash='#cahier';return true}
+function ctlAfter17(){return new Date().getHours()>=17}
+function renderCtl(){ctlTick();const box=$('ctlBox'),add=$('ctlAddRow');if(!box)return;const x=ctlState(),d=S.doneToday[today()]||{};let h='',more=false;
+  if(x&&x.n>=1){const chs=esc(ctlChTxt(x)),far=x.n>=4;
+    h=`<p class="ctlh"><b>Contrôle ${ctlSN(x.c.s)} ${ctlWhen(x.c.d)} : ${chs}.</b>${x.n>1?(far?' Dans '+x.n+' jours.':' Plus que '+x.n+' jours.'):''}</p>`;
+    if(x.paused)h+=`<p>Tes révisions pour ce contrôle sont en pause : ${esc(x.c.s)} n'est plus dans tes matières. Parles-en à tes parents.</p>`;
+    else{const has=ctlGroups(x).length>0,on=ctlRunOn(x);
+      if(x.n===1){const st=ctlStats(x.c,S.level),nf=(x.c.fl||[]).length;h+=`<p>Demain, lis bien chaque consigne. ${st.n||nf?`Tu as révisé : ${st.n} exercice${st.n>1?'s':''}, ${nf} fiche${nf>1?'s':''}.`:on&&has?'Ta mission du jour révise ton contrôle.':''} ${ctlAfter17()?'Bonne nuit !':'À demain !'}</p>`}
+      else if(!has)h+=`<p>Pas encore d'exercices sur ces chapitres : ta fiche du jour en parle.</p>`;
+      else if(!on)h+=`<p>Ta mission d'aujourd'hui était déjà commencée : dès ta prochaine mission, tes exercices réviseront ton contrôle. Tu peux déjà t'entraîner :</p>`;
+      else if(far)h+=`<p>Ta fiche du jour en parle, et chaque mission a 1 exercice pour ton contrôle. Les 3 derniers jours, ce sera 3 exercices sur 3.</p>`;
+      else h+=`<p>Ta mission et ta fiche du jour révisent ton contrôle.</p>`;
+      if(has&&(d.cahier||!on)){more=!!d.cahier;h+=`<button class="btn ${d.cahier?'ctlgo':'alt'}" type="button" id="ctlMore">Encore 3 exercices pour mon contrôle</button>`}
+      if(has&&on&&$('goalLine'))$('goalLine').textContent=$('goalLine').textContent.replace(/ Aujourd'hui : .*$/,far?' Aujourd\'hui : 1 exercice pour ton contrôle et 2 pour ton objectif.':' Aujourd\'hui, ta mission révise ton contrôle.')}
+    h+=`<div class="row"><button class="btn alt" type="button" id="ctlEdit">Modifier mon contrôle</button></div>`}
+  else if(x&&x.n===0)h=`<p class="ctlh"><b>C'est le jour du contrôle : bon courage !</b></p><p>${esc(x.c.s)} : ${esc(ctlChTxt(x))}. Respire et lis bien chaque consigne. Ta mission d'aujourd'hui est une mission normale.</p>`;
+  else if(x&&x.n<0)h=`<p class="ctlh" id="ctlQ"><b>Comment s'est passé ton contrôle ${ctlSN(x.c.s)} ?</b></p><p>${esc(ctlChTxt(x))}</p><div class="row" role="group" aria-labelledby="ctlQ">${[['bien','Bien'],['moyen','Moyen'],['difficile','Difficile']].map(r=>`<button class="btn alt" type="button" data-ctlr="${r[0]}">${r[1]}</button>`).join('')}</div>`;
+  if(ctlMsg&&ctlMsg.lv===S.level){const m=ctlMsg;h+=`<p id="ctlMsgP" tabindex="-1">${m.t}</p>`+(m.ask?`<div class="row"><button class="btn ctlgo" type="button" data-ctlb="1">Oui, on revoit ça</button><button class="btn alt" type="button" data-ctlb="0">Non merci</button></div>`:'')+(m.undo?`<div class="row"><button class="btn alt" type="button" data-ctlu="1">Annuler</button></div>`:'')}
+  box.innerHTML=h;box.hidden=!h;add.hidden=!!x;ctlTypo(box);
+  /* un contrôle proche, mission faite : « Encore 3 exercices » reste le bouton principal */
+  ['cta','heroReward'].forEach(id=>{const b=$(id);if(b)b.classList.toggle('ctlsec',more)})}
+function ctlRate(r){const c=ctlOf();if(!c)return;const x=ctlX(c);S.ctlHist=[{lv:S.level,s:c.s,ch:x?x.ch:c.ch,d:c.d,r,at:today(),...ctlStats(c,S.level)},...(S.ctlHist||[])].slice(0,30);delete S.ctl[S.level];S.ctlFd=null;
+  ctlMsg={lv:S.level,t:r==='bien'?'Bravo : tes révisions ont payé. C\'est noté !':r==='moyen'?'Merci de l\'avoir dit. Tu as fait de ton mieux, et chaque révision compte.':'Un contrôle difficile, ça arrive à tout le monde : ce n\'est pas grave. Veux-tu revoir ces chapitres dans tes 2 prochaines missions ?',ask:r==='difficile',b:{s:c.s,ch:x?x.ch:c.ch,nk:Array.isArray(c.nk)?c.nk:[]}};
+  save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus())}
+function ctlBoostAns(yes){const m=ctlMsg;if(!m)return;if(yes){S.ctlBoost[S.level]={...m.b,days:[],from:today()};ctlRefreshRun()}
+  ctlMsg={lv:S.level,t:yes?'D\'accord : tes 2 prochaines missions reprennent ces chapitres, en douceur. Tu vas y arriver !':'D\'accord. Les fiches restent dans Cours si tu veux les relire.'};save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus())}
+function ctlRefreshRun(){if(!bonusMode&&!(S.doneToday[today()]||{}).cahier&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}}
+function ctlMore(){const x=ctlLive();if(!x)return;const pk=ctlPick(x,3);if(!pk)return;practice=true;bonusMode=true;set=pk;set._ctl=1;cur=0;renderEx();location.hash='#cahier'}
+/* suppression : message avec « Annuler » ; la même matière remise dans les 24 h reprend le suivi */
+function ctlDelete(who){const c=ctlOf();if(!c)return;if(!S.ctlDel||typeof S.ctlDel!=='object'||Array.isArray(S.ctlDel))S.ctlDel={};S.ctlDel[S.level]={c,at:Date.now()};delete S.ctl[S.level];S.ctlFd=null;ctlRefreshRun();
+  ctlMsg=who==='kid'?{lv:S.level,t:'Contrôle supprimé.',undo:1}:null;save()}
+function ctlUndo(){const D=S.ctlDel&&S.ctlDel[S.level];if(!D||!D.c||ctlOf())return false;S.ctl[S.level]=D.c;delete S.ctlDel[S.level];S.ctlFd=null;ctlMsg=null;ctlRefreshRun();save();return true}
+function ctlRecent(sb){const D=S.ctlDel&&S.ctlDel[S.level];return D&&D.c&&D.c.s===sb&&Date.now()-D.at<864e5?D.c:null}
+function ctlChRender(sb,c){const F=SUBJECTS[sb];if(!F){$('ctlCh').innerHTML='';return}const l=ficheList(sb),x=c&&c.s===sb?ctlX(c):null,hasGen=new Set(ctlMeta({c:{s:sb}}).flatMap(z=>z.o.map(o=>o[0]))),kid=ctlWho==='kid';
+  $('ctlCh').innerHTML=F.chapters.map((ch,i)=>{const on=!!x&&x.ch.includes(ch),ns=sb==='Maths'?l.filter(f=>f.at===i&&f.nk):[],sel=x&&x.sel[ch]||[];
+    return `<div class="ctlc"><label><input type="checkbox" name="ctlCh" value="${i}"${on?' checked':''}> <span>${esc(ch)}${hasGen.has(ch)?'':' <span class="muted">(fiche seulement)</span>'}</span></label>${ns.length>1?`<fieldset class="ctln"${on?'':' hidden'}><legend>${kid?'Ton contrôle porte sur une partie seulement ? Coche-la.':'Le contrôle porte sur une partie seulement ? Cochez-la.'}</legend>${ns.map(f=>`<label><input type="checkbox" name="ctlNk" value="${esc(f.nk)}"${sel.includes(f.nk)?' checked':''}> <span>${esc(f.titre||ch)}</span></label>`).join('')}</fieldset>`:''}</div>`}).join('')}
+function ctlSelDate(){const w=(document.querySelector('#ctlWhen input:checked')||{}).value||'1';return w==='x'?$('ctlDate').value:plusDays(+w)}
+function ctlDateInfo(){const d=ctlSelDate(),ok=/^\d{4}-\d\d-\d\d$/.test(d||''),n=ok?ctlDays(d):NaN,kid=ctlWho==='kid',dow=ok?new Date(d+'T12:00:00').getDay():-1,we=n>=1&&n<=14&&(dow===0||dow===6);
+  $('ctlWk').hidden=!we;$('ctlWk').textContent=we?`Un contrôle le ${dow===0?'dimanche':'samedi'} ? ${kid?'Vérifie':'Vérifiez'} la date.`:'';
+  const hw=$('ctlHow');hw.hidden=kid||!(n>=1&&n<=14);hw.textContent=hw.hidden?'':n>=4?`Dans ${n} jours : la fiche du jour portera sur ces chapitres et 1 exercice sur 3 de chaque mission les préparera, puis les 3 exercices les 3 derniers jours.`:'La fiche du jour et les 3 exercices de chaque mission prépareront ce contrôle jusqu\'à la veille.';ctlTypo($('ctlWhen').parentNode)}
+function ctlPauseNote(){const sb=(document.querySelector('#ctlSubj input:checked')||{}).value,p=$('ctlPaused'),z=!!sb&&!S.subj.includes(sb),kid=ctlWho==='kid';p.hidden=!z;
+  p.textContent=!z?'':kid?`${sb} n'est plus dans tes matières : tes révisions pour ce contrôle restent en pause. Demande à tes parents de la recocher.`:`« ${sb} » n'est plus cochée dans les matières prioritaires : les révisions restent en pause. Recochez-la dans « Objectif fixé par vous » pour les reprendre.`;ctlTypo(p)}
+function ctlOpen(who,back){ctlWho=who;ctlBack=back||null;const c=ctlOf(),on=Object.keys(SUBJECTS).filter(k=>S.subj.includes(k)),pz=c&&SUBJECTS[c.s]&&!on.includes(c.s)?c.s:null,subs=pz?[...on,pz]:on,kid=who==='kid';
+  $('ctlT').textContent=kid?'Ton prochain contrôle':'Prochain contrôle'+(S.kid?' de '+S.kid:'');
+  $('ctlIntro').textContent=kid?'Choisis la matière, la date, puis 1 à 4 chapitres. Tes missions les feront réviser les jours d\'avant.':'Classe de '+S.level+'. Choisissez la matière, la date, puis 1 à 4 chapitres : les missions les feront réviser les jours d\'avant.';
+  const s0=c&&subs.includes(c.s)?c.s:subs.includes('Maths')?'Maths':subs[0];
+  $('ctlSubj').innerHTML=subs.map(k=>`<label><input type="radio" name="ctlS" value="${esc(k)}"${k===s0?' checked':''}> <span>${esc(k)}${k===pz?' (en pause)':''}</span></label>`).join('');
+  ctlChRender(s0,c);ctlPauseNote();const n=c?ctlDays(c.d):1,w=n>=1&&n<=3?String(n):c&&n>3&&n<=14?'x':'1',L=['Demain','Après-demain','Dans 3 jours'];
+  document.querySelectorAll('#ctlWhen input').forEach(i=>{i.checked=i.value===w;if(+i.value)i.nextElementSibling.textContent=L[+i.value-1]+' ('+ctlWD(plusDays(+i.value))+')'});$('ctlDate').min=plusDays(1);$('ctlDate').max=plusDays(14);$('ctlDate').value=w==='x'?c.d:plusDays(4);$('ctlOther').hidden=w!=='x';
+  $('ctlDelRow').hidden=!c;$('ctlErr').textContent='';$('ctlDate').removeAttribute('aria-invalid');ctlDateInfo();$('ctlGate').classList.add('show');ctlTypo($('ctlForm'));requestAnimationFrame(()=>$('ctlT').focus())}
+function ctlFocusHome(){if(ctlWho==='parent'){$('ctlPH').focus();return}const b=$('ctlBox');if(b&&!b.hidden&&b.offsetParent){b.focus();return}const a=$('ctlAdd');if(a&&a.offsetParent)a.focus()}
+function ctlClose(home){$('ctlGate').classList.remove('show');const b=ctlBack;ctlBack=null;if(home){ctlFocusHome();return}if(b&&b.isConnected&&!b.hidden&&b.offsetParent)b.focus();else ctlFocusHome()}
+function ctlAfter(note,undo){if($('v-aujourdhui').classList.contains('on'))renderToday();renderCtlParent();if(note!==undefined){const p=$('ctlPNote');if(ctlWho==='parent'){p.innerHTML=esc(note)+(undo?' <button class="btn alt" type="button" id="ctlPUndo">Annuler</button>':'');ctlTypo(p)}else p.textContent=''}}
+function renderCtlParent(){const el=$('ctlPBody');if(!el)return;ctlTick();const c=ctlOf(),x=ctlX(c),who=S.kid?esc(S.kid):'votre enfant',fd=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});let h='';
+  if(x){const st=ctlStats(x.c,S.level),nf=(x.c.fl||[]).length,by=x.c.by==='kid'?who:x.c.by==='parent'?'un parent':'';
+    h+=`<p><b>${esc(x.c.s)} · ${fd(x.c.d)}</b> ${x.n===1?'(demain)':x.n>1?'(dans '+x.n+' jours)':x.n===0?'(aujourd\'hui)':'(passé)'}</p><p>${esc(ctlChTxt(x,true))}</p>`;
+    if(x.paused)h+=`<p class="ctlwarn">Révisions en pause : « ${esc(x.c.s)} » n'est plus cochée dans les matières prioritaires, les missions ne préparent plus ce contrôle. Recochez-la et enregistrez pour reprendre.</p>`;
+    else if(x.n>=1&&!ctlRunOn(x))h+=`<p class="muted" style="text-align:left">La mission d'aujourd'hui était déjà commencée : les exercices prépareront ce contrôle à partir de la prochaine mission.</p>`;
+    else if(x.n>=4)h+=`<p class="muted" style="text-align:left">Jusqu'à 4 jours avant : 1 exercice sur 3 de chaque mission sur ce contrôle, puis les 3 exercices les 3 derniers jours.</p>`;
+    h+=`<p>Depuis la saisie${x.c.from?' le '+new Date(x.c.from+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):''}${by?' (par '+by+')':''} : <b>${st.n} exercice${st.n>1?'s':''} fait${st.n>1?'s':''}</b> sur ${x.c.nk&&x.c.nk.length?'ces notions':'ces chapitres'}, dont ${st.ok} réussi${st.ok>1?'s':''} · ${nf} fiche${nf>1?'s':''} relue${nf>1?'s':''}.</p>`;
+    if(x.n<0)h+=`<p class="muted" style="text-align:left">Contrôle passé : ${who} dira comment il s'est passé sur l'écran Aujourd'hui.</p>`;
+    h+=`<div class="row">${x.n>=1?'<button class="btn alt" type="button" id="ctlPEdit">Modifier</button>':''}<button class="btn alt" type="button" id="ctlPDel">Supprimer</button></div>`}
+  else h+=`${c?'<p class="ctlwarn">Le contrôle enregistré ne correspond plus à un chapitre du programme : il est ignoré. Ajoutez-le à nouveau.</p>':''}<p class="muted" style="text-align:left">Aucun contrôle prévu en ${esc(S.level)}. Dites-nous le chapitre du contrôle : Plume le fait réviser les jours d'avant.</p><div class="row"><button class="btn" type="button" id="ctlPAdd">Ajouter un contrôle</button></div>`;
+  const oth=Object.keys(S.ctl||{}).filter(lv=>lv!==S.level&&ctlOf(lv));if(oth.length)h+=`<p class="note">Un contrôle est aussi enregistré en ${oth.map(esc).join(' et ')} : il reprendra si vous revenez à cette classe.</p>`;
+  const H=(S.ctlHist||[]).filter(e=>e&&e.s).slice(0,10),RL={bien:['Bien','good'],moyen:['Moyen','prog'],difficile:['Difficile','warn']};
+  h+=`<h3 style="margin-top:14px">Historique</h3>`+(H.length?`<ul class="log">${H.map(e=>{const r=RL[e.r]||['sans réponse',''];return `<li><span>${e.lv!==S.level?'<span class="tag">'+esc(e.lv)+'</span> ':''}<b>${esc(e.s)}</b> · ${esc((e.ch||[]).join(', '))}<br><span class="muted">${new Date(e.d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} · ${e.n||0} exercice${(e.n||0)>1?'s':''} dont ${e.ok||0} réussi${(e.ok||0)>1?'s':''}</span></span><span class="tag ${r[1]}">${r[0]}</span></li>`}).join('')}</ul>`:'<p class="muted" style="text-align:left">Pas encore de contrôle passé.</p>');
+  el.innerHTML=h;ctlTypo(el);
+  const j=$('ctlPJump');if(j)j.textContent='Prochain contrôle : '+(x&&x.n>=0?x.c.s+', '+(x.n===0?'aujourd\'hui':x.n===1?'demain':fd(x.c.d)):x?'comment s\'est-il passé ?':'en ajouter un')}
+$('ctlAdd').addEventListener('click',e=>ctlOpen('kid',e.currentTarget));
+$('ctlBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ctlMore')ctlMore();else if(b.id==='ctlEdit')ctlOpen('kid',b);else if(b.dataset.ctlr)ctlRate(b.dataset.ctlr);else if(b.dataset.ctlb)ctlBoostAns(b.dataset.ctlb==='1');
+  else if(b.dataset.ctlu){ctlWho='kid';if(ctlUndo())ctlMsg={lv:S.level,t:'C\'est remis : ton contrôle est de retour.'};renderToday();requestAnimationFrame(()=>$('ctlBox').focus())}});
+$('ctlPBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ctlPAdd'||b.id==='ctlPEdit')ctlOpen('parent',b);else if(b.id==='ctlPDel'){ctlWho='parent';ctlDelete('parent');ctlAfter('Contrôle supprimé.',true);$('ctlPH').focus()}});
+$('ctlPNote').addEventListener('click',e=>{if(!e.target.closest('#ctlPUndo'))return;ctlWho='parent';ctlAfter(ctlUndo()?'Contrôle remis.':'');$('ctlPH').focus()});
+$('ctlPJump').addEventListener('click',()=>{$('ctlPCard').scrollIntoView({block:'start'});$('ctlPH').focus({preventScroll:true})});
+$('ctlSubj').addEventListener('change',e=>{if(e.target.name==='ctlS'){ctlChRender(e.target.value,ctlOf());ctlPauseNote();$('ctlErr').textContent=''}});
+$('ctlCh').addEventListener('change',e=>{const i=e.target;if(i.name!=='ctlCh')return;const fs=i.closest('.ctlc').querySelector('.ctln');const n=document.querySelectorAll('#ctlCh input[name=ctlCh]:checked').length;
+  if(i.checked&&n>4){i.checked=false;$('ctlErr').textContent=ctlWho==='kid'?'4 chapitres au maximum : décoche d\'abord un autre chapitre.':'4 chapitres au maximum : décochez d\'abord un autre chapitre.';return}$('ctlErr').textContent='';
+  if(fs){fs.hidden=!i.checked;if(!i.checked)fs.querySelectorAll('input').forEach(x=>{x.checked=false})}});
+$('ctlWhen').addEventListener('change',()=>{const x=(document.querySelector('#ctlWhen input:checked')||{}).value==='x';$('ctlOther').hidden=!x;ctlDateInfo();if(x)$('ctlDate').focus()});
+$('ctlDate').addEventListener('input',ctlDateInfo);$('ctlDate').addEventListener('change',ctlDateInfo);
+$('ctlCancel').addEventListener('click',()=>ctlClose());
+$('ctlGate').addEventListener('click',e=>{if(e.target===$('ctlGate'))ctlClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ctlGate').classList.contains('show'))ctlClose()});
+$('ctlDel').addEventListener('click',()=>{ctlDelete(ctlWho);ctlAfter('Contrôle supprimé.',true);ctlClose(true)});
+$('ctlForm').addEventListener('submit',e=>{e.preventDefault();const kid=ctlWho==='kid',sb=(document.querySelector('#ctlSubj input:checked')||{}).value,F=SUBJECTS[sb];
+  const chs=F?[...document.querySelectorAll('#ctlCh input[name=ctlCh]:checked')].map(i=>F.chapters[+i.value]).filter(Boolean):[];
+  const nk=[...document.querySelectorAll('#ctlCh input[name=ctlNk]:checked')].filter(i=>!i.closest('fieldset').hidden).map(i=>i.value);
+  const d=ctlSelDate(),n=/^\d{4}-\d\d-\d\d$/.test(d||'')?ctlDays(d):NaN;
+  const bad=!F?['ctlSubj',kid?'Choisis une matière.':'Choisissez une matière.']:!chs.length?['ctlCh',kid?'Coche au moins un chapitre.':'Cochez au moins un chapitre.']:chs.length>4?['ctlCh',kid?'4 chapitres au maximum.':'4 chapitres au maximum.']:!(n>=1&&n<=14)?['ctlDate',kid?'Choisis une date entre demain et dans 14 jours.':'Choisissez une date entre demain et dans 14 jours.']:null;
+  $('ctlDate').removeAttribute('aria-invalid');
+  if(bad){$('ctlErr').textContent=bad[1];const el=bad[0]==='ctlDate'?$('ctlDate'):document.querySelector('#'+bad[0]+' input');if(bad[0]==='ctlDate')$('ctlDate').setAttribute('aria-invalid','true');if(el)el.focus();return}
+  const old=ctlOf(),prev=old&&old.s===sb?old:ctlRecent(sb);S.ctl[S.level]={s:sb,ch:chs,nk,d,from:prev&&prev.from?prev.from:today(),fl:prev&&Array.isArray(prev.fl)?prev.fl:[],by:prev&&prev.by?prev.by:ctlWho};if(S.ctlDel)delete S.ctlDel[S.level];S.ctlFd=null;if(S.ctlBoost)delete S.ctlBoost[S.level];ctlMsg=null;
+  ctlRefreshRun();save();const x=ctlLive();
+  ctlAfter(!x?(old?'Contrôle modifié.':'Contrôle enregistré.'):!ctlRunOn(x)?'Contrôle enregistré : la mission d\'aujourd\'hui était déjà commencée, les exercices le prépareront à partir de la prochaine mission.':(old?'Contrôle modifié.':'Contrôle enregistré : les missions le font réviser.'));ctlClose(true)});
+document.addEventListener('click',e=>{if(!e.target.closest('#steps a[href="#cours"],#cta[href="#cours"]'))return;const x=ctlLive();if(x&&SUBJECTS[x.c.s]){ctlMis=true;if(subj!==x.c.s){subj=x.c.s;ficheSel=null;ficheAt=null;chOpen.clear()}}},true);
+addEventListener('hashchange',()=>{if(location.hash!=='#cours')ctlMis=false});
 /* ---------- Démarrage ---------- */
 const rt=S.run&&S.run.d===today()?{t:S.run.tries||0,h:S.run.hints||0}:null;
 restoreFromEx();renderCours();renderEx();if(rt&&rt.t<3){tries=rt.t;hintsUsed=rt.h;renderHints();save()}route();
