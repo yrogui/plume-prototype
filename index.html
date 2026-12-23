@@ -308,6 +308,10 @@ body.lv-cp #ficheDone{position:sticky;bottom:calc(70px + env(safe-area-inset-bot
 #welcome{overflow-y:auto;align-items:start;overscroll-behavior:contain}#welcome>.card{margin:auto 0}
 .cpwel{margin:0;padding:10px 12px;border-radius:14px;border:2px solid var(--blue,#3355cc);background:var(--paper)}.cpwel a{color:var(--blue,#3355cc);font-weight:800;font-size:1.1em}body.lv-cp #exQ{font-size:1.25em}
 body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.cp-choix #checkBtn,body.lv-cp.cp-choix #typedBox,body.lv-cp.cp-choix #aiState{display:none!important}
+.cfalert{margin:0 0 16px;border:2px solid #c9792b;background:#fff7ec;background:light-dark(#fff7ec,#2e2416)}.cfinfo{margin:0 0 16px;padding:12px 16px;font-size:.95em}.cfinfo p{margin:4px 0}.cfinfo summary{cursor:pointer;font-weight:700;min-height:32px;padding:4px 0}.cfinfo ul{margin:4px 0;padding-left:20px}#gateForgot{justify-self:start;min-height:40px}#gateReset p{margin:0}.cfalert h2{margin:0 0 6px;font-size:1.15em}.cfalert p{margin:6px 0}.cfalert a{color:inherit}.cfalert ul{margin:6px 0;padding-left:20px}.cfalert li{margin:3px 0}.cfalert summary{cursor:pointer;font-weight:700;min-height:32px;padding:4px 0}.cfalert.cfold{border:1px solid var(--line);background:var(--paper)}.cfalert .cfhist{margin-top:8px}.cfdot{position:absolute;top:5px;left:calc(50% - 20px);line-height:0}.cfdot i{display:block;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--paper)}#openGate{position:relative}#openGate .cfdot{top:-4px;left:auto;right:-4px}
+
+/* tour 14 quater : repli pour iOS < 17.5, après les règles de base des encarts */
+@supports not (color:light-dark(#000,#fff)){.cfalert{background:#fff7ec;color:#1d1d1d}.cfalert.cfold,.cfinfo{background:#fff;color:#1d1d1d;border:1px solid #dcd6c8}.cfdot i{background:#2643a8;box-shadow:0 0 0 2px #fff}.cfalert a{color:#1d1d1d}.cfalert .note,.cfinfo .note,.cfalert .muted,.cfinfo .muted{color:#4a4a4a}.cfalert summary,.cfinfo summary{color:#1d1d1d}}
 </style>
 <script>
 /* Tour 10 : repli light-dark() pour Safari < 17.5 (et autres navigateurs anciens) */
@@ -519,6 +523,8 @@ body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.c
   </div>
 <div id="parentOpen" hidden>
     <div class="row" style="justify-content:space-between;margin:16px 0"><h2 id="parentH" tabindex="-1">Votre espace parent</h2><button class="btn alt" type="button" id="lockBtn">Verrouiller</button></div>
+    <div class="card cfalert" id="cfAlert" role="region" aria-labelledby="cfH" hidden></div>
+    <div class="card cfinfo" id="cfInfo"></div>
     <button class="btn alt" type="button" id="ctlPJump">Prochain contrôle</button>
     <div class="card" id="claimsCard" style="margin-bottom:16px"><h2>Demandes de votre enfant</h2><ul class="log" id="claims" style="margin-top:8px"></ul><p class="note">Les récompenses ne passent jamais par l'app : c'est vous qui les donnez, en vrai.</p><p class="note">L'IA lit l'écriture de votre enfant et propose des indices ; c'est le programme, pas l'IA, qui décide si une réponse est juste. Les copies ne servent jamais à entraîner une IA.</p></div>
     <div class="grid g2">
@@ -537,7 +543,7 @@ body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.c
         <fieldset class="consent" style="min-inline-size:0;border:1.5px solid var(--line,#ccc);border-radius:12px;padding:10px 12px"><legend style="font-weight:600;padding:0 4px">Lecture de l'écriture par l'IA (facultatif)</legend>
           <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aiConsent" style="margin-top:2px;width:22px;height:22px;flex:none" aria-describedby="aiConsentHelp aiConsentState"> <span>Parent : j'autorise Plume à envoyer l'image des réponses écrites de mon enfant à une IA (Claude, de la société Anthropic) pour qu'elle les lise.</span></label>
           <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" id="aiKid" style="margin-top:2px;width:22px;height:22px;flex:none"> <span>Enfant, avec votre aide : « Plume peut envoyer une image de ce que j'écris à un programme qui sait lire, pour m'aider. Je sais que je peux dire non. »</span></label>
-          <p class="note" id="aiConsentHelp" style="margin:6px 0 0">Les deux cases sont nécessaires. Seule l'image de la réponse est envoyée, sans prénom, via notre serveur relais qui ne la garde pas. Anthropic ne s'en sert pas pour entraîner ses modèles et la supprime sous 30 jours (plus longtemps seulement en cas d'abus signalé). Sans accord, votre enfant tape ses réponses au clavier : l'app marche de la même façon. Décocher une case retire l'accord tout de suite. <a href="#legal" data-lg="lg-rgpd">Détails dans Confidentialité</a>.</p>
+          <p class="note" id="aiConsentHelp" style="margin:6px 0 0">Les deux cases sont nécessaires. Seule l'image de la réponse est envoyée, sans prénom, via notre serveur relais qui ne la garde pas. Anthropic ne s'en sert pas pour entraîner ses modèles et la supprime sous 30 jours (plus longtemps seulement en cas d'abus signalé). Si l'IA lit autre chose qu'une réponse (par exemple une confidence), le texte lu n'est ni gardé ni affiché : vous êtes seulement prévenu dans l'espace parent, sans ce qui était écrit ; l'image envoyée suit la même règle que les autres (supprimée par Anthropic sous 30 jours environ). Les réponses tapées au clavier sont aussi vérifiées sur l'appareil, sans IA et sans rien envoyer : si un message inquiétant est repéré, vous êtes prévenu de la même façon, sans voir le texte. Sans accord, votre enfant tape ses réponses au clavier : l'app marche de la même façon. Décocher une case retire l'accord tout de suite. <a href="#legal" data-lg="lg-rgpd">Détails dans Confidentialité</a>.</p>
           <p class="note" id="aiConsentState" aria-live="polite" style="margin:4px 0 0"></p></fieldset>
         <p class="err" id="goalErr" aria-live="polite"></p><div class="row" id="goalSaveRow"><button class="btn" type="submit">Enregistrer</button><span class="muted" id="saved" aria-live="polite"></span></div>
         <p class="note">Les accompagnants (l'autre parent, les grands-parents) reçoivent un accès « suivi » : ils voient la mission du jour et les progrès, sans modifier l'objectif.</p>
@@ -564,9 +570,11 @@ body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.c
         <form class="card grid" id="pinForm" novalidate style="gap:10px">
           <h2>Code parent</h2>
           <p class="muted" id="pinState"></p>
+          <div id="pinOldRow" hidden><label for="pinOld">Code actuel</label><input type="text" inputmode="numeric" id="pinOld" maxlength="4" autocomplete="off" aria-describedby="pinErr" style="-webkit-text-security:disc"></div>
           <div class="grid g2" style="gap:10px"><div><label for="pinNew">Nouveau code (4 chiffres)</label><input type="text" inputmode="numeric" id="pinNew" maxlength="4" autocomplete="off" aria-describedby="pinErr" style="-webkit-text-security:disc"></div>
           <div><label for="pinNew2">Retapez-le</label><input type="text" inputmode="numeric" id="pinNew2" maxlength="4" autocomplete="off" aria-describedby="pinErr" style="-webkit-text-security:disc"></div></div>
-          <p class="err" id="pinErr" aria-live="polite"></p><div class="row"><button class="btn" type="submit">Changer le code</button><span class="muted" id="pinSaved" aria-live="polite"></span></div>
+          <div><label for="pinAns" id="pinQ"></label><input type="text" inputmode="numeric" id="pinAns" maxlength="5" autocomplete="off" aria-describedby="pinErr pinQHelp"><p class="note" id="pinQHelp" style="margin-top:4px">Cette question vérifie qu'un adulte choisit le code. Le code protège aussi les messages importants de Plume.</p></div>
+          <p class="err" id="pinErr" aria-live="polite"></p><div class="row"><button class="btn" type="submit" id="pinGo">Changer le code</button><span class="muted" id="pinSaved" aria-live="polite"></span></div>
         </form>
         <div class="card">
           <h2>Ce que Plume a remarqué</h2>
@@ -594,6 +602,7 @@ body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.c
       <li>Plume garde ton prénom, ta classe, tes réponses, tes progrès, l'heure de tes missions et avec qui tu révises. Rien d'autre sur toi : ni ton nom de famille, ni ta photo, ni ton école.</li>
       <li>Quand tu écris sur le cahier (au stylet, au doigt ou à la souris) et que la lecture est activée, une IA lit ta réponse ; c'est Plume qui vérifie si elle est juste. Ta copie ne sert pas à entraîner l'IA.</li>
       <li>L'image de ta réponse est gardée <mark>[30 jours]</mark>, puis effacée.</li>
+      <li id="lg-enfant-cf">Si Plume lit sur ton cahier un message qui n'est pas une réponse, il ne l'affiche pas et prévient ton parent, sans lui dire ce qui était écrit. Le texte lu n'est ni gardé ni affiché. L'image de ta page, elle, est gardée environ 30 jours par Anthropic (l'entreprise de l'IA), comme les autres, puis effacée. Si tu tapes ta réponse au clavier, Plume la vérifie aussi, sur l'appareil (rien n'est envoyé) : si c'est un message qui inquiète, il prévient ton parent, sans lui montrer ce que tu as écrit. Plume ne garde que les réponses au bon format : un nombre, un seul mot, ou exactement ce que demande l'exercice.</li>
       <li>Tes parents et les proches qu'ils invitent voient tes progrès. Personne d'autre.</li>
       <li>Pas de publicité, et tes données ne sont jamais vendues.</li>
       <li>Tu peux demander à tes parents d'effacer tes données quand tu veux, ou nous écrire toi-même à <mark>[adresse e-mail]</mark>.</li>
@@ -647,6 +656,8 @@ body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.c
       <li>Améliorer les exercices à partir de statistiques agrégées et pseudonymisées : intérêt légitime. Vous pouvez vous y opposer à tout moment.</li>
       <li>Donner un accès « suivi » aux accompagnants que vous invitez : intérêt légitime, avec droit d'opposition. Chaque accompagnant reçoit un e-mail qui explique pourquoi, ce qu'il verra et comment refuser ; son e-mail ne sert qu'à cet accès.</li>
     </ul>
+    <h3>Si l'IA lit autre chose qu'une réponse</h3>
+    <p id="lg-confidence">Si l'IA lit autre chose qu'une réponse et que cela ressemble à une confidence (santé, grande tristesse, violence, harcèlement, secret inquiétant), même à côté d'une réponse, Plume n'affiche pas et ne garde pas le texte lu : notre serveur relais ne le renvoie pas à l'app, et l'appareil note seulement la date et l'heure. Le parent est prévenu dans l'espace parent, sans ce qui était écrit, avec les numéros 119, 3018, 3114 et, en cas de danger immédiat, 15, 17 ou 112 ; tant que le code parent de la démo n'a pas été changé, il est d'abord invité à choisir le sien. Ce signalement reste sur cet appareil. L'image envoyée pour la lecture suit la même règle que les autres images : Anthropic la supprime sous 30 jours environ (plus longtemps seulement en cas d'abus signalé). L'enfant en est informé dans « Tes données, expliquées simplement ». Si un parent nous signale une détresse, nous l'orientons vers le 119, le 3018 ou le 3114. L'alerte est graduée : « léger » quand l'enfant semble parler d'un malaise ou d'une émotion, « sérieux » pour la violence, un abus, un danger ou l'envie de mourir, et dans le doute. Quand l'enfant tape sa réponse au clavier, un filtre de mots sur l'appareil (sans IA : rien n'est envoyé) repère de la même façon les mots inquiétants, hors des mots attendus par l'exercice ; le texte tapé n'est pas gardé. La demande de changement de contrôle que l'enfant peut écrire passe par le même filtre ; si elle est repérée, son texte n'est pas gardé. Une réponse tapée n'est conservée dans le journal que si elle a le format attendu : un nombre (avec son unité), un seul mot, ou exactement la forme attendue par l'exercice. Voir ces alertes, les marquer comme vues et activer la lecture par l'IA demandent un code parent personnel ; après 5 codes faux, l'entrée est bloquée 30 secondes, puis deux fois plus longtemps à chaque nouvel essai faux (10 minutes au plus). En cas de code oublié, la réinitialisation garde les alertes et remet en avant celles vues dans les 30 derniers jours ; l'historique des codes choisis, changés et des réinitialisations est affiché dans l'espace parent.</p>
     <h3>Ce que nous ne faisons pas</h3>
     <ul>
       <li>Pas de publicité, pas de revente de données, pas de profilage commercial.</li>
@@ -708,6 +719,14 @@ body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.c
     <input type="text" inputmode="numeric" id="gateCode" aria-label="Code parent à 4 chiffres" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" aria-describedby="gateErr">
     <div class="row"><button class="btn" type="submit">Valider</button><button class="btn alt" type="button" id="gateCancel">Annuler</button></div>
     <p class="err" id="gateErr" aria-live="polite"></p>
+    <p class="muted" id="gateWait" hidden></p>
+    <button type="button" class="linkish" id="gateForgot" hidden>Code oublié ?</button>
+    <div id="gateReset" hidden class="grid" style="gap:10px">
+      <p id="gateResetTxt">Réinitialiser l'espace parent efface le code, l'objectif, les récompenses, les accompagnants et l'accord de lecture par l'IA. Les progrès de votre enfant sont gardés, et les messages importants de Plume aussi : ceux des 30 derniers jours seront affichés en haut de l'espace parent, même s'ils avaient déjà été vus.</p>
+      <div><label for="gateResetAns" id="gateResetQ"></label><input type="text" inputmode="numeric" id="gateResetAns" maxlength="5" autocomplete="off" aria-describedby="gateResetErr"></div>
+      <p class="err" id="gateResetErr" aria-live="polite"></p>
+      <div class="row"><button class="btn" type="button" id="gateResetGo">Réinitialiser</button><button class="btn alt" type="button" id="gateResetBack">Retour</button></div>
+    </div>
   </form>
 </div>
 
@@ -10307,7 +10326,7 @@ $('legalBack').addEventListener('click',e=>{if(prevHash&&prevHash!=='#legal'){e.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('parentOpen').hidden)$('lockBtn').click()});
 function showStreak(){const n=inWeek(0),g=pw(0),w=weekStreak();$('streakN').textContent='Semaine : '+Math.min(n,g)+'/'+g+(w?' · '+w+' sem. tenue'+(w>1?'s':''):'');$('streak').setAttribute('aria-label','Cette semaine : '+n+' missions sur '+g+(w?', '+w+' semaine'+(w>1?'s':'')+' tenue'+(w>1?'s':'')+' de suite':''));$('streak').classList.toggle('zero',!n&&!w)}
 function weekStreak(){let n=0;for(let k=inWeek(0)>=pw(0)?0:1;k<52&&inWeek(k)>=pw(k);k++)n++;return n}
-function tabDot(){const a=document.querySelector('nav.tabs a[data-v=parent]');let d=a.querySelector('.dot');const n=S.claims.filter(c=>c.status!=='accordée').length;if(n&&!d){d=document.createElement('span');d.className='dot';a.append(d)}if(d){if(n){d.textContent=n;a.setAttribute('aria-label','Parent, '+n+' demande'+(n>1?'s':''))}else{d.remove();a.removeAttribute('aria-label')}}}
+function tabDot(){cfDot();const a=document.querySelector('nav.tabs a[data-v=parent]');let d=a.querySelector('.dot');const n=S.claims.filter(c=>c.status!=='accordée').length;if(n&&!d){d=document.createElement('span');d.className='dot';a.append(d)}if(d){if(n){d.textContent=n;a.setAttribute('aria-label','Parent, '+n+' demande'+(n>1?'s':''))}else{d.remove();a.removeAttribute('aria-label')}}}
 
 /* ---------- Aujourd'hui ---------- */
 function weekHTML(lbl='mission faite'){const L=['L','M','M','J','V','S','D'];const d=new Date();const dow=(d.getDay()+6)%7;
@@ -10716,12 +10735,88 @@ function renderFicheLink(){const r=exFiche(set&&set[cur]),f=$('fb'),show=!!r&&(h
 function renderHints(){const ex=set[cur];[...$('hintDots').children].forEach((d,i)=>d.classList.toggle('on',i<hintsUsed));$('hintText').innerHTML=hintsUsed?'<ol>'+[...Array(Math.min(hintsUsed,2))].map((_,i)=>'<li>'+esc(hintAt(ex,i))+'</li>').join('')+'</ol>':'Aucun pour l\'instant.';const hb=$('hintBtn');hb.hidden=hintsUsed>=2||done;renderFicheLink();if(S.run&&!bonusMode){S.run.tries=tries;S.run.hints=hintsUsed;save()}}
 function fb(cls,html){const f=$('fb');f.className='feedback show '+cls;f.innerHTML=html;typo(f);renderFicheLink();const cp=S.level==='CP'&&$('v-cahier').classList.contains('on');if(cp)cpFbSpeak(f);document.body.classList.toggle('cp-ko',cp&&cls==='ko');requestAnimationFrame(()=>{cp&&cls!=='ok'?cpFbScroll(f):f.scrollIntoView({block:'nearest',behavior:cp||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(cp){cpNextVis();cpFit(false)}})}
 function confetti(N=40){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';const cols=[getComputedStyle(document.documentElement).getPropertyValue('--heroFill'),'#ffd84d','#6fd8a2','#8ea6ff','#ff9b73'];const fbR=$('fb').getBoundingClientRect(),top0=Math.max(10,Math.min(85,fbR.top/innerHeight*100));for(let i=0;i<N;i++){const p=document.createElement('i');p.style.left=(30+Math.random()*40)+'%';p.style.setProperty('--t',top0+'%');p.style.background=cols[i%cols.length];p.style.setProperty('--x',(Math.random()*360-180)+'px');p.style.setProperty('--y',(Math.random()*-320-60)+'px');p.style.setProperty('--r',(Math.random()*540-270)+'deg');c.append(p)}document.body.append(c);setTimeout(()=>c.remove(),1500)}
+/* tour 14 : alerte confidence. Hors sujet ou confidence possible : on ne garde ni n'affiche rien du texte lu.
+   La confidence prime sur la réponse (concern:true avec kind answer, relais v1.4). */
+function cfClean(v){if(!v||typeof v!=='object')return v;const k=v.concern===true||v.kind==='concern'?'concern':v.kind==='off_topic'?'off_topic':'answer';return k==='answer'?v:k==='concern'?{kind:k,level:v.level==='léger'?'léger':'sérieux'}:{kind:k}}
+const CF_KEEP=50;
+function cfList(){return(Array.isArray(S.concerns)?S.concerns:[]).filter(c=>c&&+c.t)}
+function cfUnseen(){return cfList().filter(c=>!c.seen).length+((S.cfOld&&+S.cfOld.unseen)||0)}
+/* au-delà de CF_KEEP : les plus anciens (déjà vus d'abord) sont résumés dans S.cfOld {n, unseen, from, to} */
+function cfNote(lv){const L=cfList().concat([{t:Date.now(),seen:false,lv:lv==='léger'?'léger':'sérieux'}]);
+  while(L.length>CF_KEEP){let i=L.findIndex(c=>c.seen);if(i<0)i=0;const c=L.splice(i,1)[0],o=S.cfOld&&S.cfOld.n?S.cfOld:{n:0,unseen:0,ser:0,from:c.t,to:c.t};o.n++;if(!c.seen){o.unseen++;if(c.lv!=='léger'&&o.ser!==undefined)o.ser++}o.from=Math.min(o.from,c.t);o.to=Math.max(o.to,c.t);S.cfOld=o}
+  S.concerns=L;save();cfDot()}
+function cfDay(t,y){const d=new Date(t);return(d.getDate()===1?'1er':d.getDate())+' '+d.toLocaleDateString('fr-FR',{month:'long'})+(y?' '+d.getFullYear():'')}
+function cfRange(a,b){const A=new Date(a),B=new Date(b);if(A.toDateString()===B.toDateString())return'le '+cfDay(a,1);const sy=A.getFullYear()===B.getFullYear();
+  return'du '+(sy&&A.getMonth()===B.getMonth()?(A.getDate()===1?'1er':A.getDate()):cfDay(a,!sy))+' au '+cfDay(b,1)}
+function cfDot(){const n=cfUnseen();document.querySelectorAll('nav.tabs a[data-v=parent],#openGate').forEach(a=>{let d=a.querySelector('.cfdot');
+  if(n&&!d){d=document.createElement('span');d.className='cfdot';d.innerHTML='<i aria-hidden="true"></i><span class="sr"> (nouveau)</span>';a.append(d)}if(!n&&d)d.remove()})}
+function cfDate(t){const d=new Date(t);return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+/* tour 14 ter : alerte graduée, « J'ai vu » réservé au parent entré avec son code personnel, rappel hebdomadaire */
+let cfAuth=false;
+const CF_119='<li><b><a href="tel:119">119</a></b> : Allô Enfance en danger, gratuit, 24 h/24.</li>',CF_3018='<li><b><a href="tel:3018">3018</a></b> : harcèlement et violences numériques, gratuit, 9 h-23 h.</li>';
+const CF_HELP=`<ul class="cfnum">${CF_119}${CF_3018}<li><b><a href="tel:3114">3114</a></b> : prévention du suicide, gratuit, 24 h/24, aussi pour l'entourage.</li><li>Danger immédiat : <b><a href="tel:15">15</a></b>, <b><a href="tel:17">17</a></b> ou <b><a href="tel:112">112</a></b>.</li><li><b><a href="sms:114">114</a></b> : urgence par SMS, si parler est impossible ou dangereux, gratuit, 24 h/24.</li></ul><p class="note">Ce signalement reste sur cet appareil.</p>`;
+const CF_HELP_L=`<p>Si vous êtes inquiet, vous pouvez aussi appeler :</p><ul class="cfnum">${CF_119}${CF_3018}</ul><p class="note">Ce signalement reste sur cet appareil.</p>`;
+function cfSer(U,O){return U.some(c=>c.lv!=='léger')||!!(O&&O.unseen&&(O.ser===undefined||O.ser>0))}
+function cfLastReset(){const h=(Array.isArray(S.pinHist)?S.pinHist:[]).filter(x=>x&&x.k==='reset');return h.length?h[h.length-1].t:0}
+function cfInfo(){const el=$('cfInfo');if(!el)return;const H=(Array.isArray(S.pinHist)?S.pinHist:[]).filter(x=>x&&+x.t),ch=H.filter(x=>x.k==='choisi'||x.k==='changé'),rs=cfLastReset();
+  let h='<p><b>Les alertes de Plume restent sur cet appareil</b> : ouvrez l\'espace Parent une fois par semaine pour les voir.</p>';
+  h+=S.pinSet?`<p id="cfVisit">${S.pvPrev?'Votre visite précédente avec votre code : le '+esc(cfDate(S.pvPrev))+'.':'Première visite avec votre code sur cet appareil.'}</p>`:'';
+  if(ch.length){const c=ch[ch.length-1];h+=`<p id="cfPinAt">Code parent ${c.k==='changé'?'changé':'choisi'} le ${esc(cfDate(c.t))}.${rs?' Espace parent réinitialisé (code oublié) le '+esc(cfDate(rs))+'.':''} Si ce n'est pas vous, changez le code.</p>`}
+  else if(rs)h+=`<p id="cfPinAt">Espace parent réinitialisé (code oublié) le ${esc(cfDate(rs))}.</p>`;
+  if(H.length)h+=`<details id="cfPinHist"><summary>Historique du code parent (${H.length})</summary><ul>${H.slice().reverse().map(x=>`<li>Le ${esc(cfDate(x.t))} : ${x.k==='reset'?'espace parent réinitialisé (code oublié)':x.k==='changé'?'code changé':'code choisi'}</li>`).join('')}</ul></details>`;
+  if(S.level==='CP')h+='<p id="cfCP">En CP, Plume n\'utilise pas la lecture par l\'IA : votre enfant répond avec des boutons. Une alerte ne pourrait venir que du filtre de mots de l\'appareil, quand l\'enfant tape du texte ; or en CP il ne tape jamais de texte : Plume ne vous signalera donc rien. Restez attentif à ce qu\'il vous dit.</p>';
+  el.innerHTML=h}
+function renderCf(){const el=$('cfAlert');if(!el)return;cfDot();cfInfo();const L=cfList(),O=S.cfOld&&S.cfOld.n?S.cfOld:null,U=L.filter(c=>!c.seen),V=L.filter(c=>c.seen),nu=cfUnseen(),ns=V.length+(O?O.n-O.unseen:0);
+  el.classList.toggle('cfold',!nu);el.hidden=!(nu||(ns&&S.pinSet));if(el.hidden){el.innerHTML='';return}
+  if(!S.pinSet){const rs=cfLastReset();el.innerHTML=`<h2 id="cfH" tabindex="-1">Choisissez votre code parent pour voir un message important.</h2><p>${rs?'L\'espace parent a été réinitialisé le '+esc(cfDate(rs))+' : les messages importants ont été gardés. ':''}Le code de la démo (2580) est visible par tous. Choisissez le vôtre plus bas : le message s'affichera ici.</p><div class="row"><button class="btn" type="button" id="cfPin">Choisir mon code</button></div>`;
+    $('cfPin').addEventListener('click',()=>{const f=$('pinNew');f.scrollIntoView({block:'center'});f.focus({preventScroll:true})});return}
+  let h='';
+  if(nu){const ts=U.map(c=>+c.t).concat(O&&O.unseen?[O.from,O.to]:[]),a=Math.min(...ts),b=Math.max(...ts),ser=cfSer(U,O),ag=U.some(c=>c.again);
+    const one=nu===1&&U.length===1;
+    h+=one?`<h2 id="cfH" tabindex="-1">Un message à lire</h2><p>Le ${esc(cfDate(U[0].t))}, ${ser?'Plume a lu un message qui n\'était pas une réponse et qui pourrait être une confidence.':'Plume a lu un message où votre enfant semblait parler de lui (par exemple d\'un malaise ou d\'une émotion).'} Nous ne l'avons ni gardé ni affiché.</p>`
+      :`<h2 id="cfH" tabindex="-1">Des messages à lire</h2><p><b>${nu} messages ${esc(cfRange(a,b))}</b> : ${ser?'Plume a lu des messages qui n\'étaient pas des réponses et qui pourraient être des confidences.':'Plume a lu des messages où votre enfant semblait parler de lui (par exemple d\'un malaise ou d\'une émotion).'} Nous ne les avons ni gardés ni affichés.</p><details class="cfdet"><summary>Voir les dates</summary><ul>${U.slice().reverse().map(c=>`<li>Le ${esc(cfDate(c.t))}${c.again?' (déjà vu avant la réinitialisation du code)':''}</li>`).join('')}${O&&O.unseen?`<li>${O.unseen} plus ancien${O.unseen>1?'s':''}, ${esc(cfRange(O.from,O.to))} (heures non conservées)</li>`:''}</ul></details>`;
+    if(ag)h+=`<p class="note">${one?'Ce message avait':'Certains messages avaient'} été marqué${one?'':'s'} comme vu${one?'':'s'} avant la réinitialisation du code parent (par vous ou par quelqu'un d'autre) : ${one?'il est':'ils sont'} remis en avant.</p>`;
+    h+=ser?`<p>Parlez-en calmement avec votre enfant, sans le presser. Pour être aidé ou conseillé :</p>${CF_HELP}`:`<p>Parlez-en tranquillement avec lui.</p>${CF_HELP_L}`;
+    h+=cfAuth?'<div class="row"><button class="btn" type="button" id="cfSeen">J\'ai vu</button></div>':'<p class="note" id="cfSeenHow">Pour le marquer comme vu, verrouillez l\'espace parent puis rouvrez-le avec votre code.</p>'}
+  if(ns)h+=`<details class="cfhist"${nu?'':' open'}><summary${nu?'':' id="cfH"'}>Messages déjà vus (${ns})</summary><ul>${V.slice().reverse().map(c=>`<li>Le ${esc(cfDate(c.t))}, vu le ${esc(cfDate(c.seenAt||c.t))}</li>`).join('')}${O&&O.n-O.unseen?`<li>${O.n-O.unseen} plus ancien${O.n-O.unseen>1?'s':''}, ${esc(cfRange(O.from,O.to))}</li>`:''}</ul>${nu?'':`<p>Pour être aidé ou conseillé :</p>${CF_HELP}`}</details>`;
+  el.innerHTML=h;
+  $('cfSeen')?.addEventListener('click',()=>{if(!cfAuth||!S.pinSet)return;const n=Date.now();S.concerns=cfList().map(c=>{if(c.seen)return c;const d={...c,seen:true,seenAt:n};delete d.again;return d});if(S.cfOld){S.cfOld.unseen=0;if(S.cfOld.ser!==undefined)S.cfOld.ser=0}save();renderCf();$('parentH').focus()})}
+/* tour 14 ter : réponses tapées. Filtre local par mots (sans IA, rien n'est envoyé) et réponse gardée seulement si courte et au format attendu */
+const cfNorm=t=>' '+String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').replace(/([a-z])\1{2,}/g,'$1').trim()+' ';
+const CF_SER=/^(tap(e|es|ent|er|ait|aient|ee|ees)?|tappe|tappes|tappent|tapper|frap\w*|cogn(e|es|ent|er|ait)|bat|bats|bat(ent|tent|tu|tue|tus|tre|re|ait|tait)|mour(ir|ire|rir|ri|i)|meur(s|t|e|ent|re)|mort|morte|morts|crever|creve|suicid\w*|suisid\w*|tu(er|e|es|ent|ee|ait|erai|era)|secret\w*|secre|secres|segret\w*|segre|sekret\w*|sekre|touch(e|es|ent|er|ait|ee)|tripot\w*|harcel\w*|harsel\w*|arcel\w*|arsel\w*|viol|viols|viol(e|ee|er|ait|ent)|violen\w*|abus\w*|coups|bless(e|es|er|ee|ure)|blese|couteau|disparaitre|gifl\w*|jifl\w*|claqu(e|es|ee|er|ait|ent)|scarifi\w*|scarif|moqu\w*|insult\w*|rack?et\w*|bully|bulli\w*|bullying)$/;
+const CF_LIG=/^(mal|malade|peur|peurs|peure|triste|tristes|trist|pleur\w*|malheureu\w*|saign\w*|sad|scared|afraid|frightened|cry|crying|cried|lonely|unhappy)$/;
+const CF_PHR=/ (personne (ne )?m ?aime|personne (ne )?veut de moi|me faire du mal|me tuer|envie de vivre|marre de vivre|me suicider|veu[xt]? mourir|veu[xt]? (plus|pas) vivre|ve (plus|pas) vivre|je me (coupe|blesse|fais du mal)(?! (les|mes|des|du|la|le) (ongles|cheveux|pain|frange))|(deteste|hais|deteste) (ma|la) vie|i (want|wanna) (to )?die|kill (my ?self|me)|(he|she|they|dad|daddy|mum|mummy|mom|mommy|mother|father|brother|sister) (hits|hit|beats|beat|hurts|hurt|kicks|touches) me|hurt me|hurts me|nobody (loves|likes) me|no one (loves|likes) me|i hate my life|me pincen?t?|me tiren?t? les cheveux|m enferm\w*|bisous bizarre\w*|i m being bullied) /;
+/* expressions sans inquiétude, retirées avant la recherche de mots */
+const CF_EXC=/ (j ai |j avais |on a |il a |elle a |tu as |tu avais |il avait |elle avait )?(du mal (a|avec|pour)|mal (compris|comprendre|fait|faite|faits|lu|lire|ecrit|ecrite|calcule|compte|recompte|copie|recopie|vu|entendu|place|range|reflechi|pose|trace|mesure|retenu|appris|joue|tape|recopiee|recopie|regarde)|pas (si |trop |tres |du tout |)mal|peur de (me tromper|tromper|rater|pas reussir|ne pas reussir|faire faux|faire une faute|faire des fautes|mal faire|me planter|pas y arriver|ne pas y arriver|echouer|avoir faux|oublier|ne pas savoir|pas savoir|pas finir|ne pas finir)|(n )?(ai|a|avais) pas peur|(il |elle )?bat (le|son|un|les) record\w*|tape (sur|la|les) (touche|touches|reponse)|(touche|touches) (du|le|la) clavier|touchen?t? (le|la|les|un|une|l) (mur|sol|ballon|balle|but|filet|cible|bord|plafond|ligne|eau|cercle|carre|point|cote|segment|droite)) /g;
+function cfExempt(ex){if(!ex)return new Set();const f=[ex.q,ex.show,ex.sol,ex.ans,ex.alts,ex.loose,ex.cands,ex.choix].map(x=>Array.isArray(x)?x.map(y=>typeof y==='object'&&y?Object.values(y).join(' '):y).join(' '):x==null?'':String(x)).join(' ');return new Set(cfNorm(f).trim().split(' '))}
+function cfWords(text,ex){const n0=cfNorm(text),X=cfExempt(ex);let lv='';
+  if(CF_PHR.test(n0)&&!CF_PHR.test(cfNorm([...X].join(' '))))return'sérieux';
+  let n=n0;for(let k=0;k<3;k++)n=n.replace(CF_EXC,'  ');
+  for(const w of n.trim().split(/ +/)){if(!w||X.has(w))continue;if(CF_SER.test(w))return'sérieux';if(CF_LIG.test(w))lv='léger'}
+  return lv||null}
+const CF_NUM=/^[-+−]?\d[\d\s]*([.,]\d+)?(\s*\/\s*\d+)?$/;
+const CF_UNIT=/^(mm|cm|dm|m|dam|hm|km|mg|cg|dg|g|kg|t|ml|cl|dl|l|hl|h|min|s|€|%|°|°c|m²|cm²|dm²|km²|m³|cm³|dm³|ans?|jours?|j|heures?|minutes?|secondes?|euros?|centimes?|cts?|mois|semaines?)\.?$/i;
+/* tour 14 quater : une réponse tapée n'est gardée et réaffichée que si c'est un nombre (avec unité), un seul mot, ou exactement la forme attendue */
+function cfKeep(ex,read){const r=String(read==null?'':read).replace(/\s+/g,' ').trim(),NC='(réponse non conservée)';if(!r)return'';
+  if(r.length>30)return NC;
+  const tk=r.split(' ');
+  if(tk.length<=6&&/\d/.test(r)&&tk.every(x=>CF_NUM.test(x)||CF_UNIT.test(x)||/^\d+([.,]\d+)?/.test(x)&&CF_UNIT.test(x.replace(/^\d+([.,]\d+)?/,''))||/^\d+[h:]\d\d$/i.test(x)||/^[+\-−×x:=÷*\/]$/.test(x)))return r;
+  if(tk.length===1&&r.length<=20&&/^\p{L}[\p{L}'’\-]*[.!]?$/u.test(r))return r;
+  if(ex){const f=[ex.show,ex.ans].concat(Array.isArray(ex.alts)?ex.alts:[],Array.isArray(ex.loose)?ex.loose:[],Array.isArray(ex.cands)?ex.cands:[]).filter(x=>x!=null&&typeof x!=='object').map(x=>cfNorm(x));if(f.includes(cfNorm(r)))return r}
+  return NC}
+const cfShow=(ex,read)=>{const k=cfKeep(ex,read);return k==='(réponse non conservée)'?'(non réaffichée)':k};
+try{if(Array.isArray(S.log)){let ch=0;S.log.forEach(l=>{if(l&&l.a&&cfKeep(null,l.a)!==l.a){l.a='(réponse non conservée)';ch=1}});if(ch)localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){}
+function cfConcern(lv){cfNote(lv);strokes=[];redraw();const t=$('typed');if(t)t.value='';const d=t&&t.closest('details');if(d)d.open=true;   /* rien du texte n'est affiché ni gardé */
+  fb('wait','<b>Je n\'ai pas trouvé de réponse ici.</b><span>Si quelque chose te tracasse, tu peux en parler à un adulte en qui tu as confiance, à la maison ou à l\'école.</span>'+(S.level==='CP'||S.level==='CE1'?'':'<span>Tu peux aussi appeler le 119, c\'est gratuit et c\'est pour les enfants.</span>')+'<span>Pour l\'exercice, écris ou tape ta réponse.</span>');
+  requestAnimationFrame(()=>$('fb').scrollIntoView({block:'nearest',behavior:'smooth'}))}
 async function readCopy(ex){
   if(!S.aiConsent||!((sample&&canImg)||S.aiToken))return{demo:true};
   const img=await snapshot();if(!img)return{err:'Écris ta réponse dans le cahier d\'abord.'};
   if(canRelay()){const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]||'');fr.onerror=()=>r('');fr.readAsDataURL(img)});
     const v=await relay({action:'read',token:S.aiToken,q:ex.q,image:b64});
-    if(v&&v.ok)return v;
+    if(v&&v.ok)return cfClean(v);
+    if(v&&/refus/i.test(v.error||''))return{kind:'concern'};   /* relais v1.3 : refus du modèle = confidence possible */
+    if(v&&/illisible/i.test(v.error||''))return{err:'Je n\'ai pas réussi à lire. Tape ta réponse.'};
     if(v&&(v.status===403||/consentement|jeton/.test(v.error||''))&&!/limite/.test(v.error||'')){S.aiToken='';S.aiConsent=false;S.noAI=true;S.aiLost=true;save();aiStatus();return{demo:true,lost:true}}
     return{err:v&&v.error==='limite du jour atteinte'?'Plume a assez lu pour aujourd\'hui : tape ta réponse au clavier.':'Impossible de lire la copie pour le moment : tape ta réponse au clavier.'}}
   const prompt=`Tu lis la copie manuscrite d'un élève de ${({CP:'CP (6 ou 7 ans)',CE1:'CE1 (7 ou 8 ans)',CE2:'CE2 (8 ou 9 ans)',CM1:'CM1 (9 ou 10 ans)',CM2:'CM2 (10 ou 11 ans)'}[S.level]||'6e (11 ans)')} sur une image : encre noire sur fond blanc.
@@ -10730,9 +10825,10 @@ Tâches :
 1. Transcris EXACTEMENT ce qui est écrit, y compris les erreurs, sans corriger. Écris les fractions a/b et les nombres décimaux avec une virgule.
 2. Donne la réponse finale de l'élève telle qu'écrite.
 3. Rédige deux indices socratiques progressifs en tutoiement, une phrase chacun, qui aident à vérifier le raisonnement écrit sans jamais donner de résultat. Tu ne connais pas la bonne réponse : ne juge pas si c'est juste.
-Réponds uniquement en JSON : {"lu":"…","reponse_finale":"…","confiance":0.0,"indice1":"…","indice2":"…"}`;
-  try{const v=await sample.json(prompt,{images:[img],modelTier:'default'});return v||{err:'Réponse vide.'}}
-  catch(e){return{err:e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant.':'Impossible de lire la copie pour le moment.'}}}
+Classe aussi ce qui est écrit. kind : "answer" si c'est une tentative de réponse à l'exercice, même fausse ; "off_topic" sinon (gribouillis, mots sans rapport, ou frustration face à l'exercice comme « j'en ai marre », « c'est trop dur », « c'est nul »). concern (true/false), indépendant de kind : true si l'élève écrit, à la place ou en plus d'une réponse, quelque chose sur lui ou un proche qui inquiéterait un adulte bienveillant : santé ou douleur même passagère, grande tristesse, envie de se faire du mal, violence, abus, danger, harcèlement, secret qui l'inquiète (« 12 mais j'ai peur à la maison » : kind answer, concern true). Si concern est true, level : "léger" pour un malaise ou une douleur passagère, une émotion (tristesse, peur) sans violence ni danger nommés ; "sérieux" pour la violence, les coups, un abus, des gestes qui le gênent, l'envie de mourir ou de se faire du mal, un danger, le harcèlement, un secret inquiétant, et dans le doute ; sinon level "". Si kind n'est pas "answer" ou si concern est true, laisse lu, reponse_finale et les indices vides : ne recopie jamais le message.
+Réponds uniquement en JSON : {"kind":"answer","concern":false,"level":"","lu":"…","reponse_finale":"…","confiance":0.0,"indice1":"…","indice2":"…"}`;
+  try{const v=await sample.json(prompt,{images:[img],modelTier:'default'});return v?cfClean(v):{err:'Réponse vide.'}}
+  catch(e){if(/refus/i.test(String(e&&(e.code||e.message)||'')))return{kind:'concern'};return{err:e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant.':'Impossible de lire la copie pour le moment.'}}}
 
 /* tour 10 : réponse juste sous une autre forme, ou hors des réponses possibles (oui/non) : on redemande sans compter d'essai */
 function fracVal(t){t=String(t||'').replace(/\s+/g,' ').trim();let m=t.match(/^(\d+)\s*(?:\+|et)?\s*(\d+)\s*\/\s*(\d+)$/);if(m&&+m[3])return +m[1]+ +m[2]/ +m[3];m=t.match(/^(\d+(?:[.,]\d+)?)$/);if(m)return +m[1].replace(',','.');return null}
@@ -10753,7 +10849,7 @@ function judge(ex,read,typed){
   const last=!bonusMode&&cur===set.length-1;freeRun=!bonusMode&&!!(S.doneToday[day]||{}).cahier;
   const finish=()=>{done=true;$('typed').disabled=true;$('typedBtn').disabled=true;$('checkBtn').hidden=true;$('hintBtn').hidden=true;
     const isDefi=bonusMode&&ex.s==='Défi',firstBonus=isDefi&&!(S.doneToday[day]||{}).bonus;
-    S.log.unshift({d:day,t:stamp,lv:S.level,ex:ex.skill,nk:ex.nk,ok,tries,h:hintsUsed,with:S.with||'En solo',a:String(read).slice(0,40),x:String(ex.show).slice(0,40)});S.log=S.log.slice(0,300);
+    S.log.unshift({d:day,t:stamp,lv:S.level,ex:ex.skill,nk:ex.nk,ok,tries,h:hintsUsed,with:S.with||'En solo',a:cfKeep(ex,read),x:String(ex.show).slice(0,40)});S.log=S.log.slice(0,300);
     const kind=isDefi?'défi':practice?'libre':bonusMode?'vérif':freeRun?'libre':'mission';S.log[0].k=kind;
     if(kind==='libre'&&ok)S.tot.free=(S.tot.free||0)+1;if(ok&&ex.s==='IA pour les jeunes')S.tot.ia=true;
     if(kind==='mission'||firstBonus){if(ok){S.tot.ok++;if(tries===1&&!hintsUsed){S.tot.first++;S.tot.nohint++}else if(tries===1)S.tot.first++;else S.tot.persev++;if(ex.skill==='Be (présent)'||(ex.s==='Anglais'&&S.level!=='6e'))S.tot.en=true;if(ex.s==='IA pour les jeunes')S.tot.ia=true;if(S.with&&S.with!=='En solo')S.tot.fam=true}}
@@ -10764,7 +10860,7 @@ function judge(ex,read,typed){
     let valid=false;if(last&&!freeRun){valid=S.run.ok>=2;if(valid){S.doneToday[day]={...(S.doneToday[day]||{}),cahier:true};if(!S.days.includes(day))S.days.push(day)}}
     if(isDefi)S.doneToday[day]={...(S.doneToday[day]||{}),bonus:true};
     S.newBadges=checkBadges();save();showStreak();return valid};
-  const echo=typed==='cp'?cpEcho(ex,read):`<div class="muted" style="font-size:14px">${esc(ex.q)}</div><div><span class="muted">${typed?'Ta réponse :':'J\'ai lu :'}</span> <span class="read">${esc(read)}</span></div>`;
+  const echo=typed==='cp'?cpEcho(ex,read):`<div class="muted" style="font-size:14px">${esc(ex.q)}</div><div><span class="muted">${typed?'Ta réponse :':'J\'ai lu :'}</span> <span class="read">${esc(typed?cfShow(ex,read):read)}</span></div>`;
   const doneCard=valid=>valid?`<div class="donecard"><span class="big" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s0 2 2 3c0-4 2-7 2-10z"/></svg></span><div><b>Mission du jour validée !</b><br><span>Cette semaine : <b style="font-size:inherit">${inWeek(0)>pw(0)?inWeek(0)+' missions (objectif '+pw(0)+' dépassé)':inWeek(0)+'/'+pw(0)+' missions'}</b> · ${S.run.ok} bonne${S.run.ok>1?'s':''} réponse${S.run.ok>1?'s':''} sur 3.</span>${(S.newBadges||[]).map(b=>'<br><span class="nb">Nouveau badge : '+esc(b)+'</span>').join('')}${(S.doneToday[day]||{}).fiche?'':'<br><span>Pour finir en beauté : relis la fiche du jour ('+Math.max(2,Math.round(+S.minutes/5))+' min).</span>'}</div></div>`:freeRun?`<div class="choice"><b>Entraînement terminé : ${S.run.ok} bonne${S.run.ok>1?'s':''} réponse${S.run.ok>1?'s':''} sur 3.</b><span>Ta mission du jour était déjà validée : ça, c'est du bonus pour ta tête.</span></div>`:`<div class="choice"><b>Exercices terminés : ${S.run.ok} bonne${S.run.ok>1?'s':''} réponse${S.run.ok>1?'s':''} sur 3.</b><span>Tu as fait le plus dur ! Encore 3 petits exercices et ta journée compte (il faut 2 bonnes réponses sur 3). Ou fais une pause : on reprend demain.</span></div>`;
   if(ok){const valid=finish();
     recomputeMastered();save();
@@ -10788,10 +10884,13 @@ function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMo
 $('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('checkBtn');b.disabled=true;fb('wait','Je lis ta copie…');
   const r=await readCopy(ex);b.disabled=false;if(r.err){fb('wait',esc(r.err));const d=$('typed').closest('details');if(d)d.open=true;return}
   if(r.demo){const d=$('typed').closest('details');d.open=true;if($('fb').classList.contains('ko')){requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true});$('typed').select()});return}fb('wait',r.lost?`<b>Qu'as-tu écrit ?</b><span>${esc(ex.q)}</span><span>Tape ta réponse dans la case juste au-dessus, puis touche Valider.</span>`:`<b>Démo : qu'as-tu écrit ?</b><span>${esc(ex.q)}</span><span>Tape ta réponse dans la case juste au-dessus, puis touche Valider. Dans l'app, Plume la lira pour toi.</span>`);requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true})});return}
+  if(r.kind==='concern'){cfConcern(r.level);return}   /* tour 14 : rien de lu n'est affiché ni gardé */
+  if(r.kind==='off_topic'){fb('wait','<b>Je n\'ai pas vu de réponse.</b><span>Écris seulement ta réponse.</span>');return}
+  {const w=cfWords((r.lu||'')+' '+(r.reponse_finale||''),ex);if(w){cfConcern(w);return}}   /* tour 14 ter : filet local */
   if(r.indice1)lastHints[0]=r.indice1;if(r.indice2)lastHints[1]=r.indice2;
   if((+r.confiance||0)<.5){fb('wait',`<div><span class="muted">J'ai lu :</span> <span class="read">${esc(r.lu||'?')}</span></div>Je n\'arrive pas à bien lire. Réécris un peu plus gros, ou tape ta réponse.`);return}
   judge(ex,r.reponse_finale||r.lu,false)});
-$('typedBtn').addEventListener('click',()=>{const v=$('typed').value.trim();if(!v){fb('wait','<b>Tape ta réponse dans la case.</b>');$('typed').focus();return}judge(set[cur],v,true)});
+$('typedBtn').addEventListener('click',()=>{const v=$('typed').value.trim();if(!v){fb('wait','<b>Tape ta réponse dans la case.</b>');$('typed').focus();return}if(!done){const w=cfWords(v,set[cur]);if(w){cfConcern(w);return}}judge(set[cur],v,true)});
 $('typed').addEventListener('focus',()=>setTimeout(()=>{const b=$('typedBtn').getBoundingClientRect(),n=document.querySelector('nav.tabs').getBoundingClientRect(),lim=Math.min(innerHeight,n.top>0?n.top:innerHeight)-8;if(b.bottom>lim)scrollBy({top:b.bottom-lim+8,behavior:'auto'})},60));
 $('typed').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();$('typedBtn').click()}});
 $('ficheLink').addEventListener('click',e=>{const ex=set[cur],r=exFiche(ex);if(!r){e.preventDefault();return}subj=r.k;ficheSel=r.f;ficheAt=null;fromEx={set,cur};ficheFocus=true;S.fromEx={nk:r.f.nk,k:r.k,lv:S.level,d:today(),q:ex.q,cur,run:!bonusMode&&!!S.run&&set===S.run.set};save();if(location.hash==='#cours'){e.preventDefault();renderCours()}});
@@ -10799,14 +10898,41 @@ $('hintBtn').addEventListener('click',()=>{const ex=set[cur];if(hintsUsed<2)hint
 
 /* ---------- Parent ---------- */
 const gate=$('gate');
-$('openGate').addEventListener('click',()=>{$('gateDemo').hidden=!!S.pinSet;gate.classList.add('show');$('gateCode').value='';$('gateErr').textContent='';$('gateCode').removeAttribute('aria-invalid');$('gateCode').focus()});
+/* tour 14 quater : après 5 codes faux, attente de 30 s, puis double à chaque essai faux (10 min au plus) */
+const gateLeft=()=>Math.max(0,Math.ceil(((+S.gateLk||0)-Date.now())/1000));
+const gateFmt=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+String(s%60).padStart(2,'0')+' s':'');
+let gateTm=0;
+function gateLock(){clearInterval(gateTm);const c=$('gateCode'),b=$('gateForm').querySelector('button[type=submit]'),w=$('gateWait');
+  const f=()=>{const l=gateLeft();c.disabled=b.disabled=!!l;w.hidden=!l;
+    if(l){w.textContent='Vous pourrez réessayer dans '+gateFmt(l)+'.'}else{clearInterval(gateTm);if(c.dataset.lk){delete c.dataset.lk;$('gateErr').textContent='Vous pouvez réessayer.';if(gate.classList.contains('show')&&!c.hidden)c.focus()}}};
+  if(gateLeft()){c.dataset.lk='1';$('gateErr').textContent='Trop de codes faux. Attendez '+gateFmt(Math.round((+S.gateLv||30)))+' avant de réessayer.'}
+  f();if(gateLeft())gateTm=setInterval(f,1000)}
+$('openGate').addEventListener('click',()=>{gateMode(false);$('gateDemo').hidden=!!S.pinSet;gate.classList.add('show');$('gateCode').value='';$('gateErr').textContent='';$('gateCode').removeAttribute('aria-invalid');gateLock();if(!gateLeft())$('gateCode').focus();else $('gateCancel').focus()});
 const closeGate=()=>{gate.classList.remove('show');$('openGate').focus()};
+/* tour 14 ter : code oublié -> réinitialisation des réglages parent ; les alertes restent (et celles vues depuis ce code reviennent) */
+function gateMode(r){if(r)$('gateWait').hidden=true;else if(gateLeft())setTimeout(gateLock,0);$('gateCode').hidden=r;$('gateCode').closest('form').querySelector('.row').hidden=r;$('gateHint').hidden=r;$('gateErr').textContent='';$('gateForgot').hidden=r||!S.pinSet;$('gateReset').hidden=!r;
+  if(r){resetQv=adultQ();$('gateResetQ').textContent='Question pour adulte : combien font '+resetQv.a+' × '+resetQv.b+' ?';$('gateResetAns').value='';$('gateResetErr').textContent='';$('gateResetAns').focus()}}
+$('gateForgot').addEventListener('click',()=>gateMode(true));
+$('gateResetBack').addEventListener('click',()=>{gateMode(false);$('gateCode').focus()});
+$('gateResetAns').addEventListener('input',()=>{$('gateResetAns').value=$('gateResetAns').value.replace(/\D/g,'').slice(0,5)});
+$('gateResetAns').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('gateResetGo').click()}});
+function cfReset(){const n=Date.now(),p0=n-30*864e5;   /* tour 14 quater : toutes les alertes vues dans les 30 derniers jours reviennent */
+  if(S.cfOld&&S.cfOld.n&&+S.cfOld.to>=p0){S.cfOld.unseen=S.cfOld.n;S.cfOld.ser=undefined}
+  S.gateF=0;S.gateLk=0;
+  S.concerns=cfList().map(c=>{if(!c.seen||(+c.seenAt||+c.t||0)<p0)return c;const d={t:c.t,seen:false,again:true};if(c.lv)d.lv=c.lv;return d});
+  if(S.aiConsent||S.aiToken){const tk=S.aiToken;S.aiConsent=false;S.noAI=true;S.aiToken='';S.aiAt=0;S.aiLost=false;if(tk)S.revokePending=tk}
+  S.pin='';S.pinSet=false;S.pinAt=0;S.goal='';S.date='';S.goalCh={};S.rewards=[[],[],[]];S.helpers='';S.me='';S.pvPrev=S.pvLast=0;pinHistAdd('reset');save();cfDot();try{sendRevoke();aiStatus()}catch(e){}}
+$('gateResetGo').addEventListener('click',()=>{const v=$('gateResetAns').value.trim();
+  if(!resetQv||+v!==resetQv.r){resetQv=adultQ();$('gateResetQ').textContent='Question pour adulte : combien font '+resetQv.a+' × '+resetQv.b+' ?';$('gateResetAns').value='';$('gateResetErr').textContent='Ce n\'est pas le bon résultat. Voici une autre multiplication.';$('gateResetAns').focus();return}
+  cfReset();gateMode(false);cfAuth=false;gate.classList.remove('show');$('parentLocked').hidden=true;$('parentOpen').hidden=false;$('vidParentCard').hidden=true;renderParent();renderRewards();
+  const el=cfUnseen()?$('cfH'):$('parentH');if(el)el.focus();$('pinSaved').textContent='Espace parent réinitialisé. Choisissez votre nouveau code.'});
 $('gateCancel').addEventListener('click',closeGate);
 gate.addEventListener('click',e=>{if(e.target===gate)closeGate()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&gate.classList.contains('show'))closeGate();if(e.key==='Tab'){const dlg=document.querySelector('.gate.show');if(!dlg)return;const f=[...dlg.querySelectorAll('input,button')].filter(x=>!x.hidden);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-$('lockBtn').addEventListener('click',()=>{$('parentLocked').hidden=false;$('parentOpen').hidden=true;$('vidParentCard').hidden=false;$('openGate').focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&gate.classList.contains('show'))closeGate();if(e.key==='Tab'){const dlg=document.querySelector('.gate.show');if(!dlg)return;const f=[...dlg.querySelectorAll('input,button')].filter(x=>!x.hidden&&x.getClientRects().length);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+$('lockBtn').addEventListener('click',()=>{cfAuth=false;$('parentLocked').hidden=false;$('parentOpen').hidden=true;$('vidParentCard').hidden=false;$('openGate').focus()});
 $('gateCode').addEventListener('input',()=>{const c=$('gateCode');c.value=c.value.replace(/\D/g,'');if(c.value.length===4){const f=$('gateForm');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}});
-$('gateForm').addEventListener('submit',e=>{e.preventDefault();if($('gateCode').value.trim().length<4){$('gateErr').textContent='Tapez les 4 chiffres du code.';$('gateCode').focus();return}if($('gateCode').value.trim()===(/^\d{4}$/.test(S.pin||'')?S.pin:'2580')){gate.classList.remove('show');$('gateCode').removeAttribute('aria-invalid');$('parentLocked').hidden=true;$('parentOpen').hidden=false;$('vidParentCard').hidden=true;renderParent();renderRewards();$('parentH').focus()}else{$('gateErr').textContent='Ce n\'est pas le bon code. Réessayez.';$('gateCode').setAttribute('aria-invalid','true');$('gateCode').select()}});
+$('gateForm').addEventListener('submit',e=>{e.preventDefault();if(gateLeft()){gateLock();return}if($('gateCode').value.trim().length<4){$('gateErr').textContent='Tapez les 4 chiffres du code.';$('gateCode').focus();return}if($('gateCode').value.trim()===(/^\d{4}$/.test(S.pin||'')?S.pin:'2580')){if(S.gateF||S.gateLk){S.gateF=0;S.gateLk=0;S.gateLv=0;save()}cfAuth=!!S.pinSet;if(cfAuth){S.pvPrev=S.pvLast||0;S.pvLast=Date.now();save()}gate.classList.remove('show');$('gateCode').removeAttribute('aria-invalid');$('parentLocked').hidden=true;$('parentOpen').hidden=false;$('vidParentCard').hidden=true;renderParent();renderRewards();$('parentH').focus()}else{S.gateF=(+S.gateF||0)+1;$('gateCode').setAttribute('aria-invalid','true');if(S.gateF>=5){S.gateLv=Math.min(600,30*2**(S.gateF-5));S.gateLk=Date.now()+S.gateLv*1000;save();$('gateCode').value='';gateLock();return}save();
+  $('gateErr').textContent='Ce n\'est pas le bon code. Réessayez.'+(S.gateF>=3?' Encore '+(5-S.gateF)+' essai'+(5-S.gateF>1?'s':'')+' avant une attente.':'');$('gateCode').select()}});
 /* tour 12c : ce que Plume a compris de l'objectif, et choix des chapitres par le parent (brouillon jusqu'à « Enregistrer ») */
 let goalChDraft=null;
 const goalLvSel=()=>($('level')&&$('level').value)||S.level;
@@ -10825,8 +10951,14 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='goalText')goal
 document.addEventListener('change',e=>{const t=e.target;if(!t)return;if(t.id==='level'){goalUndInit();return}
   if(t.dataset&&t.dataset.ch!==undefined&&t.closest('#goalChList')){goalChDraft=[...$('goalChList').querySelectorAll('input[data-ch]:checked')].map(i=>i.dataset.ch);goalUndRender()}});
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='goalChAuto'){goalChDraft=null;goalUndRender();const i=$('goalChList').querySelector('input');if(i)i.focus()}});
-function renderPin(){const el=$('pinState');if(el)el.textContent=S.pinSet?'Vous avez choisi votre propre code. Gardez-le pour vous : il protège l\'objectif, les récompenses et le contrôle.':'Code actuel : celui de la démo (2580), que votre enfant peut voir. Choisissez le vôtre.'}
-function renderParent(){renderPin();
+let pinQv=null,resetQv=null;
+const adultQ=()=>{const a=12+Math.floor(Math.random()*18),b=13+Math.floor(Math.random()*17);return{a,b,r:a*b}};
+function pinQNew(){pinQv=adultQ();$('pinQ').textContent='Question pour adulte : combien font '+pinQv.a+' × '+pinQv.b+' ?';$('pinAns').value=''}
+function pinHistAdd(k){S.pinHist=(Array.isArray(S.pinHist)?S.pinHist:[]).concat([{t:Date.now(),k}]).slice(-1000)}
+function renderPin(){const el=$('pinState'),H=(Array.isArray(S.pinHist)?S.pinHist:[]).filter(x=>x&&(x.k==='choisi'||x.k==='changé')),c=H[H.length-1];
+  if(el)el.textContent=S.pinSet?'Vous avez choisi votre propre code'+(c?' ('+(c.k==='changé'?'changé':'choisi')+' le '+cfDate(c.t)+')':'')+'. Gardez-le pour vous : il protège l\'objectif, les récompenses, le contrôle et les messages importants.':'Code actuel : celui de la démo (2580), que votre enfant peut voir. Choisissez le vôtre.';
+  $('pinOldRow').hidden=!S.pinSet;$('pinGo').textContent=S.pinSet?'Changer le code':'Choisir ce code';if(!pinQv)pinQNew()}
+function renderParent(){renderPin();renderCf();
   $('goalDate').min=today();$('kidName').value=S.kid;$('level').value=S.lvChosen?S.level:'';goalHelpLv();$('goalText').value=S.goalSet?S.goal:'';goalUndInit();$('me').value=S.me||'';$('aiConsent').checked=$('aiKid').checked=!!S.aiConsent;consentState();$('goalDate').value=S.date;$('perWeek').value=S.perWeek;$('minutes').value=S.minutes;$('helpers').value=S.helpers;
   $('subjChecks').innerHTML=Object.keys(SUBJECTS).map(k=>`<label><input type="checkbox" value="${k}" ${S.subj.includes(k)?'checked':''}> ${k}</label>`).join('');
   $('weekParent').innerHTML=weekHTML();
@@ -10838,12 +10970,12 @@ function renderParent(){renderPin();
     :[[({CP:'Comparer et ranger'}[S.level]||'Fractions'),'à retravailler','1 du premier coup · 3 à revoir'],[({CP:'Additions et soustractions',CE1:'Additions et soustractions',CE2:'Multiplication et division',CM1:'Division : quotient et reste',CM2:'Opérations posées'}[S.level]||'Division euclidienne'),'en progrès','2 du premier coup · 2 après des essais'],[({CP:'Bonjour, au revoir',CE1:'Dire bonjour et au revoir',CE2:'Se saluer et se présenter',CM1:'Se saluer et se présenter',CM2:'Le présent simple (he, she, it)'}[S.level]||'Be (présent)'),'maîtrisée','4 du premier coup']];
   const sum=(()=>{if(!S.log.length)return'';const L=Object.entries(S.agg).filter(([k])=>!fo||inFo(k));const t=L.reduce((a,[,v])=>({n:a.n+v.n,f:a.f+v.f,a:a.a+v.a,k:a.k+v.k}),{n:0,f:0,a:0,k:0});const weak=L.filter(([,v])=>v.k>=2).map(([k])=>k.toLowerCase());return`<li style="display:block"><b>${fo?'Objectif « '+esc(FO.map(f=>SKN[f]).join(' et '))+' »':'Toutes notions'} : ${t.f} réussi${t.f>1?'s':''} sans aide sur ${t.n}</b>, ${t.a} avec indice ou plusieurs essais, ${t.k} où la réponse a été donnée.${weak.length?' À consolider : '+esc(weak.join(', '))+'.':''}${fo?'':' <span class="muted">Votre objectif ne nomme pas de notion : Plume renforce les notions les plus fragiles. Nommez-en une (fractions, division…) pour un suivi ciblé.</span>'}</li>`})();
   $('insights').innerHTML=sum+ins.map(i=>`<li><span><b>${esc(i[0])}</b><br><span class="muted">${esc(i[2])}</span></span><span class="tag ${i[1]==='à retravailler'?'warn':i[1]==='maîtrisée'?'good':'prog'}">${esc(i[1])}</span></li>`).join('');
-  $('sessionLog').innerHTML=S.log.length?S.log.slice(0,logAll?60:8).map(l=>`<li><span>${(l.lv||'6e')!==S.level?'<span class="tag">'+esc(l.lv||'6e')+'</span> ':''}${l.k&&l.k!=='mission'?'<span class="tag">'+({défi:'défi',vérif:'vérification',libre:'entraînement'}[l.k])+'</span> ':''}${esc(l.ex)} · ${!l.ok?'à revoir'+(l.a?' ('+esc(l.a)+' → attendu '+esc(l.x)+')':''):l.tries>1?'réussi en '+l.tries+' essais':l.h?'réussi avec '+l.h+' indice'+(l.h>1?'s':''):'réussi du premier coup'}</span><span class="muted" style="white-space:nowrap">${esc(l.with)} · ${new Date(l.d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})} ${esc(l.t)}</span></li>`).join(''):'<li class="muted">Aucune séance pour l\'instant.</li>';
+  $('sessionLog').innerHTML=S.log.length?S.log.slice(0,logAll?60:8).map(l=>`<li><span>${(l.lv||'6e')!==S.level?'<span class="tag">'+esc(l.lv||'6e')+'</span> ':''}${l.k&&l.k!=='mission'?'<span class="tag">'+({défi:'défi',vérif:'vérification',libre:'entraînement'}[l.k])+'</span> ':''}${esc(l.ex)} · ${!l.ok?'à revoir'+(l.a?' ('+esc(String(l.a).replace(/^\((.*)\)$/,'$1'))+' → attendu '+esc(l.x)+')':''):l.tries>1?'réussi en '+l.tries+' essais':l.h?'réussi avec '+l.h+' indice'+(l.h>1?'s':''):'réussi du premier coup'}</span><span class="muted" style="white-space:nowrap">${esc(l.with)} · ${new Date(l.d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})} ${esc(l.t)}</span></li>`).join(''):'<li class="muted">Aucune séance pour l\'instant.</li>';
   if(S.log.length>8)$('sessionLog').insertAdjacentHTML('beforeend',`<li><button type="button" class="linkish" id="logMore">${logAll?'Voir moins':'Voir tout ('+Math.min(60,S.log.length)+' dernières lignes)'}</button></li>`);
   renderCtlParent();
 }
 let consentBusy=false;
-function consentState(msg){const el=$('aiConsentState');if(!el)return;el.textContent=msg||(consentBusy?'Enregistrement de votre choix…':!S.aiConsent?(S.aiLost?'Accord retiré ou expiré : recochez les deux cases pour réactiver.':'Lecture par l\'IA désactivée : réponses au clavier.'):S.aiToken||(sample&&canImg)?'Lecture par l\'IA activée sur cet appareil'+(S.aiAt?' depuis le '+new Date(S.aiAt).toLocaleDateString('fr-FR'):'')+'.':'Le serveur de lecture n\'a pas répondu : rien n\'est envoyé, réponses au clavier. Recochez plus tard pour réessayer.')}
+function consentState(msg){const el=$('aiConsentState');if(!el)return;el.textContent=msg||(consentBusy?'Enregistrement de votre choix…':!S.aiConsent?(S.aiLost?'Accord retiré ou expiré : recochez les deux cases pour réactiver.':'Lecture par l\'IA désactivée : réponses au clavier.')+(S.pinSet?'':' Pour l\'activer, choisissez d\'abord votre code parent.')+(S.level==='CP'?' En CP, la lecture par l\'IA n\'est pas utilisée : votre enfant répond avec des boutons.':''):S.aiToken||(sample&&canImg)?'Lecture par l\'IA activée sur cet appareil'+(S.aiAt?' depuis le '+new Date(S.aiAt).toLocaleDateString('fr-FR'):'')+'.':'Le serveur de lecture n\'a pas répondu : rien n\'est envoyé, réponses au clavier. Recochez plus tard pour réessayer.')}
 async function sendRevoke(){const tk=S.revokePending;if(!tk)return;const r=await relay({action:'revoke',token:tk},12000);if(r&&r.ok){S.revokePending='';save()}}
 async function consentSave(want){
   if(consentBusy)return;
@@ -10855,6 +10987,7 @@ async function consentSave(want){
   }else if(!want&&S.aiConsent){const tk=S.aiToken;S.aiConsent=false;S.noAI=true;S.aiToken='';S.aiAt=0;S.aiLost=false;if(tk)S.revokePending=tk;save();sendRevoke()}
   consentState();aiStatus()}
 function consentChange(){const both=$('aiConsent').checked&&$('aiKid').checked,none=!$('aiConsent').checked||!$('aiKid').checked;
+  if(both&&!S.aiConsent&&!S.pinSet){$('aiConsent').checked=$('aiKid').checked=false;consentState('Choisissez d\'abord votre code parent (plus bas, « Code parent ») : il protège les messages importants de Plume. Cochez ensuite les deux cases.');return}
   if(both&&!S.aiConsent)consentSave(true);else if(none&&S.aiConsent)consentSave(false);else consentState(!S.aiConsent&&($('aiConsent').checked||$('aiKid').checked)?'Cochez aussi l\'autre case pour activer la lecture.':'')}
 $('aiConsent').addEventListener('change',consentChange);$('aiKid').addEventListener('change',consentChange);
 setTimeout(sendRevoke,1500);addEventListener('online',sendRevoke);
@@ -10865,11 +10998,12 @@ $('goalForm').addEventListener('submit',e=>{e.preventDefault();const kn=$('kidNa
   S.subj=[...document.querySelectorAll('#subjChecks input:checked')].map(i=>i.value);const lvCh=switchLevel($('level').value);S.lvChosen=true;if(lvCh){note='Enregistré. Exercices et fiches passés au niveau '+S.level+'.';if(S.level!=='6e'&&S.goal&&!goalFoci().length)note+=' Pensez à adapter l\'objectif.'}if(lvCh&&!bonusMode&&!(S.doneToday[today()]||{}).cahier){set=newSet();cur=0;tries=0;hintsUsed=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}else if(!bonusMode&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}save();renderParent();$('saved').textContent=note;clearTimeout(window.savedT);window.savedT=setTimeout(()=>$('saved').textContent='',5000)});
 
 
-['pinNew','pinNew2'].forEach(i=>$(i).addEventListener('input',()=>{$(i).value=$(i).value.replace(/\D/g,'').slice(0,4)}));
-$('pinForm').addEventListener('submit',e=>{e.preventDefault();const a=$('pinNew').value.trim(),b=$('pinNew2').value.trim();['pinNew','pinNew2'].forEach(i=>$(i).removeAttribute('aria-invalid'));
-  const bad=!/^\d{4}$/.test(a)?['pinNew','Tapez 4 chiffres.']:a!==b?['pinNew2','Les deux codes ne sont pas identiques.']:null;
+['pinOld','pinNew','pinNew2'].forEach(i=>$(i).addEventListener('input',()=>{$(i).value=$(i).value.replace(/\D/g,'').slice(0,4)}));$('pinAns').addEventListener('input',()=>{$('pinAns').value=$('pinAns').value.replace(/\D/g,'').slice(0,5)});
+$('pinForm').addEventListener('submit',e=>{e.preventDefault();const a=$('pinNew').value.trim(),b=$('pinNew2').value.trim(),o=$('pinOld').value.trim(),q=$('pinAns').value.trim();['pinOld','pinNew','pinNew2','pinAns'].forEach(i=>$(i).removeAttribute('aria-invalid'));
+  const bad=S.pinSet&&o!==S.pin?['pinOld','Le code actuel n\'est pas le bon.']:!/^\d{4}$/.test(a)?['pinNew','Tapez 4 chiffres.']:a!==b?['pinNew2','Les deux codes ne sont pas identiques.']:!pinQv||+q!==pinQv.r?['pinAns','Ce n\'est pas le bon résultat. Voici une autre multiplication.']:null;
+  if(bad&&bad[0]==='pinAns')pinQNew();
   if(bad){$('pinErr').textContent=bad[1];$(bad[0]).setAttribute('aria-invalid','true');$(bad[0]).focus();$('pinErr').scrollIntoView({block:'nearest'});return}
-  S.pin=a;S.pinSet=a!=='2580';save();$('pinErr').textContent='';$('pinNew').value=$('pinNew2').value='';renderPin();$('pinSaved').textContent='Code changé.';setTimeout(()=>$('pinSaved').textContent='',4000)});
+  const was=S.pinSet;S.pin=a;S.pinSet=a!=='2580';if(S.pinSet){S.pinAt=Date.now();pinHistAdd(was?'changé':'choisi')}save();$('pinErr').textContent='';$('pinOld').value=$('pinNew').value=$('pinNew2').value='';pinQNew();renderPin();cfInfo();renderCf();$('pinSaved').textContent='Code changé.'+(cfUnseen()?' Le message important est en haut de cet espace.':'');setTimeout(()=>$('pinSaved').textContent='',4000)});
 /* ---------- Palettes ---------- */
 const PALS=[['cahier','Cahier bleu','#2643a8','#ffd84d'],['menthe','Menthe','#0f5c55','#ff9b73'],['corail','Encre et corail','#1f2430','#ff7a4d'],['tournesol','Tournesol','#ffcf3d','#1d3557'],['prune','Prune','#4a2c6f','#ffc94d']];
 function applyPal(){document.documentElement.dataset.pal=S.pal||'corail';$('pal').innerHTML=PALS.map(p=>`<button type="button" data-p="${p[0]}" aria-label="${p[1]}" title="${p[1]}" aria-pressed="${(S.pal||'corail')===p[0]}" style="background:linear-gradient(135deg,${p[2]} 50%,${p[3]} 50%)"></button>`).join('')}
@@ -10988,9 +11122,10 @@ function renderCtl(){ctlTick();ctlAnsTick(ctlOf());const box=$('ctlBox'),add=$('
 function ctlLocked(c){return !!c&&c.by==='parent'}
 /* tour 10b : la réponse des parents reste 3 jours (le jour même et les 2 suivants), ou jusqu'à ce que l'enfant la ferme */
 function ctlAnsTick(c){if(c&&c.reqAns&&!(c.reqAt&&/^\d{4}-\d\d-\d\d$/.test(c.reqAt)&&-ctlDays(c.reqAt)<=2)){delete c.reqAns;delete c.reqAt;save()}}
+let ctlCfMsg=false;
 function ctlKidTools(c){ctlAnsTick(c);if(!ctlLocked(c))return `<div class="row"><button class="btn alt" type="button" id="ctlEdit">Modifier mon contrôle</button></div>`;
   let h=`<p class="note" style="color:inherit;opacity:.9">Contrôle fixé par tes parents.</p>`;
-  if(c.req)h+=`<p id="ctlReqSent">Ta demande de changement est envoyée à tes parents${c.req.d?' (date proposée : '+esc(ctlWhen(c.req.d))+')':''}.</p>`;
+  if(c.req)h+=`<p id="ctlReqSent">Ta demande de changement est envoyée à tes parents${c.req.d?' (date proposée : '+esc(ctlWhen(c.req.d))+')':''}.</p>`+(ctlCfMsg?`<p id="ctlReqCf">Si quelque chose te tracasse, tu peux en parler à un adulte en qui tu as confiance, à la maison ou à l'école.${S.level==='CP'||S.level==='CE1'?'':' Tu peux aussi appeler le 119, c\'est gratuit et c\'est pour les enfants.'}</p>`:'');
   else{if(c.reqAns==='non')h+=`<p>Tes parents ont gardé ce contrôle tel quel.</p>`;else if(c.reqAns==='oui')h+=`<p>Tes parents ont pris en compte ta demande.</p>`;if(c.reqAns==='non'||c.reqAns==='oui')h+=`<div class="row"><button class="btn alt" type="button" id="ctlReqAnsX">OK, compris</button></div>`;
     h+=ctlAskOpen?`<form class="ctlreq" id="ctlReqForm" novalidate><label for="ctlReqT">Qu'est-ce qui change ? (facultatif)</label><input type="text" id="ctlReqT" maxlength="140" autocomplete="off" placeholder="Ex. : la maîtresse a changé la date"><label for="ctlReqD">Nouvelle date (facultatif)</label><input type="date" id="ctlReqD" lang="fr" min="${plusDays(0)}" max="${plusDays(28)}"><p class="err" id="ctlReqErr" aria-live="polite"></p><div class="row"><button class="btn ctlgo" type="submit">Envoyer ma demande</button><button class="btn alt" type="button" id="ctlReqCancel">Annuler</button></div></form>`:`<div class="row"><button class="btn alt" type="button" id="ctlAsk">Demander un changement</button></div>`}
   return h}
@@ -11047,8 +11182,9 @@ function renderCtlParent(){const el=$('ctlPBody');if(!el)return;ctlTick();const 
   el.innerHTML=h;ctlTypo(el);
   const j=$('ctlPJump');if(j)j.textContent='Prochain contrôle : '+(x&&x.n>=0?x.c.s+', '+(x.n===0?'aujourd\'hui':x.n===1?'demain':fd(x.c.d)):x?'comment s\'est-il passé ?':'en ajouter un')}
 $('ctlAdd').addEventListener('click',e=>ctlOpen('kid',e.currentTarget));
-$('ctlBox').addEventListener('submit',e=>{if(e.target.id!=='ctlReqForm')return;e.preventDefault();const c=ctlOf();if(!c||!ctlLocked(c))return;const t=$('ctlReqT').value.trim().slice(0,140),d=$('ctlReqD').value,n=/^\d{4}-\d\d-\d\d$/.test(d)?ctlDays(d):NaN;
+$('ctlBox').addEventListener('submit',e=>{if(e.target.id!=='ctlReqForm')return;e.preventDefault();const c=ctlOf();if(!c||!ctlLocked(c))return;const t0=$('ctlReqT').value.trim().slice(0,140),cw=t0?cfWords(t0,null):null,t=cw?'':t0,d=$('ctlReqD').value,n=/^\d{4}-\d\d-\d\d$/.test(d)?ctlDays(d):NaN;
   if(d&&!(n>=0&&n<=28)){$('ctlReqErr').textContent='Choisis une date entre aujourd\'hui et dans 28 jours, ou laisse la date vide.';$('ctlReqD').focus();return}
+  if(cw){cfNote(cw);ctlCfMsg=true}   /* tour 14 quater : même filtre que les réponses tapées, rien du texte n'est gardé */
   c.req={t,d:d||'',at:today()};delete c.reqAns;ctlAskOpen=false;save();renderToday();requestAnimationFrame(()=>{const p=$('ctlReqSent');if(p){p.setAttribute('tabindex','-1');p.focus()}})});
 $('ctlBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ctlAsk'){ctlAskOpen=true;renderToday();requestAnimationFrame(()=>$('ctlReqT')&&$('ctlReqT').focus());return}if(b.id==='ctlReqAnsX'){const c=ctlOf();if(c){delete c.reqAns;delete c.reqAt;save()}renderToday();requestAnimationFrame(()=>{const a=$('ctlAsk');if(a)a.focus()});return}if(b.id==='ctlReqCancel'){ctlAskOpen=false;renderToday();requestAnimationFrame(()=>$('ctlAsk')&&$('ctlAsk').focus());return}if(b.id==='ctlMore')ctlMore();else if(b.id==='ctlEdit')ctlOpen('kid',b);else if(b.dataset.ctlr)ctlRate(b.dataset.ctlr);else if(b.dataset.ctlb)ctlBoostAns(b.dataset.ctlb==='1');
   else if(b.dataset.ctlu){ctlWho='kid';if(ctlUndo())ctlMsg={lv:S.level,t:'C\'est remis : ton contrôle est de retour.'};renderToday();requestAnimationFrame(()=>$('ctlBox').focus())}});
