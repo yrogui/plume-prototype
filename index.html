@@ -283,6 +283,22 @@ html[data-pal=tournesol] .ctlb .btn.ctlgo{color:light-dark(#fff,#1b1b1b)}
 .cpfs .say{border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .exx .cpsay,.cpfs .cpsay{font-size:22px;min-height:60px;padding:10px 22px}.cpnov{margin:0;font-size:14px;color:var(--muted,#667)}.cpfs{margin:0 0 10px}
 body.lv-cp #corrCard{display:none}
+.cpch.cp3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cp3 .cpb{padding:26px 4px 8px;min-height:64px;min-width:0}.cp3 .cpn{left:6px;top:4px;width:20px;height:20px;line-height:20px;font-size:13px}
+.cp3 .cpl{display:block;width:100%;font-size:var(--cpfs,34px);line-height:1.25;overflow-wrap:normal}.cp3 .cpl .cpg{display:inline-block;white-space:nowrap}
+body.lv-cp.cp-tight #exHelp{display:none}body.cp-tight .cppad{margin:2px 0 8px}body.cp-tight .cppad output{min-height:40px;line-height:36px;font-size:28px;margin-bottom:6px}body.cp-tight .cppad .keys{gap:6px}
+body.cp-tight .cppad button{min-height:46px;font-size:24px}body.cp-tight .cpb{min-height:60px}body.cp-tight .cpch{margin:2px 0 8px;gap:8px}body.cp-tight .exx .cpsay:not(.cpbig){min-height:44px;font-size:18px;padding:4px 16px}body.lv-cp.cp-tight #exQ{font-size:1.1em}
+@media(max-width:420px){html body.lv-cp header.top .streak{white-space:normal;overflow:visible;line-height:1.2;font-size:13px;padding-top:4px;padding-bottom:4px}html body.lv-cp #streakN{white-space:normal;overflow:visible;text-overflow:clip}}
+body.lv-cp #v-aujourdhui .hero>#cta{order:1}body.lv-cp #v-aujourdhui .hero>#ctlBox,body.lv-cp #v-aujourdhui .hero>#heroReward{order:2}
+.cpw{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 4px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:inherit;font-size:18px;line-height:1;vertical-align:middle;cursor:pointer;touch-action:manipulation}
+.cpw:focus-visible,.cpscr:focus-visible{outline:3px solid var(--blue,#3355cc);outline-offset:2px}
+.cpnov.cpstuck2{font-size:17px;font-weight:700;color:inherit;margin:8px 0 0}
+.cpscr{display:inline-flex;align-items:center;gap:6px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:18px;min-height:48px;padding:6px 18px;cursor:pointer;margin-top:8px;touch-action:manipulation}
+body.lv-cp #v-aujourdhui .hero>*{order:3}body.lv-cp #v-aujourdhui .hero>div:first-child{order:0}body.lv-cp #heroReward{order:1}body.lv-cp #cta{order:2}
+body.lv-cp #goalCfg{display:none}
+@media(max-height:760px){body.lv-cp .tools{position:static}body.lv-cp.cp-ko #exHelp{display:none}.exx .cpsay:not(.cpbig){min-height:50px;font-size:20px;padding:6px 18px}}
+.exx .cpnov.cpstuck{font-size:19px;font-weight:700;color:inherit;margin-top:8px}
+.cprwrow{display:flex;gap:8px;align-items:stretch}.cprwrow>.chip{flex:1}.cprw{min-width:52px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:inherit;font-size:22px;cursor:pointer;touch-action:manipulation}
+@media(max-width:420px){body.lv-cp header.top{flex-wrap:nowrap}body.lv-cp header.top .brand{flex:none}body.lv-cp header.top>.row{min-width:0;flex:1 1 auto;justify-content:flex-end}body.lv-cp header.top .streak{white-space:nowrap;min-width:0;max-width:100%;overflow:hidden;font-size:14px}body.lv-cp #streakN{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .cpch.cpline{grid-template-columns:1fr}.cpline .cpb{justify-content:flex-start;padding-left:46px}.cpline .cpl{white-space:nowrap;overflow-wrap:normal;font-size:clamp(16px,6vw,30px);letter-spacing:0;text-align:left}
 body.lv-cp.cp-num #typedBox,body.lv-cp.cp-num #checkBtn,body.lv-cp.cp-num:not(.cp-draft) #nb,body.lv-cp.cp-num:not(.cp-draft) .tools>.row:first-child{display:none!important}
 @media(max-height:760px){.cppad{margin:2px 0 10px}.cppad output{min-height:48px;line-height:44px;font-size:32px;margin-bottom:8px}.cppad .keys{gap:8px}.cppad button{min-height:54px;font-size:26px}}
@@ -9020,8 +9036,10 @@ LV['CE1']={SUBJECTS:{Maths:fromFiches(CE1_MATHS_CHAPTERS,CE1_MATHS_FICHES),'Angl
      suppose qu'une partie est vue avant janvier et on reste sur les cas simples ;
    - centimètre et règle graduée : d'après le résumé seulement (non relus dans l'annexe), période inconnue. Un seul
      générateur (n° 34) les utilise, avec des carreaux de 1 cm à compter ;
-   - monnaie : pièces de 1 € et 2 €, billets de 5 €, 10 € et 20 € (le résumé parle de « pièces et billets » ; l'annexe cite
-     1 € et 10 €). Rendre la monnaie : d'après le résumé, avec des petits prix ;
+   - monnaie (tour 13 quinquies, annexe relue le 22-12-2026 : « monnaie fictive (pièces de un euro et billets de dix euros) »,
+     « La monnaie est introduite en période 2 ou 3 », « dix pièces de 1 € ont la même valeur qu'un billet de 10 € », lexique
+     « rendre la monnaie », montants entiers ≤ 100 €) : en janvier, pièces de 1 € et billets de 10 € seulement, 4 au plus ;
+     rendre la monnaie sur un billet de 10 € (4 € au plus), compléter un petit prix ;
    - formes (carré, rectangle, triangle, disque), solides (cube, pavé, boule), gauche/droite : d'après le résumé ;
    - lecture de l'heure (heures entières, d'après le résumé), masses, tableaux et diagrammes, quadrillages : non couverts
      (période probablement plus tardive, ou non vérifiable sans manipulation) ;
@@ -9078,6 +9096,7 @@ goal:[
 };
 
 const CP_MATHS_FICHES=[
+/* Formes : rectangle dessiné en SVG (le caractère ▬ est trop mince et change selon l'appareil ; dans les énoncés, ▬ est remplacé à l'affichage par le même dessin, p19/cpfix2.py). */
 /* Une fiche très courte par notion : 2 ou 3 lignes avec des émojis, un exemple, « À retenir ». `say` : la fiche lue à voix haute. */
 {at:0,nk:'cp-cpt-compter',titre:'Compter une collection',say:'Pour compter, touche chaque objet une seule fois, et dis un nombre à chaque objet. Le dernier nombre dit combien il y en a. Exemple : un, deux, trois, quatre, cinq pommes. Un paquet de dix, c\'est dix objets.',fiche:`<span class="tag">Maths CP · Compter</span><h2 style="margin-top:10px">Compter une collection</h2>
 <ul><li>👆 Touche chaque objet <span class="mark">une seule fois</span>.</li>
@@ -9144,17 +9163,17 @@ const CP_MATHS_FICHES=[
 <ul><li><b>Exemple :</b> 🧺🧺🧺 de 4 🍎 : 4 + 4 + 4 = 12.</li>
 <li><span class="mark">Partager</span> : chacun pareil, un par un.</li></ul>
 <div class="ex"><b>À retenir :</b> des groupes pareils, on ajoute plusieurs fois.</div>`},
-{at:7,nk:'cp-mes-long',titre:'Les longueurs',say:'Pour savoir qui est le plus long, on met les objets côte à côte, au même départ. On peut aussi compter les carreaux : un carreau mesure un centimètre.',fiche:`<span class="tag">Maths CP · Longueurs</span><h2 style="margin-top:10px">Les longueurs</h2>
+{at:7,nk:'cp-mes-long',titre:'Les longueurs',say:'Pour savoir qui est le plus long, on met les objets côte à côte, au même départ. On peut aussi compter les carreaux : cette bande mesure trois carreaux.',fiche:`<span class="tag">Maths CP · Longueurs</span><h2 style="margin-top:10px">Les longueurs</h2>
 <ul><li>Même départ, puis on regarde le plus <span class="mark">long</span>.</li>
-<li><b>Exemple :</b> 🟦🟦🟦 : 3 carreaux de 1 cm = 3 cm.</li></ul>
+<li><b>Exemple :</b> 🟦🟦🟦 : la bande mesure 3 carreaux.</li></ul>
 <div class="ex"><b>À retenir :</b> long ↔ court.</div>`},
 {at:7,nk:'cp-mes-monnaie',titre:'Les euros',say:'Un billet de 10 euros vaut autant que 10 pièces de 1 euro. Pour compter l\'argent, compte d\'abord les billets, puis les pièces.',fiche:`<span class="tag">Maths CP · Monnaie</span><h2 style="margin-top:10px">Les euros</h2>
 <ul><li>💶 10 € = 10 pièces 🪙 de 1 €.</li>
-<li><b>Exemple :</b> 💶 10 € + 🪙 2 € + 🪙 1 € = 13 €. <span class="mark">Billets d'abord</span>.</li></ul>
+<li><b>Exemple :</b> 💶 10 € + 🪙 1 € + 🪙 1 € = 12 €. <span class="mark">Billets d'abord</span>.</li></ul>
 <div class="ex"><b>À retenir :</b> rendre la monnaie, c'est compléter.</div>`},
-{at:8,nk:'cp-geo-formes',titre:'Formes et solides',say:'Le triangle a 3 côtés et 3 sommets. Le carré et le rectangle ont 4 côtés. Le disque est tout rond. Le cube, comme un dé, a 6 faces carrées. La boule roule partout.',fiche:`<span class="tag">Maths CP · Formes et solides</span><h2 style="margin-top:10px">Formes et solides</h2>
-<ul><li>🔺 triangle : 3 côtés. 🟦 carré : 4 côtés. 🔵 disque : tout rond.</li>
-<li><b>Exemple :</b> le <span class="mark">cube</span> 🎲 a 6 faces. La boule ⚽ roule.</li></ul>
+{at:8,nk:'cp-geo-formes',titre:'Formes et solides',say:'Le triangle a 3 côtés et 3 sommets. Le carré et le rectangle ont 4 côtés. Le disque est tout rond. Le cube, comme un dé, a 6 faces carrées. Le pavé, comme une boîte, a 6 faces. La boule roule partout.',fiche:`<span class="tag">Maths CP · Formes et solides</span><h2 style="margin-top:10px">Formes et solides</h2>
+<ul><li>🔺 triangle : 3 côtés. 🟦 carré et <svg class="cprect" viewBox="0 0 44 26" width="1.7em" height="1em" role="img" aria-label="rectangle" style="vertical-align:-.12em"><rect x="2" y="2" width="40" height="22" rx="2" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/></svg> rectangle : 4 côtés. 🔵 disque : rond.</li>
+<li><b>Exemple :</b> le <span class="mark">cube</span> 🎲 et le pavé 📦 ont 6 faces. La boule ⚽ roule.</li></ul>
 <div class="ex"><b>À retenir :</b> un sommet est un coin.</div>`},
 {at:8,nk:'cp-geo-reperage',titre:'Gauche et droite',say:'Ta main gauche est du côté de ton cœur. Dans une file, on lit de gauche à droite. Juste à droite, c\'est l\'objet d\'à côté, vers ta main droite.',fiche:`<span class="tag">Maths CP · Se repérer</span><h2 style="margin-top:10px">Gauche et droite</h2>
 <ul><li>On lit de <span class="mark">gauche à droite</span> 👉.</li>
@@ -9190,7 +9209,12 @@ const CH=(ci,nk,q,say,opts,good,h,sol)=>{const k=opts.length,nums=k===2?'1 ou 2'
  return{s:S,nk,skill:C[ci],q:`${q} ${opts.map((o,i)=>`${i+1}) ${o}`).join(' ')}`,say:`${say} Touche la bonne réponse.`,help:'Touche la bonne réponse.',choix:opts.slice(),q0:q,type:'num',ans:good+1,show:String(good+1),h,sol:`${sol} (réponse ${good+1})`}};
 const SG=(a,b)=>a<b?0:a>b?1:2,SGW=['plus petit que','plus grand que','égal à'],SGS=['<','>','='];
 const SAYSG='1 : plus petit que. 2 : plus grand que. 3 : égal.';
-return[
+/* Période 3 (janvier) : « au plus tard en période 3, […] nombres allant jusqu'à cent », mais les nombres de 70 à 100 sont
+   encore fragiles (soixante-dix, quatre-vingts). LO : environ 4 tirages sur 5 sans aucun nombre ≥ 70 (énoncé et réponse),
+   1 sur 5 avec (tour 13 quater, 2e contre-audit). */
+const BIG=e=>((e.q0||e.q).match(/\d+/g)||[]).map(Number).concat(Array.isArray(e.choix)?[]:[+e.ans]).some(x=>x>=70);
+const LO=g=>()=>{const hi=!R(0,4);let e;for(let k=0;k<300;k++){e=g();if(BIG(e)===hi)return e}return e};
+const GEN=[
 /* 0 · Compter : dénombrer une collection (3 à 20) */
 ()=>{const o=PICK(ALL),n=R(3,19);
  return X(0,'cp-cpt-compter',`Combien de ${o[0]} ? ${E(o[0],n)}`,`Compte les ${o[2]}. Combien y en a-t-il ? Tape le nombre.`,n,
@@ -9236,19 +9260,19 @@ return[
 ()=>{const big=R(0,1);let a,b;do{if(R(0,1)){const d=R(1,9),u=R(1,9);a=10*d+u;b=10*u+d}else{a=R(1,100);b=R(1,100)}}while(a===b);
  const r=big?Math.max(a,b):Math.min(a,b);
  return X(2,'cp-cmp-ranger',`Le plus ${big?'grand':'petit'} : ${a} ou ${b} ?`,`Quel est le plus ${big?'grand':'petit'} nombre : ${a} ou ${b} ? Tape-le.`,r,
- ['Regarde d\'abord les dizaines.','Si elles sont pareilles, regarde les unités.'],`${Math.min(a,b)} < ${Math.max(a,b)}.`)},
+ ['Regarde d\'abord les dizaines.','Si elles sont pareilles, regarde les unités.'],`${Math.min(a,b)} est plus petit que ${Math.max(a,b)}.`)}   /* tour 13 sexies : corrigé avec un verbe */,
 /* 11 · Comparer : signe <, > ou = */
 ()=>{let a=R(0,100),b=R(0,100);if(R(0,5)===0)b=a;else if(R(0,1)){const d=R(1,9),u=R(0,9);a=10*d+u;b=10*u+d}
  return CH(2,'cp-cmp-signes',`${a} … ${b} : quel signe ?`,`Quel signe va entre ${a} et ${b} ? ${SAYSG}`,SGS,SG(a,b),
- ['Le plus petit nombre est du côté de la pointe.','Compare les dizaines, puis les unités.'],`${a} ${SGS[SG(a,b)]} ${b} : ${a} est ${SGW[SG(a,b)]} ${b}.`)},
+ ['Le plus petit nombre est du côté de la pointe.','Compare les dizaines, puis les unités.'],`${a} est ${SGW[SG(a,b)]} ${b}.`)},   /* tour 13 quinquies : le signe est déjà dit dans « la réponse … » */
 /* 12 · Comparer : ranger trois nombres, celui du milieu */
 ()=>{const St=new Set();while(St.size<3)St.add(R(1,100));const L=SH([...St]),m=[...L].sort((x,y)=>x-y)[1];
  return X(2,'cp-cmp-ranger',`Range : ${L.join(' · ')}. Au milieu ?`,`Range ces nombres du plus petit au plus grand : ${L.join(', ')}. Quel nombre est au milieu ?`,m,
- ['Trouve d\'abord le plus petit.','Puis trouve le plus grand.'],`${[...L].sort((x,y)=>x-y).join(' < ')}.`)},
+ ['Trouve d\'abord le plus petit.','Puis trouve le plus grand.'],`Du plus petit au plus grand : ${[...L].sort((x,y)=>x-y).join(', ')}.`)},
 /* 13 · Comparer : une collection et un nombre */
 ()=>{const o=PICK(ALL),n=R(3,15);let m=n+PICK([-2,-1,0,1,2,3,-3]);if(m<1)m=n+1;
  return CH(2,'cp-cmp-signes',`${E(o[0],n)} … ${m} : quel signe ?`,`Compte les ${o[2]}. Quel signe va entre ce nombre et ${m} ? ${SAYSG}`,SGS,SG(n,m),
- ['Compte d\'abord les images.','Puis compare avec le nombre.'],`${PL(n,o)} : ${n} ${SGS[SG(n,m)]} ${m}.`)},
+ ['Compte d\'abord les images.','Puis compare avec le nombre.'],`${PL(n,o)} : ${n} est ${SGW[SG(n,m)]} ${m}.`)},
 /* 14 · Décompositions : compléments à 10 */
 ()=>{const a=R(1,9),fr=R(0,1);
  return X(3,'cp-dec-dix',`${a} + ? = 10${fr?' '+('🔴'.repeat(a)+'⚪'.repeat(10-a)).match(/\p{Extended_Pictographic}/gu).map((x,i)=>(i===5?' ':'')+x).join(''):''}`,`Combien faut-il ajouter à ${a} pour faire 10 ? Tape le nombre.`,10-a,
@@ -9259,7 +9283,7 @@ return[
  ['Les deux parties font le tout.','Compte à partir du nombre connu.'],`${n} = ${a} + ${b}.`)},
 /* 16 · Décompositions : combien sont cachés ? */
 ()=>{const o=PICK(ALL),n=R(4,10),k=R(1,n-1);
- return X(3,'cp-dec-decomp',`${E(o[0],k)} + 📦 = ${n}. Dans 📦 ?`,`Il y a ${PL(n,o)} en tout. Tu en vois ${k}. ${n-k>1?`Les autres sont caché${o[3]==='f'?'e':''}s`:`Il y en a un${o[3]==='f'?'e':''} autre, caché${o[3]==='f'?'e':''}`} dans la boîte. Combien y en a-t-il dans la boîte ? Tape le nombre.`,n-k,
+ return X(3,'cp-dec-decomp',`${E(o[0],k)} + 📦 = ${n}. Dans 📦 ?`,`Il y a ${PL(n,o)} en tout. Tu en vois ${k}. Les autres sont caché${o[3]==='f'?'e':''}s dans la boîte. Combien y en a-t-il dans la boîte ? Tape le nombre.`,n-k,
  ['Compte les images que tu vois.','Continue jusqu\'au total avec tes doigts.'],`${k} + ${n-k} = ${n}.`)},
 /* 17 · Décompositions : complément à la dizaine supérieure */
 ()=>{let a;do a=R(11,89);while(a%10===0);const t=Math.ceil(a/10)*10;
@@ -9268,7 +9292,7 @@ return[
 /* 18 · Calcul mental : tables d'addition */
 ()=>{const a=R(1,10),b=R(1,10);
  return X(4,'cp-cal-tables',`${a} + ${b} = ?`,`Combien font ${a} plus ${b} ? Tape le résultat.`,a+b,
- ['Pars du plus grand nombre.','Passe par dix si tu peux.'],`${a} + ${b} = ${a+b}.`)},
+ ['Pars du plus grand nombre.',a+b>10&&a<10&&b<10?`Passe par dix : ${Math.max(a,b)} + ${10-Math.max(a,b)} = 10, puis ajoute ${a+b-10}.`:`Avance de ${Math.min(a,b)} en partant de ${Math.max(a,b)}.`],`${a} + ${b} = ${a+b}.`)},   /* tour 13 quinquies : « passe par dix » seulement si on passe la dizaine */
 /* 19 · Calcul mental : tables d'addition à l'envers (terme manquant) */
 ()=>{const a=R(2,10),b=R(1,10),s=a+b,first=R(0,1);
  return X(4,'cp-cal-tables',first?`? + ${b} = ${s}`:`${a} + ? = ${s}`,first?`Quel nombre plus ${b} fait ${s} ? Tape-le.`:`${a} plus combien font ${s} ? Tape le nombre qui manque.`,first?a:b,
@@ -9276,21 +9300,24 @@ return[
 /* 20 · Calcul mental : doubles (1 à 10 ; 20, 30, 40, 50) */
 ()=>{const n=R(0,3)?R(1,10):PICK([20,30,40,50]),o=PICK(OBJ),img=n<=5&&R(0,1);
  return X(4,'cp-cal-doubles',`Le double de ${n} ?${img?' '+o[0].repeat(n)+' '+o[0].repeat(n):''}`,`Quel est le double de ${n} ? Tape le nombre.`,2*n,
- ['Le double, c\'est le même nombre deux fois.','Ajoute le nombre à lui-même.'],`${n} + ${n} = ${2*n}.`)},
+ ['Le double, c\'est le même nombre deux fois.',`Le double de ${n}, c'est ${n} et encore ${n}.`],`${n} + ${n} = ${2*n}.`)},
 /* 21 · Calcul mental : moitiés (pairs de 2 à 20 ; 40, 60, 80, 100) */
 ()=>{const n=R(0,3)?2*R(1,10):PICK([40,60,80,100]);
  return X(4,'cp-cal-doubles',`La moitié de ${n} ?`,`Quelle est la moitié de ${n} ? Partage en deux parts pareilles. Tape le nombre.`,n/2,
- ['Cherche le nombre qui, ajouté à lui-même, donne le total.','Pense aux doubles.'],`${n/2} + ${n/2} = ${n}.`)},
+ [`Cherche un nombre : ce nombre et encore ce nombre font ${n}.`,'Pense aux doubles.'],`${n/2} + ${n/2} = ${n}.`)},
 /* 22 · Calcul mental : ± 1, ± 2, ± 10, ± dizaines */
 ()=>{let x,d,p;do{d=PICK([1,2,10,10,20,30,40,50,60,70,80,90]);p=R(0,1);x=R(1,99)}while(p?x+d>100:x-d<0);const a=p?x+d:x-d;
  return X(4,'cp-cal-dizaines',`${x} ${p?'+':'−'} ${d} = ?`,`Combien font ${x} ${p?'plus':'moins'} ${d} ? Tape le résultat.`,a,
- [d>=10?'Les dizaines changent, les unités restent.':'Compte un par un.',p?'Le résultat est plus grand.':'Le résultat est plus petit.'],`${x} ${p?'+':'−'} ${d} = ${a}.`)},
+ d===1?[p?`${x} + 1, c'est le nombre juste après ${x}.`:`${x} − 1, c'est le nombre juste avant ${x}.`,'Récite la comptine des nombres.']   /* tour 13 sexies : ± 1 = juste après, juste avant */
+ :[d>=10?'Les dizaines changent, les unités restent.':'Compte un par un.',p?'Le résultat est plus grand.':'Le résultat est plus petit.'],`${x} ${p?'+':'−'} ${d} = ${a}.`)},
 /* 23 · Calcul mental : + 9, + un chiffre, dizaine − un chiffre (cassage) */
 ()=>{const v=R(0,2);let x,k,a,p=true;
  if(v===0){x=R(10,91);k=9}else if(v===1){do{x=R(11,92);k=R(2,8)}while(x+k>100||x%10===0)}else{x=10*R(2,10);k=R(1,9);p=false}
  a=p?x+k:x-k;
+ const u=x%10,c=10-u,pas=v===1&&u+k>10,juste=v===1&&u+k===10;   /* n° 23 : on passe la dizaine ? l'indice le dit exactement */
  return X(4,'cp-cal-dizaines',`${x} ${p?'+':'−'} ${k} = ?`,`Combien font ${x} ${p?'plus':'moins'} ${k} ? Tape le résultat.`,a,
- [v===0?'Ajoute dix, puis enlève un.':v===1?'Ajoute d\'abord les unités.':'Casse une dizaine en dix unités.',v===2?'Tu enlèves les unités à cette dizaine.':'Pense aux amis de dix.'],`${x} ${p?'+':'−'} ${k} = ${a}.`)},
+ v===0?['Ajoute dix, puis enlève un.','Neuf, c\'est dix moins un.']:v===2?['Casse une dizaine en dix unités.','Tu enlèves les unités à cette dizaine.']
+ :pas?[`Va d'abord jusqu'à ${x+c} : ${x} + ${c} = ${x+c}.`,`Puis ajoute encore ${k-c}.`]:juste?[`Pense aux amis de dix : ${u} + ${k} = 10.`,'Tu arrives juste à la dizaine suivante.']:['Ajoute les unités : les dizaines ne changent pas.',`${u} + ${k} = ${u+k}.`],`${x} ${p?'+':'−'} ${k} = ${a}.`)},
 /* 24 · Opérations : addition avec images */
 ()=>{const o=PICK(ALL);let a,b;do{a=R(1,10);b=R(1,10)}while(a+b>20);
  return X(5,'cp-op-add',`${E(o[0],a)} + ${E(o[0],b)} = ?`,`Ajoute les ${o[2]}. Combien y en a-t-il en tout ? Tape le nombre.`,a+b,
@@ -9298,7 +9325,7 @@ return[
 /* 25 · Opérations : soustraction avec images */
 ()=>{const o=PICK(ALL),n=R(4,15),k=R(1,n-1);
  return X(5,'cp-op-sub',`${E(o[0],n)} − ${k} = ?`,`Il y a des ${o[2]}. On en enlève ${k}. Combien en reste-t-il ? Tape le nombre.`,n-k,
- ['Compte toutes les images.','Cache-en quelques-unes avec ton doigt, puis compte le reste.'],`${n} − ${k} = ${n-k}.`)},
+ ['Compte toutes les images.',`Cache-en ${k} avec ton doigt, puis compte le reste.`],`${n} − ${k} = ${n-k}.`)},
 /* 26 · Opérations : addition en nombres (≤ 100, sans retenue difficile) */
 ()=>{const v=R(0,2);let a,b;
  if(v===0){a=10*R(1,8);b=10*R(1,9-a/10)}else if(v===1){do a=R(11,88);while(a%10===9||a%10===0);b=R(1,9-a%10)}else{a=R(11,79);b=10*R(1,Math.floor((99-a)/10))}
@@ -9307,8 +9334,11 @@ return[
 /* 27 · Opérations : soustraction en nombres */
 ()=>{const v=R(0,2);let a,b;
  if(v===0){a=R(5,20);b=R(1,Math.min(10,a-1))}else if(v===1){a=10*R(3,10);b=10*R(1,a/10-1)}else{do a=R(21,99);while(a%10===0);b=R(1,a%10)}
- return X(5,'cp-op-sub',`${a} − ${b} = ?`,`Calcule ${a} moins ${b}. Tape le résultat.`,a-b,
- ['Enlever, c\'est reculer.','Tu peux compter en arrière.'],`${a} − ${b} = ${a-b}.`)},
+ const u=a%10,d=a-u;   /* on passe la dizaine (13 − 5) : l'indice dit exactement comment */
+ const H=v===0&&a>10&&u>0&&u<b&&b<10?[`Enlève d'abord ${u} pour arriver à ${d} : ${a} − ${u} = ${d}.`,b-u===a-b?`Puis continue à reculer : il faut enlever ${b} en tout.`:`Puis enlève encore ${b-u}.`]
+  :v===0&&a>10&&u===0&&b<10?[`Casse une dizaine : ${a}, c'est ${a-10} et encore 10.`,`Enlève ${b} à cette dizaine : 10 − ${b} = ${10-b}.`]
+  :['Enlever, c\'est reculer.','Tu peux compter en arrière.'];
+ return X(5,'cp-op-sub',`${a} − ${b} = ?`,`Calcule ${a} moins ${b}. Tape le résultat.`,a-b,H,`${a} − ${b} = ${a-b}.`)},
 /* 28 · Problèmes : parties-tout (tout ou une partie) */
 ()=>{const F=R(0,1)?[FRU,'fruits']:[ANI,'animaux'],[p,q]=TWO(F[0]);let a,b;do{a=R(2,20);b=R(2,20)}while(a+b>30||a%10+b%10>9);   /* ≤ 30, sans retenue (ni cassage pour le tout moins une partie) */
  if(R(0,1))return X(6,'cp-pb-ajout',`${a} ${p[0]} et ${b} ${q[0]} : combien ${DE(F[1])} ?`,`Il y a ${PL(a,p)} et ${PL(b,q)}. Combien ${DE(F[1])} y a-t-il en tout ? Tape le nombre.`,a+b,
@@ -9321,15 +9351,15 @@ return[
  return X(6,'cp-pb-ajout',`${n} ${T[0]}. ${k} ${g?T[4]:T[3]}. Combien maintenant ?`,`Il y a ${n} ${T[1]} ${T[2]}. ${k} ${g?T[4]:T[3]}. Combien y a-t-il ${/^[aeéiou]/.test(T[1])?'d\'':'de '}${T[1]} maintenant ? Tape le nombre.`,a,
  [g?'Il en arrive : il y en a plus.':'Il en part : il y en a moins.',g?'Ajoute.':'Enlève.'],`${n} ${g?'+':'−'} ${k} = ${a}.`)},
 /* 30 · Problèmes : groupes égaux (jusqu'à 30) */
-()=>{const o=PICK(FRU),g=R(2,5),k=R(2,6);
- return X(6,'cp-pb-groupes',`${'🧺'.repeat(g)} : ${k} ${o[0]} par panier. Combien de ${o[0]} ?`,`Il y a ${g} paniers. Dans chaque panier, il y a ${PL(k,o)}. Combien ${DE(o[2])} en tout ? Tape le nombre.`,g*k,
- ['Compte de panier en panier.','Ajoute le même nombre plusieurs fois.'],`${Array(g).fill(k).join(' + ')} = ${g*k} ${o[2]}.`)},
+()=>{const o=PICK(FRU);let g,k;do{g=R(2,5);k=R(2,6)}while(g*k+g>19);   /* les groupes sont dessinés, chacun dans son panier 🧺 : 20 images au plus */
+ return X(6,'cp-pb-groupes',`${Array(g).fill('🧺 '+o[0].repeat(k)).join(' | ')} : combien de ${o[0]} ?`,`Il y a ${g} paniers. Dans chaque panier, il y a ${PL(k,o)}. Combien ${DE(o[2])} en tout ? Tape le nombre.`,g*k,
+ ['Compte de panier en panier.','Ajoute le même nombre plusieurs fois.'],`${Array(g).fill(k).join(' + ')} = ${g*k}. Il y a ${PL(g*k,o)} en tout.`)},
 /* 31 · Problèmes : partage équitable (jusqu'à 30) */
-()=>{const o=PICK([['🍬','bonbon','bonbons','m'],['🍪','biscuit','biscuits','m'],['🃏','carte','cartes','f']]),p=R(2,5),k=R(2,6),t=p*k;
- return X(6,'cp-pb-groupes',`${t} ${o[0]} pour ${'🧒'.repeat(p)}. Combien chacun ?`,`On partage ${t} ${o[2]} entre ${p} enfants. Chacun en a autant. Combien de ${o[2]} pour chaque enfant ? Tape le nombre.`,k,
- ['Donne un par un à chaque enfant.','Recommence jusqu\'à ce qu\'il n\'en reste plus.'],`${Array(p).fill(k).join(' + ')} = ${t} : chacun a ${PL(k,o)}.`)},
+()=>{const o=PICK([['🍬','bonbon','bonbons','m'],['🍪','biscuit','biscuits','m'],['🃏','carte','cartes','f']]);let p,k;do{p=R(2,5);k=R(2,6)}while(p*k+p>20);const t=p*k;   /* objets dessinés : 20 images au plus */
+ return X(6,'cp-pb-groupes',`${E(o[0],t)} pour ${'🧒'.repeat(p)}. Combien chacun ?`,`On partage ${t} ${o[2]} entre ${p} enfants. Chacun en a autant. Combien de ${o[2]} pour chaque enfant ? Tape le nombre.`,k,
+ ['Donne un par un à chaque enfant.','Recommence jusqu\'à ce qu\'il n\'en reste plus.'],`Chacun a ${PL(k,o)}, car ${Array(p).fill(k).join(' + ')} = ${t}.`)},
 /* 32 · Problèmes : deux étapes (jusqu'à 30) */
-()=>{let a,b,c;do{a=R(3,20);b=R(2,10);c=R(2,10)}while(a+b>30||c>=a+b);
+()=>{let a,b,c;do{a=R(3,20);b=R(2,10);c=R(2,10)}while(a+b>30||c>=a+b||a%10+b%10>9||(a+b)%10<c%10);   /* sans retenue ni cassage (janvier), comme n° 29 */
  return X(6,'cp-pb-ajout',`🚌 ${a} enfants. ${b} montent, ${c} descendent. Combien ?`,`Dans le bus, il y a ${a} enfants. ${b} enfants montent, puis ${c} enfants descendent. Combien d'enfants y a-t-il dans le bus maintenant ? Tape le nombre.`,a+b-c,
  ['Ceux qui montent : on ajoute.','Ceux qui descendent : on enlève.'],`${a} + ${b} = ${a+b}, puis ${a+b} − ${c} = ${PLW(a+b-c,'enfant')}.`)},
 /* 33 · Longueurs : le plus long, le plus court */
@@ -9341,22 +9371,23 @@ return[
  return X(7,'cp-mes-long',`${E('🟦',n)} : combien de carreaux ?`,`La bande est faite de carreaux. Combien de carreaux mesure-t-elle ? Tape le nombre.`,n,
  ['Compte les carreaux un par un.','Les carreaux sont groupés par cinq.'],`La bande mesure ${n} carreaux.`)},
 /* 35 · Monnaie : compter une somme */
-()=>{let L,t;do{L=[];const nb=R(0,3),nc=R(1,4);for(let i=0;i<nb;i++)L.push(PICK([10,10,10,5,20]));for(let i=0;i<nc;i++)L.push(PICK([1,1,1,2]));L.sort((x,y)=>y-x);t=L.reduce((s,x)=>s+x,0)}while(t>100||L.length<2);
+()=>{let L,t;do{L=[];const nb=R(0,2),nc=R(1,4);for(let i=0;i<nb;i++)L.push(10);for(let i=0;i<nc;i++)L.push(1);t=L.reduce((s,x)=>s+x,0)}while(L.length<2||L.length>4);   /* tour 13 quinquies : janvier, monnaie fictive du programme (pièces de 1 €, billets de 10 €), 4 éléments au plus */
  const GRP=L=>{const c={};L.forEach(v=>c[v]=(c[v]||0)+1);return Object.keys(c).sort((x,y)=>y-x).map(v=>{const k=c[v],b=v>=5;return`${k===1?(b?'un':'une'):k} ${b?'billet':'pièce'}${k>1?'s':''} de ${v} euro${v>1?'s':''}`}).join(', ')},im=v=>(v>=5?'💶 ':'🪙 ')+v+' €';
+ const nB=L.filter(v=>v>=5).length,p2=L.includes(2);   /* n° 35 : pas de billet → on compte les pièces */
  return X(7,'cp-mes-monnaie',`${L.map(im).join(' + ')} = ?`,`Combien d'euros y a-t-il en tout ? ${GRP(L)}. Tape le nombre d'euros.`,t,
- ['Compte d\'abord les billets.','Puis ajoute les pièces.'],`${L.join(' + ')} = ${t} €.`,{show:`${t} €`})},
+ nB?['Compte d\'abord les billets.','Puis ajoute les pièces.']:p2?['Compte les pièces : il n\'y a pas de billet.','Une pièce de 2 € compte pour 2 : compte deux fois.']:['Compte les pièces : il n\'y a pas de billet.','Chaque pièce vaut 1 € : compte-les une par une.'],`${L.join(' + ')} = ${t} €.`,{show:`${t} €`})},
 /* 36 · Monnaie : échanger (billets de 10 €, pièces de 1 €) */
 ()=>{const v=R(0,1);
- if(v){const k=R(1,9);return X(7,'cp-mes-monnaie',`${10*k} € = combien de 💶 10 € ?`,`Avec des billets de 10 euros, combien de billets faut-il pour faire ${10*k} euros ? Tape le nombre de billets.`,k,
-  ['Compte de dix en dix.','Un billet, c\'est dix euros.'],`${Array(k).fill(10).join(' + ')} = ${10*k} €.`)}
- const b=R(1,3),p=R(0,9),t=10*b+p;
+ if(v){const k=R(1,4);return X(7,'cp-mes-monnaie',`${10*k} € = combien de 💶 10 € ?`,`Avec des billets de 10 euros, combien de billets faut-il pour faire ${10*k} euros ? Tape le nombre de billets.`,k,
+  ['Compte de dix en dix.','Un billet, c\'est dix euros.'],`${DZ(k,'billet')} de 10 € : ${10*k} €.`)}
+ const b=R(1,2),p=R(0,4-b),t=10*b+p;   /* 4 éléments au plus */
  return X(7,'cp-mes-monnaie',`${'💶'.repeat(b)}${'🪙'.repeat(p)} : 💶 = 10 €, 🪙 = 1 €. Combien ?`,`Chaque billet vaut 10 euros, chaque pièce vaut 1 euro. Combien d'euros en tout ? Tape le nombre d'euros.`,t,
  ['Les billets sont les dizaines.','Les pièces sont les unités.'],`${DZ(b,'billet')} de 10 €${p?` et ${DZ(p,'pièce')} de 1 €`:''} : ${t} €.`,{show:`${t} €`})},
 /* 37 · Monnaie : rendre la monnaie, ce qui manque */
-()=>{const o=PICK([['🧸','un ours en peluche',8,20],['📘','un livre',4,12],['🪁','un cerf-volant',6,15],['⚽','un ballon',5,15],['🧃','un jus de fruits',2,3],['🍦','une glace',2,4]]),v=R(0,1);   /* [émoji, nom, prix min, prix max] : prix réalistes, 20 € au plus */
- if(v){const B=o[3]<10&&R(0,1)?10:PICK([10,20].filter(x=>x>o[2])),p=R(o[2],Math.min(o[3],B-1));return X(7,'cp-mes-monnaie',`${o[0]} ${p} €. Je donne 💶 ${B} €. On me rend ?`,`J'achète ${o[1]} à ${EU(p)}. Je donne un billet de ${B} euros. Combien d'euros me rend-on ? Tape le nombre.`,B-p,
+()=>{const v=R(0,1),o=PICK([['🧸','un ours en peluche',6,9],['📘','un livre',5,9],['🪁','un cerf-volant',6,9],['⚽','un ballon',5,9],['🧃','un jus de fruits',2,3],['🍦','une glace',2,4]].filter(x=>!v||x[3]>=6));   /* [émoji, nom, prix min, prix max] : tour 13 quinquies, petits prix (janvier) ; on rend la monnaie sur un billet de 10 € seulement, 4 € au plus */
+ if(v){const B=10,p=R(Math.max(o[2],6),o[3]);return X(7,'cp-mes-monnaie',`${o[0]} ${p} €. Je donne 💶 ${B} €. On me rend ?`,`J'achète ${o[1]} à ${EU(p)}. Je donne un billet de ${B} euros. Combien d'euros me rend-on ? Tape le nombre.`,B-p,
   [`Compte de ${p} jusqu'à ${B}.`,'Rendre, c\'est compléter.'],`${p} + ${B-p} = ${B} : on rend ${B-p} €.`,{show:`${B-p} €`})}
- const p=R(Math.max(o[2],2),o[3]),h=R(1,p-1);
+ const p=R(Math.max(o[2],2),o[3]),h=R(Math.max(1,p-4),p-1);
  return X(7,'cp-mes-monnaie',`${o[0]} ${p} €. J'ai ${h} €. Il manque ?`,`${o[1].replace(/^./,c=>c.toUpperCase())} coûte ${EU(p)}. J'ai ${EU(h)}. Combien d'euros me manque-t-il ? Tape le nombre.`,p-h,
  [`Compte de ${h} jusqu'au prix.`,'Il manque la différence.'],`${h} + ${p-h} = ${p} : il manque ${p-h} €.`,{show:`${p-h} €`})},
 /* 38 · Formes : reconnaître ; côtés et sommets */
@@ -9364,18 +9395,18 @@ return[
  if(v===3){const F=[['🔺','triangles'],['🟦','carrés'],['🔵','disques']],t=PICK(F),M=[];const n=R(6,12);for(let i=0;i<n;i++)M.push(PICK(F)[0]);if(!M.includes(t[0]))M[R(0,n-1)]=t[0];const k=M.filter(x=>x===t[0]).length;
   return X(8,'cp-geo-formes',`Combien de ${t[0]} ? ${M.join('')}`,`Combien y a-t-il de ${t[1]} ? Tape le nombre.`,k,['Regarde la forme de chaque image.','Touche chaque bonne forme et compte.'],`Il y a ${k} ${t[1].replace(/s$/,'')}${k>1?'s':''}.`)}
  if(v===0){const F=[['🔺','le triangle'],['🟦','le carré'],['🔵','le disque, le rond']],O=SH(F),g=R(0,2);
-  return CH(8,'cp-geo-formes',`Où est ${O[g][1].split(',')[0]} ?`,`Où est ${O[g][1]} ?`,O.map(f=>f[0]),g,['Compte les côtés.','Le disque est tout rond, le carré a quatre côtés pareils.'],`${O[g][1].split(',')[0].replace(/^./,c=>c.toUpperCase())} : ${O[g][0]}.`)}
+  return CH(8,'cp-geo-formes',`Où est ${O[g][1].split(',')[0]} ?`,`Où est ${O[g][1]} ?`,O.map(f=>f[0]),g,['Compte les côtés.','Le disque est tout rond, le carré a quatre côtés pareils.'],{'🔺':'Le triangle a 3 côtés.','🟦':'Le carré a 4 côtés pareils.','🔵':'Le disque est tout rond.'}[O[g][0]])}
  const F=PICK([['🔺','un triangle',3],['🟦','un carré',4],['▬','un rectangle',4]]),w=v===1?'côtés':'sommets';
  return X(8,'cp-geo-formes',`Combien de ${w} ? ${F[0]} ${F[1].split(' ')[1]}`,`Combien de ${w} a ${F[1]} ? Tape le nombre.`,F[2],
  [w==='côtés'?'Un côté est un trait droit.':'Un sommet est un coin.','Suis le bord avec ton doigt et compte.'],`${F[1].replace(/^./,c=>c.toUpperCase())} a ${F[2]} ${w}.`)},
 /* 39 · Solides : cube, boule, pavé ; faces du cube */
-()=>{const v=R(0,4);
+()=>{const v=R(1,4);   /* tour 13 quater : « combien de faces » retiré (faces cachées, trop abstrait sans objet en main) */
  if(v===4){const F=[['🎲','cubes'],['⚽','boules'],['📦','pavés']],t=PICK(F),M=[];const n=R(6,12);for(let i=0;i<n;i++)M.push(PICK(F)[0]);if(!M.includes(t[0]))M[R(0,n-1)]=t[0];const k=M.filter(x=>x===t[0]).length;
   return X(8,'cp-geo-formes',`Combien de ${t[0]} ? ${M.join('')}`,`Combien y a-t-il de ${t[1]} ? Tape le nombre.`,k,['Regarde bien chaque solide.','Touche chaque bon solide et compte.'],`Il y a ${k} ${t[1].replace(/s$/,'')}${k>1?'s':''}.`)}
  if(v===0){const k=R(0,1),cu=true;   /* faces du cube seulement (le pavé : reconnaître) */return X(8,'cp-geo-formes',`${cu?'🎲':'📦'} : combien de ${k===1?'faces carrées':'faces'} ?`,cu?`Le dé a la forme d'un cube. Combien a-t-il de ${k?'faces carrées':'faces'} ? Tape le nombre.`:'La boîte a la forme d\'un pavé. Combien a-t-elle de faces ? Tape le nombre.',6,
   ['Une face est une partie plate.','N\'oublie pas les faces cachées, dessous et derrière.'],cu?'Le cube a 6 faces carrées.':'Le pavé a 6 faces.')}
  const Q=[['Laquelle roule partout ?','Quelle forme roule dans tous les sens ?',1],['Lequel est un cube ?','Lequel est un cube, comme un dé ?',0],['Lequel est un pavé ?','Lequel est un pavé, comme une boîte à chaussures ?',2]][v-1],O=SH([0,1,2]),IM=['🎲','⚽','📦'],NM=['le cube','la boule','le pavé'];
- return CH(8,'cp-geo-formes',Q[0],Q[1],O.map(i=>IM[i]),O.indexOf(Q[2]),['Pense à un objet de la maison.','Une boule roule, un cube a des faces carrées.'],`C'est ${NM[Q[2]]} ${IM[Q[2]]}.`)},
+ return CH(8,'cp-geo-formes',Q[0],Q[1],O.map(i=>IM[i]),O.indexOf(Q[2]),['Pense à un objet de la maison.','Une boule roule, un cube a des faces carrées.'],['Un cube a des faces carrées, comme un dé.','Une boule roule partout.','Un pavé a la forme d\'une boîte.'][Q[2]])},
 /* 40 · Repérage : juste à gauche, juste à droite */
 ()=>{const k=R(3,5),L=SH(ANI).slice(0,k),dr=R(0,1);let i;do i=R(0,k-1);while(dr?i===k-1:i===0);const t=L[dr?i+1:i-1];
  const O=SH([t,...SH(L.filter(x=>x!==t&&x!==L[i])).slice(0,1),L[i]].slice(0,3));
@@ -9385,7 +9416,9 @@ return[
 ()=>{const n=R(4,6),L=SH(FRU).slice(0,n),k=R(1,n),t=L[k-1],O=SH([t,...SH(L.filter(x=>x!==t)).slice(0,2)]);
  return CH(8,'cp-geo-reperage',`${L.map(x=>x[0]).join('')} : le ${RGF(k)} depuis la gauche ?`,`Regarde la file de fruits. En partant de la gauche, quel est le ${RGW(k)} fruit ?`,O.map(x=>x[0]),O.indexOf(t),
  ['Pose ton doigt sur le premier fruit, à gauche.','Avance d\'un fruit à chaque nombre.'],`Le ${RGW(k)} fruit est ${LE(t)}.`)},
-];})();
+];
+[1,5,6,7,8,9,10,11,12,17,22,23,26,27].forEach(i=>{GEN[i]=LO(GEN[i])});
+return GEN})();
 
 /* Plume · niveau CP · Anglais (et questions bonus CP_BQ)
    Même format que CE1_EN_* / CE1_BQ (ce1/anglais.js). Dépend de PICK et R définis dans la page.
@@ -9415,7 +9448,7 @@ return[
      · pas d'objectif de lecture ni d'écriture au CP (ils commencent au CE2) ; « l'exposition aux supports authentiques »
        peut être une première approche de l'écrit.
    Choix pour le CP : l'enfant de 5-6 ans lit à peine le français et pas du tout l'anglais. Donc CHAQUE exercice est
-   « écoute et montre l'image » : le champ say donne l'anglais lu par le bouton 🔊 (en-GB) ; le champ sayFr donne la consigne
+   « écoute et touche l'image » : le champ say donne l'anglais lu par le bouton 🔊 (en-GB) ; le champ sayFr donne la consigne
    française complète, à lire à voix haute en fr-FR par l'intégrateur ; l'énoncé affiché est très court ; la réponse est un
    numéro 1, 2 ou 3, et chaque choix est une image (émojis), jamais un mot anglais à lire. L'anglais reste écrit dans l'énoncé
    (« ou lis : … ») seulement pour l'appareil sans voix : un adulte peut alors le lire à l'enfant.
@@ -9435,75 +9468,168 @@ return[
    Incertitudes : l'annexe ne fixe pas de limite des nombres au CP (nous allons jusqu'à 10, la limite des doigts) ; la liste
    de lexique n'est qu'une liste d'exemples ; le texte de l'annexe a été lu par un outil de résumé (citations à revérifier
    mot pour mot sur le PDF) ; les émojis peuvent s'afficher différemment selon l'appareil (vieux Android, Windows).
+   Tour 13 ter (contre-audit) : chaque mot demandé par un générateur est enseigné, avec son image et lu par 🔊, dans la fiche
+   du chapitre (fiches complétées : salutations, émotions, âge, pluriels, cris, objets et actions de classe, Noël, comptines) ;
+   le reste a été retiré des réservoirs (sick, cris Neigh/Ribbit/Hoot…, devinettes grey/climb/bones, pen/crayons, walk/sleep/paint,
+   Humpty Dumpty, Incy Wincy…). Choix sans recouvrement : pas de 🫐 (violette ?), ni 🎄 avec l'étoile, ni moutons avec la ferme.
 */
 
 /* ---------- Anglais CP ---------- */
 const CP_EN_CHAPTERS=['Bonjour, au revoir','Les couleurs','Les nombres de 1 à 10','Les animaux','La famille','Le corps',
  'Les consignes de classe','Comptines et fêtes'];
 
+/* Fiches : chaque mot demandé par un générateur du chapitre est écrit ici, avec son image, et lu par « 🔊 Écouter la fiche »
+   (sayP : [langue, texte], français en fr-FR, anglais en en-GB). Pas de transcription « à la française » : on écoute le 🔊.
+   Tour 13 quater : chaque mot anglais est dans un <b> qui a son propre petit 🔊 (p19/cpfix3.py, réécouter un seul mot) ;
+   chaque paire [français, anglais] de sayP correspond à un <b> de la fiche ; une fiche se lit en 25 s au plus (test),
+   d'où plusieurs fiches courtes par chapitre (titre). Vérifié par cp/test-anglais.js (« chaque mot demandé est enseigné »). */
+function CP_SPK(...a){return a.map((t,i)=>[i%2?'en-GB':'fr-FR',t])}
 const CP_EN_FICHES=[
-{at:0,fiche:`<span class="tag">Anglais · Bonjour !</span><h2 style="margin-top:10px">👋 Bonjour, au revoir</h2>
-<ul><li>👋 <b>Hello!</b> « hèlo » = Bonjour !</li>
-<li>👋 <b>Goodbye!</b> « goudbaï » = Au revoir !</li>
-<li>🙏 <b>Thank you!</b> « sank you » = Merci !</li>
-<li>😀 <b>I'm happy.</b> = Je suis content. · 😢 <b>I'm sad.</b> = Je suis triste.</li></ul>
-<div class="ex"><b>Joue :</b> dis « Hello! » en arrivant et « Goodbye! » en partant.</div>`},
-{at:1,fiche:`<span class="tag">Anglais · Les couleurs</span><h2 style="margin-top:10px">🎨 Les couleurs</h2>
-<ul><li>🔴 <b>red</b> « rèd » · 🔵 <b>blue</b> « blou » · 🟢 <b>green</b> « grine » · 🟡 <b>yellow</b> « yèlo »</li>
-<li>⚫ <b>black</b> · ⚪ <b>white</b> « waït » · 💗 <b>pink</b> · 🟠 <b>orange</b> · 🟤 <b>brown</b> · 🟣 <b>purple</b></li></ul>
-<div class="ex"><b>Joue :</b> « Show me red! » : montre quelque chose de rouge.</div>`},
-{at:2,fiche:`<span class="tag">Anglais · Les nombres</span><h2 style="margin-top:10px">🖐️ Compter de 1 à 10</h2>
-<ul><li>1 <b>one</b> « ouane » · 2 <b>two</b> « tou » · 3 <b>three</b> « sri » · 4 <b>four</b> · 5 <b>five</b></li>
-<li>6 <b>six</b> · 7 <b>seven</b> · 8 <b>eight</b> « eït » · 9 <b>nine</b> « naïne » · 10 <b>ten</b></li></ul>
-<div class="ex"><b>Joue :</b> compte sur tes doigts en anglais, de one à ten.</div>`},
-{at:3,fiche:`<span class="tag">Anglais · Les animaux</span><h2 style="margin-top:10px">🐶 Les animaux</h2>
-<ul><li>🐱 <b>cat</b> · 🐶 <b>dog</b> · 🐰 <b>rabbit</b> · 🐟 <b>fish</b> · 🐦 <b>bird</b></li>
-<li>🐮 <b>cow</b> · 🐷 <b>pig</b> · 🦆 <b>duck</b> · 🐘 <b>elephant</b> · 🦁 <b>lion</b></li></ul>
-<div class="ex"><b>Les cris :</b> 🐶 Woof! · 🐱 Miaow! · 🐮 Moo! · 🦆 Quack!</div>`},
-{at:4,fiche:`<span class="tag">Anglais · La famille</span><h2 style="margin-top:10px">👨‍👩‍👧 La famille</h2>
-<ul><li>👩 <b>mum</b> maman · 👨 <b>dad</b> papa · 👶 <b>baby</b> bébé</li>
-<li>👧 <b>sister</b> sœur · 👦 <b>brother</b> frère · 👵 <b>grandma</b> · 👴 <b>grandpa</b></li></ul>
-<div class="ex"><b>Jeu des 7 familles :</b> « Give me the mum, please! » = Donne-moi la maman, s'il te plaît !</div>`},
-{at:5,fiche:`<span class="tag">Anglais · Le corps</span><h2 style="margin-top:10px">🙂 Le corps</h2>
-<ul><li>👀 <b>eyes</b> yeux · 👂 <b>ears</b> oreilles · 👃 <b>nose</b> nez · 👄 <b>mouth</b> bouche</li>
-<li>✋ <b>hand</b> main · 💪 <b>arm</b> bras · 🦵 <b>leg</b> jambe · 🦶 <b>foot</b> pied</li></ul>
-<div class="ex"><b>Chante :</b> Head, shoulders, knees and toes! Touche chaque partie en chantant.</div>`},
-{at:6,fiche:`<span class="tag">Anglais · En classe</span><h2 style="margin-top:10px">🧑‍🏫 Les consignes</h2>
-<ul><li>🧍 <b>Stand up!</b> Lève-toi ! · 🪑 <b>Sit down!</b> Assieds-toi !</li>
-<li>👂 <b>Listen!</b> Écoute ! · 👀 <b>Look!</b> Regarde ! · 🤫 <b>Be quiet!</b> Chut !</li>
-<li>👏 <b>Clap your hands!</b> Tape dans tes mains !</li></ul>
-<div class="ex"><b>Joue :</b> un adulte dit la consigne, tu fais le geste.</div>`},
-{at:7,fiche:`<span class="tag">Anglais · Comptines et fêtes</span><h2 style="margin-top:10px">🎄 Comptines et fêtes</h2>
+{at:0,titre:'Saluer',fiche:`<span class="tag">Anglais · Saluer</span><h2 style="margin-top:10px">👋 Saluer</h2>
+<ul><li>👋 <b>Hello!</b> Bonjour ! · 👋 <b>Goodbye!</b> Au revoir !</li>
+<li>🌅 <b>Good morning!</b> Bonjour, le matin. · 🌙 <b>Good night!</b> Bonne nuit !</li>
+<li>🙏 <b>Thank you!</b> Merci ! · 👍 <b>Yes!</b> Oui ! · 👎 <b>No!</b> Non !</li></ul>
+<div class="ex"><b>Joue :</b> dis « Hello! » en arrivant et « Goodbye! » en partant.</div>`,
+ sayP:CP_SPK('Bonjour :','Hello!','Au revoir :','Goodbye!','Bonjour, le matin :','Good morning!','Bonne nuit :','Good night!','Merci :','Thank you!','Oui :','Yes!','Non :','No!')},
+{at:0,titre:'Comment ça va ?',fiche:`<span class="tag">Anglais · Comment ça va ?</span><h2 style="margin-top:10px">😀 Comment ça va ?</h2>
+<ul><li><b>How are you?</b> Comment vas-tu ?</li>
+<li>😀 <b>I'm happy.</b> Je suis content. · 😢 <b>I'm sad.</b> Je suis triste. · 😴 <b>I'm tired.</b> Je suis fatigué.</li>
+<li>😋 <b>I'm hungry.</b> J'ai faim. · 😨 <b>I'm scared.</b> J'ai peur. · 😠 <b>I'm angry.</b> Je suis en colère.</li></ul>
+<div class="ex"><b>Joue :</b> fais la tête 😀 😢 😠, un adulte dit la phrase en anglais.</div>`,
+ sayP:CP_SPK('Comment vas-tu ?','How are you?','Je suis content :',"I'm happy.",'Je suis triste :',"I'm sad.",'Je suis fatigué :',"I'm tired.","J'ai faim :","I'm hungry.","J'ai peur :","I'm scared.",'Je suis en colère :',"I'm angry.")},
+{at:0,titre:'Je me présente',fiche:`<span class="tag">Anglais · Je me présente</span><h2 style="margin-top:10px">🎂 Je me présente</h2>
+<ul><li>🎂 <b>My name's Alice. I'm six.</b> Je m'appelle Alice. J'ai 6 ans 🕯️🕯️🕯️🕯️🕯️ 🕯️.</li>
+<li>On dit aussi : <b>I'm six years old.</b></li>
+<li><b>five</b> 5 · <b>six</b> 6 · <b>seven</b> 7 · <b>eight</b> 8</li></ul>
+<div class="ex"><b>Joue :</b> dis ton prénom et ton âge en anglais.</div>`,
+ sayP:CP_SPK("Je m'appelle Alice. J'ai 6 ans :","My name's Alice. I'm six.",'On dit aussi :',"I'm six years old.",'Cinq :','five','Six :','six','Sept :','seven','Huit :','eight')},
+{at:1,titre:'Les couleurs',fiche:`<span class="tag">Anglais · Les couleurs</span><h2 style="margin-top:10px">🎨 Les couleurs</h2>
+<ul><li>🔴 <b>red</b> rouge · 🔵 <b>blue</b> bleu · 🟢 <b>green</b> vert · 🟡 <b>yellow</b> jaune · 🟣 <b>purple</b> violet</li>
+<li>⚫ <b>black</b> noir · ⚪ <b>white</b> blanc · 💗 <b>pink</b> rose · 🟠 <b>orange</b> orange · 🟤 <b>brown</b> marron</li></ul>
+<div class="ex"><b>Joue :</b> montre quelque chose de rouge, puis de bleu.</div>`,
+ sayP:CP_SPK('Rouge :','red','Bleu :','blue','Vert :','green','Jaune :','yellow','Violet :','purple','Noir :','black','Blanc :','white','Rose :','pink','Orange :','orange','Marron :','brown')},
+{at:1,titre:'Ma couleur préférée',fiche:`<span class="tag">Anglais · Ma couleur préférée</span><h2 style="margin-top:10px">❤️ Ma couleur préférée</h2>
+<ul><li>❤️ <b>a red heart</b> un cœur rouge · 🧡 <b>an orange heart</b> un cœur orange</li>
+<li>🟢 <b>My favourite colour is green.</b> Ma couleur préférée est le vert.</li>
+<li>🔴 <b>Show me red!</b> Montre-moi du rouge !</li></ul>
+<div class="ex"><b>Joue :</b> dis ta couleur préférée en anglais.</div>`,
+ sayP:CP_SPK('Un cœur rouge :','a red heart','Un cœur orange :','an orange heart','Ma couleur préférée est le vert :','My favourite colour is green.','Montre-moi du rouge :','Show me red!')},
+{at:2,titre:'Compter de 1 à 10',fiche:`<span class="tag">Anglais · Les nombres</span><h2 style="margin-top:10px">🖐️ Compter de 1 à 10</h2>
+<ul><li>1 <b>one</b> · 2 <b>two</b> · 3 <b>three</b> · 4 <b>four</b> · 5 <b>five</b></li>
+<li>6 <b>six</b> · 7 <b>seven</b> · 8 <b>eight</b> · 9 <b>nine</b> · 10 <b>ten</b></li></ul>
+<div class="ex"><b>Joue :</b> compte sur tes doigts en anglais.</div>`,
+ sayP:CP_SPK('Un :','one','Deux :','two','Trois :','three','Quatre :','four','Cinq :','five','Six :','six','Sept :','seven','Huit :','eight','Neuf :','nine','Dix :','ten')},
+{at:2,titre:'Combien ?',fiche:`<span class="tag">Anglais · Combien ?</span><h2 style="margin-top:10px">⭐ Combien ?</h2>
+<ul><li>⭐⭐⭐ <b>three stars</b> · 🐱 <b>one cat</b> · 🐱🐱 <b>two cats</b></li>
+<li>🐶🐶🐶 <b>three dogs</b> · 🦆🦆 <b>two ducks</b> · 🐟🐟 <b>two fish</b> · ❤️❤️ <b>two hearts</b></li></ul>
+<div class="ex"><b>Joue :</b> compte les objets de ta chambre en anglais.</div>`,
+ sayP:CP_SPK('Trois étoiles :','three stars','Un chat :','one cat','Deux chats :','two cats','Trois chiens :','three dogs','Deux canards :','two ducks','Deux poissons :','two fish','Deux cœurs :','two hearts')},
+{at:3,titre:'Les animaux',fiche:`<span class="tag">Anglais · Les animaux</span><h2 style="margin-top:10px">🐶 Les animaux</h2>
+<ul><li>🐱 <b>cat</b> · 🐶 <b>dog</b> · 🐰 <b>rabbit</b> · 🐟 <b>fish</b> · 🐦 <b>bird</b> · 🐘 <b>elephant</b></li>
+<li>🦁 <b>lion</b> · 🐮 <b>cow</b> · 🐷 <b>pig</b> · 🦆 <b>duck</b> · 🐴 <b>horse</b> · 🐑 <b>sheep</b></li></ul>
+<div class="ex"><b>Joue :</b> imite un animal, un adulte dit son nom en anglais.</div>`,
+ sayP:CP_SPK('Le chat :','cat','Le chien :','dog','Le lapin :','rabbit','Le poisson :','fish',"L'oiseau :",'bird',"L'éléphant :",'elephant','Le lion :','lion','La vache :','cow','Le cochon :','pig','Le canard :','duck','Le cheval :','horse','Le mouton :','sheep')},
+{at:3,titre:'Les cris des animaux',fiche:`<span class="tag">Anglais · Les cris</span><h2 style="margin-top:10px">🐮 Les cris des animaux</h2>
+<ul><li>🐶 <b>Woof!</b> · 🐱 <b>Miaow!</b> · 🐮 <b>Moo!</b></li>
+<li>🦆 <b>Quack!</b> · 🐷 <b>Oink!</b> · 🐑 <b>Baa!</b></li></ul>
+<div class="ex"><b>Devinette :</b> <b>I'm pink. I say oink. Who am I?</b> Je suis rose. Je dis oink. Qui suis-je ? 🐷</div>`,
+ sayP:CP_SPK('Le chien :','Woof!','Le chat :','Miaow!','La vache :','Moo!','Le canard :','Quack!','Le cochon :','Oink!','Le mouton :','Baa!','Devinette. Je suis rose, je dis oink. Qui suis-je ?',"I'm pink. I say oink. Who am I?")},
+{at:4,titre:'La famille',fiche:`<span class="tag">Anglais · La famille</span><h2 style="margin-top:10px">👨‍👩‍👧 La famille</h2>
+<ul><li>👩 <b>mum</b> maman · 👨 <b>dad</b> papa · 👶 <b>baby</b> le bébé</li>
+<li>👧 <b>sister</b> la sœur · 👦 <b>brother</b> le frère</li>
+<li>👵 <b>grandma</b> la grand-mère · 👴 <b>grandpa</b> le grand-père</li></ul>
+<div class="ex"><b>Joue :</b> montre une photo de ta famille et dis « mum », « dad »…</div>`,
+ sayP:CP_SPK('Maman :','mum','Papa :','dad','Le bébé :','baby','La sœur :','sister','Le frère :','brother','La grand-mère :','grandma','Le grand-père :','grandpa')},
+{at:4,titre:'Je parle de ma famille',fiche:`<span class="tag">Anglais · La famille</span><h2 style="margin-top:10px">👨 Je parle de ma famille</h2>
+<ul><li>👨 <b>This is my dad.</b> C'est mon papa.</li>
+<li>👩 <b>I love my mum.</b> J'aime ma maman. · 👵 <b>Hello, grandma!</b> Bonjour, mamie !</li></ul>
+<div class="ex"><b>Jeu des 7 familles :</b> <b>Give me the mum, please!</b> Donne-moi la maman, s'il te plaît !</div>`,
+ sayP:CP_SPK("C'est mon papa :",'This is my dad.',"J'aime ma maman :",'I love my mum.','Bonjour, mamie :','Hello, grandma!',"Donne-moi la maman, s'il te plaît :",'Give me the mum, please!')},
+{at:5,titre:'Le corps',fiche:`<span class="tag">Anglais · Le corps</span><h2 style="margin-top:10px">🙂 Le corps</h2>
+<ul><li>👀 <b>eyes</b> les yeux · 👂 <b>ears</b> les oreilles · 👃 <b>nose</b> le nez · 👄 <b>mouth</b> la bouche</li>
+<li>✋ <b>hand</b> la main · 💪 <b>arm</b> le bras · 🦵 <b>leg</b> la jambe · 🦶 <b>foot</b> le pied</li></ul>
+<div class="ex"><b>Joue :</b> un adulte dit le mot, tu touches cette partie de ton corps.</div>`,
+ sayP:CP_SPK('Les yeux :','eyes','Les oreilles :','ears','Le nez :','nose','La bouche :','mouth','La main :','hand','Le bras :','arm','La jambe :','leg','Le pied :','foot')},
+{at:5,titre:'Touche ton nez !',fiche:`<span class="tag">Anglais · Le corps</span><h2 style="margin-top:10px">👃 Touche ton nez !</h2>
+<ul><li>👃 <b>Touch your nose!</b> Touche ton nez ! · ✋ <b>Show me your hand!</b> Montre-moi ta main !</li></ul>
+<div class="ex"><b>Chante :</b> <b>Head, shoulders, knees and toes! And eyes and ears and mouth and nose!</b> 👀 👂 👄 👃 Touche chaque partie en chantant.</div>`,
+ sayP:CP_SPK('Touche ton nez :','Touch your nose!','Montre-moi ta main :','Show me your hand!','Chante :','Head, shoulders, knees and toes! And eyes and ears and mouth and nose!')},
+{at:6,titre:'Les consignes',fiche:`<span class="tag">Anglais · En classe</span><h2 style="margin-top:10px">🧑‍🏫 Les consignes</h2>
+<ul><li>🧍 <b>Stand up!</b> Lève-toi ! · 🪑 <b>Sit down!</b> Assieds-toi ! · 👂 <b>Listen!</b> Écoute ! · 👀 <b>Look!</b> Regarde !</li>
+<li>🤫 <b>Be quiet!</b> Chut ! · 👏 <b>Clap your hands!</b> Tape dans tes mains ! · 📖 <b>Open your book!</b> Ouvre ton livre !</li></ul>
+<div class="ex"><b>Joue :</b> un adulte dit la consigne, tu fais le geste.</div>`,
+ sayP:CP_SPK('Lève-toi :','Stand up!','Assieds-toi :','Sit down!','Écoute :','Listen!','Regarde :','Look!','Chut :','Be quiet!','Tape dans tes mains :','Clap your hands!','Ouvre ton livre :','Open your book!')},
+{at:6,titre:'Mes affaires',fiche:`<span class="tag">Anglais · En classe</span><h2 style="margin-top:10px">🎒 Mes affaires</h2>
+<ul><li>✏️ <b>Take your pencil, please!</b> Prends ton crayon !</li>
+<li>✏️ <b>pencil</b> crayon · ✂️ <b>scissors</b> ciseaux · 📕 <b>book</b> livre · 📏 <b>ruler</b> règle · 🎒 <b>bag</b> cartable</li></ul>
+<div class="ex"><b>Joue :</b> un adulte dit le mot, tu montres l'objet.</div>`,
+ sayP:CP_SPK('Prends ton crayon :','Take your pencil, please!','Le crayon :','pencil','Les ciseaux :','scissors','Le livre :','book','La règle :','ruler','Le cartable :','bag')},
+{at:6,titre:'Je bouge',fiche:`<span class="tag">Anglais · En classe</span><h2 style="margin-top:10px">💃 Je bouge</h2>
+<ul><li>💃 <b>Let's dance!</b> Dansons !</li>
+<li>💃 <b>dance</b> danser · 🏃 <b>run</b> courir · 🎤 <b>sing</b> chanter · 🏊 <b>swim</b> nager</li></ul>
+<div class="ex"><b>Joue :</b> un adulte dit le mot, tu fais le geste.</div>`,
+ sayP:CP_SPK('Dansons :',"Let's dance!",'Danser :','dance','Courir :','run','Chanter :','sing','Nager :','swim')},
+{at:7,titre:'Les fêtes',fiche:`<span class="tag">Anglais · Les fêtes</span><h2 style="margin-top:10px">🎂 Les fêtes</h2>
 <ul><li>🎄 <b>Merry Christmas!</b> Joyeux Noël ! · 🎂 <b>Happy birthday!</b> Joyeux anniversaire !</li>
-<li>🎃 <b>Happy Halloween!</b> · 🐣 <b>Happy Easter!</b> Joyeuses Pâques !</li>
-<li>⭐ <span class="mark">Twinkle, twinkle, little star</span> : la comptine de la petite étoile.</li></ul>
-<div class="ex"><b>Chante :</b> One, two, buckle my shoe! 👞</div>`}];
+<li>🎆 <b>Happy New Year!</b> Bonne année ! · 🎃 <b>Happy Halloween!</b> · 🐣 <b>Happy Easter!</b> Joyeuses Pâques !</li></ul>
+<div class="ex"><b>Joue :</b> le jour de ton anniversaire, dis « Happy birthday! » avec ta famille.</div>`,
+ sayP:CP_SPK('Joyeux Noël :','Merry Christmas!','Joyeux anniversaire :','Happy birthday!','Bonne année :','Happy New Year!','Joyeux Halloween :','Happy Halloween!','Joyeuses Pâques :','Happy Easter!')},
+{at:7,titre:'Noël',fiche:`<span class="tag">Anglais · Noël</span><h2 style="margin-top:10px">🎄 Noël</h2>
+<ul><li>🎄 <b>Christmas tree</b> le sapin · 🎅 <b>Father Christmas</b> le Père Noël · 🎁 <b>present</b> le cadeau</li>
+<li>⭐ <b>star</b> l'étoile · ⛄ <b>snowman</b> le bonhomme de neige · 🔔 <b>bell</b> la cloche</li></ul>
+<div class="ex"><b>Joue :</b> fais une carte de Noël avec un adulte.</div>`,
+ sayP:CP_SPK('Le sapin :','Christmas tree','Le Père Noël :','Father Christmas','Le cadeau :','present',"L'étoile :",'star','Le bonhomme de neige :','snowman','La cloche :','bell')},
+{at:7,titre:'Comptines',fiche:`<span class="tag">Anglais · Comptines</span><h2 style="margin-top:10px">🎵 Comptines</h2>
+<ul><li>👞 <b>One, two, buckle my shoe!</b> · 🚪 <b>Three, four, knock at the door!</b></li>
+<li>⭐ <b>Twinkle, twinkle, little star!</b> · 🐑 <b>Baa, baa, black sheep!</b></li>
+<li>🚜 <b>Old MacDonald had a farm.</b> · 🚌 <b>The wheels on the bus go round and round.</b></li></ul>
+<div class="ex"><b>Chante :</b> écoute la comptine 🔊 et chante avec un adulte.</div>`,
+ sayP:CP_SPK('Chaussure :','One, two, buckle my shoe!','Porte :','Three, four, knock at the door!','Étoile :','Twinkle, twinkle, little star!','Mouton :','Baa, baa, black sheep!',
+  'Ferme :','Old MacDonald had a farm.','Bus :','The wheels on the bus go round and round.')}];
 
 /* ---------- Outils (préfixe CP_) ---------- */
 const CP_NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
 const CP_na=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const CP_shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=R(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
 /* bonne réponse + (n-1) autres du réservoir, sans doublon, dans le désordre */
-const CP_pick=(good,pool,n)=>CP_shuf([good,...CP_shuf([...new Set(pool)].filter(x=>CP_na(x)!==CP_na(good))).slice(0,n-1)]);
+/* tour 13 sexies : 🖤 et 🤎 (noir, marron) jamais dans le même choix (trop proches sur un petit écran) */
+const CP_APART=[['🖤','🤎']],CP_apart=L=>{const t=L.join('');return CP_APART.some(([a,b])=>t.includes(a)&&t.includes(b))};
+const CP_pick=(good,pool,n)=>{const o=[];for(const x of CP_shuf([...new Set(pool)].filter(x=>CP_na(x)!==CP_na(good))))if(o.length<n-1&&!CP_apart([good,...o,x]))o.push(x);return CP_shuf([good,...o])};
 /* n fois un émoji, par paquets de 5 pour compter d'un coup d'œil */
 const CP_rep=(e,n)=>{const a=[];for(let i=0;i<n;i+=5)a.push(e.repeat(Math.min(5,n-i)));return a.join(' ')};
 const CP_UK=['Sam','Lily','Jack','Amy','Harry','Mia','Oliver','Grace','Noah','Ella'];
 const CP_HELP='Touche ou écris le numéro de la bonne image : 1, 2 ou 3.';
-const CP_END='Montre la bonne image : 1, 2 ou 3.';
-/* QCM « écoute et montre l'image » : say = anglais (🔊), sayFr = consigne française complète, choix = images */
-const CP_Q=(ci,q,sayFr,say,good,bad,h,sol)=>{const o=CP_pick(good,bad,3),p=o.indexOf(good)+1;
- return{s:'Anglais',skill:CP_EN_CHAPTERS[ci],q:`${q} 1) ${o[0]} 2) ${o[1]} 3) ${o[2]}`,help:CP_HELP,type:'num',ans:p,show:String(p),
+const CP_END='Touche la bonne image : 1, 2 ou 3.';
+/* QCM « écoute et touche l'image » : say = anglais (🔊), sayFr = consigne française complète, choix = images.
+   kw (pour le test) : k = mots demandés (enseignés dans la fiche du chapitre), k2 = mots d'appui (fiche du chapitre ou d'un
+   chapitre précédent), img = image de la réponse, montrée dans la fiche du chapitre. */
+const CP_Q0=(ci,q,sayFr,say,good,bad,h,sol)=>{const o=CP_pick(good,bad,3),p=o.indexOf(good)+1;let hx=null;if(typeof h==='function'){h=h(o,good);hx=h.x||null;h=h.slice()}
+ return{...(hx?{hno:hx.no,hk:hx.k}:{}),s:'Anglais',skill:CP_EN_CHAPTERS[ci],q:`${q} 1) ${o[0]} 2) ${o[1]} 3) ${o[2]}`,help:CP_HELP,type:'num',ans:p,show:String(p),
   h,sol:`${sol} (réponse ${p})`,say,sayFr:`${sayFr} ${CP_END}`,choix:o.slice(),q0:q}};
+const CP_Q=(ci,q,sayFr,say,good,bad,h,sol,kw)=>Object.assign(CP_Q0(ci,q,sayFr,say,good,bad,h,sol),kw?{kw}:{});
 const CP_EC=()=>PICK(['Écoute','Écoute bien']);
-const CP_H=fiche=>['Appuie encore sur 🔊 et écoute bien.',`Regarde la fiche « ${fiche} » avec un adulte.`];
-/* L : [anglais, français, émoji] ; on entend le mot, on montre l'image */
-const CP_LISTEN=(ci,L,ask,askFr,fiche)=>()=>{const i=R(0,L.length-1),v=L[i];
+/* Indices (tour 13 quater) : utiles pour un enfant seul, lus à voix haute (anglais entre « » en en-GB).
+   Tour 13 quinquies : indice 1 = le mot ou la phrase réentendu, et une mauvaise image écartée (« Ce n'est pas 🐮. », lu
+   « Ce n'est pas la vache. » par la table émoji → mot de p19/cpfix3.py) ; indice 2 = ce que le mot veut dire en français.
+   cnt : l'émoji compté (choix « ⭐⭐⭐ ») : l'image écartée s'écrit « 3 ⭐ » (lu « 3 étoiles »). */
+const CP_CNT=(b,U)=>{const t=b.replace(/\s/g,'');for(const u of U){const k=t.split(u).length-1;if(k&&t===u.repeat(k))return k+' '+u}return b};
+/* tour 13 sexies : x.no = l'image écartée possible pour chaque choix (vide pour la réponse), x.k = celle tirée ; index.html la change
+   après un toucher (jamais la réponse, jamais une image déjà touchée) */
+const CP_HN=(en,fr,cnt)=>(o,good)=>{const L=b=>cnt?CP_CNT(b,cnt):b,B=o.filter(x=>x!==good),b=B[R(0,B.length-1)];
+ const r=[`Écoute encore : « ${en} ». Ce n'est pas ${L(b)}.`,`« ${en} » veut dire ${fr}.`];r.x={no:o.map(x=>x===good?'':L(x)),k:o.indexOf(b)};return r};
+/* distracteurs sans ambiguïté : ni la même image, ni une image exclue par la bonne réponse (x[3] : images à ne pas proposer avec) */
+const CP_NO=x=>Array.isArray(x[3])?x[3]:[];
+const CP_BAD=(L,i)=>{const v=L[i];return L.filter((x,j)=>j!==i&&x[2]!==v[2]&&!CP_NO(v).includes(x[2])&&!CP_NO(x).includes(v[2])).map(x=>x[2])};
+/* L : [anglais, français, émoji] ; on entend le mot, on touche l'image */
+const CP_LISTEN=(ci,L,ask,askFr)=>()=>{const i=R(0,L.length-1),v=L[i];
  return CP_Q(ci,`🔊 ${PICK(['Écoute','Écoute bien','Écoute le mot'])} (ou lis : « ${v[0]} »). ${ask}`,`Écoute le mot anglais. ${askFr}`,v[0],v[2],
-  L.filter((x,j)=>j!==i&&x[2]!==v[2]).map(x=>x[2]),CP_H(fiche),`« ${v[0]} » veut dire ${v[1]} ${v[2]}`)};
-/* même chose avec une petite phrase : F = [modèles avec X] */
-const CP_PHRASE=(ci,L,F,ask,askFr,fiche)=>()=>{const i=R(0,L.length-1),v=L[i],en=PICK(F).replace('X',v[0]).replace('WHERE',/^(scissors|crayons)$/.test(v[0])?'are':'is');
- return CP_Q(ci,`🔊 ${CP_EC()} (ou lis : « ${en} »). ${ask}`,askFr,en,v[2],
-  L.filter((x,j)=>j!==i&&x[2]!==v[2]).map(x=>x[2]),CP_H(fiche),`« ${en} » : ${v[1]} ${v[2]}`)};
+  CP_BAD(L,i),CP_HN(v[0],v[1]),`« ${v[0]} » veut dire ${v[1]} ${v[2]}`,{k:[v[0]],img:v[2]})};
+/* même chose avec une petite phrase. F : modèles, chacun 'texte avec X' ou [modèle, ask, askFr, filtre?] ; un modèle peut être une fonction du mot */
+const CP_PHRASE=(ci,L,F,ask,askFr)=>()=>{const i=R(0,L.length-1),v=L[i];
+ const Fv=F.map(f=>Array.isArray(f)?f:[f]).filter(f=>!f[3]||f[3](v[0])),f=PICK(Fv),t=typeof f[0]==='function'?f[0](v[0]):f[0],en=t.replace('X',v[0]);
+ return CP_Q(ci,`🔊 ${CP_EC()} (ou lis : « ${en} »). ${f[1]||ask}`,f[2]||askFr,en,v[2],
+  CP_BAD(L,i),(o,g)=>{const H=CP_HN(v[0],v[1])(o,g);H[0]=H[0].replace(`« ${v[0]} »`,`« ${en} »`);return H},`« ${en} » : ${v[1]} ${v[2]}`,{k:[v[0]],img:v[2]})};
+const CP_AN=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
 
 const CP_EN_GEN=[
 /* ---- 0. Bonjour, au revoir ---- */
@@ -9511,107 +9637,108 @@ const CP_EN_GEN=[
  /* au plus un de Hello, Goodbye, Good morning parmi les choix (Hello et Goodbye ont tous deux 👋 ; Hello et Good morning veulent dire bonjour) */
  const B=H.includes(v[0])?bad:R(0,1)?[PICK(bad),PICK(CP_GREET.filter(x=>H.includes(x[0])))]:bad;
  return CP_Q(0,`🔊 ${PICK(['Écoute','Écoute bien','Écoute le mot'])} (ou lis : « ${v[0]} »). Que veut dire ce mot ?`,'Écoute le mot anglais. Que veut dire ce mot ?',v[0],v[2],
-  B.filter(x=>x[2]!==v[2]).map(x=>x[2]),CP_H('Bonjour, au revoir'),`« ${v[0]} » veut dire ${v[1]} ${v[2]}`)},
+  B.filter(x=>x[2]!==v[2]).map(x=>x[2]),CP_HN(v[0],v[1]),`« ${v[0]} » veut dire ${v[1]} ${v[2]}`,{k:[v[0]],img:v[2]})},
 ()=>{const i=R(0,CP_FEEL.length-1),v=CP_FEEL[i],a=`I'm ${v[0]}.`;
  return CP_Q(0,`🔊 « How are you? » Écoute la réponse (ou lis : « ${a} »). Comment va l'enfant ?`,
   `On demande à l'enfant comment il va. Écoute sa réponse en anglais. Comment va-t-il ?`,`How are you? ${a}`,v[2],
-  CP_FEEL.filter((x,j)=>j!==i).map(x=>x[2]),['Appuie encore sur 🔊 et écoute le dernier mot.','Regarde la fiche « Bonjour, au revoir » avec un adulte.'],
-  `« ${a} » veut dire : je suis ${v[1]} ${v[2]}`)},
-()=>{const nm=PICK(CP_UK),n=R(3,9),en=PICK([`Hello! My name's ${nm}. I'm ${CP_NUM[n]}.`,`Today is my birthday. I'm ${CP_NUM[n]}!`,`Hi! I'm ${nm}. I'm ${CP_NUM[n]} years old.`]);
+  (L=>{if(!L.includes('😋')||!L.includes('😀'))return L;const z=PICK(['😋','😀']);return L.filter(x=>x!==z)})(CP_FEEL.filter((x,j)=>j!==i&&!CP_NO(v).includes(x[2])&&!CP_NO(x).includes(v[2])).map(x=>x[2])),CP_HN(a,v[1]),
+  `« ${a} » veut dire : ${v[1]} ${v[2]}`,{k:[v[0]],k2:['How are you'],img:v[2]})},
+()=>{const nm=PICK(CP_UK),n=R(5,8),en=PICK([`Hello! My name's ${nm}. I'm ${CP_NUM[n]}.`,`My name's ${nm}. I'm ${CP_NUM[n]} years old.`]);
  return CP_Q(0,`🔊 ${CP_EC()} (ou lis : « ${en} »). Quel âge a l'enfant ? 🎂`,`Écoute l'enfant qui se présente en anglais. Quel âge a-t-il ? Compte les bougies.`,en,
-  CP_rep('🕯️',n),[n-1,n+1,n+2,n-2].filter(x=>x>=2&&x<=10).map(x=>CP_rep('🕯️',x)),['Appuie encore sur 🔊 et écoute le nombre.','Compte les bougies avec ton doigt.'],
-  `« I'm ${CP_NUM[n]} » : l'enfant a ${n} ans`)},
+  CP_rep('🕯️',n),[n-1,n+1,n+2,n-2].filter(x=>x>=2&&x<=10).map(x=>CP_rep('🕯️',x)),CP_HN(`I'm ${CP_NUM[n]}`,`j'ai ${n} ans`,['🕯️']),
+  `« I'm ${CP_NUM[n]} » : l'enfant a ${n} ans`,{k:[CP_NUM[n]],k2:["My name's"],img:'🕯️'})},
 /* ---- 1. Les couleurs ---- */
-()=>CP_LISTEN(1,CP_COLS,'Quelle couleur ?','Quelle couleur entends-tu ?','Les couleurs')(),
-()=>{const i=R(0,CP_COLS.length-1),c=CP_COLS[i],en=PICK(['Show me something X!','My favourite colour is X.','Colour it X!']).replace('X',c[0]),g=PICK(CP_COLTHING[c[0]]);
+()=>CP_LISTEN(1,CP_COLS,'Quelle couleur ?','Quelle couleur entends-tu ?')(),
+()=>{const i=R(0,CP_COLS.length-1),c=CP_COLS[i],en=PICK(['Show me X!','My favourite colour is X.']).replace('X',c[0]),g=PICK(CP_COLTHING[c[0]]);
  return CP_Q(1,`🔊 ${CP_EC()} (ou lis : « ${en} »). Quelle image a cette couleur ?`,`Écoute la phrase en anglais. On parle d'une couleur. Quelle image a cette couleur ?`,en,g,
-  CP_COLS.filter((x,j)=>j!==i).map(x=>PICK(CP_COLTHING[x[0]])),CP_H('Les couleurs'),`« ${c[0]} » veut dire ${c[1]} : ${g}`)},
-()=>{const i=R(0,CP_COLS.length-1),c=CP_COLS[i],en=PICK(['a X heart','Show me a X heart!','I like the X heart.']).replace('X',c[0]);
+  CP_COLS.filter((x,j)=>j!==i).map(x=>PICK(CP_COLTHING[x[0]])),CP_HN(c[0],c[1]),`« ${c[0]} » veut dire ${c[1]} : ${g}`,{k:[c[0]]})},
+()=>{const i=R(0,CP_COLS.length-1),c=CP_COLS[i],en=PICK([`${CP_AN(c[0])} heart`,`Show me ${CP_AN(c[0])} heart!`]);
  return CP_Q(1,`🔊 ${CP_EC()} (ou lis : « ${en} »). Quel cœur ?`,`Écoute la phrase en anglais. De quelle couleur est le cœur ?`,en,c[3],
-  CP_COLS.filter((x,j)=>j!==i).map(x=>x[3]),CP_H('Les couleurs'),`« ${c[0]} » veut dire ${c[1]} : ${c[3]}`)},
+  CP_COLS.filter((x,j)=>j!==i).map(x=>x[3]),CP_HN(c[0],c[1]),`« ${c[0]} » veut dire ${c[1]}`,{k:[c[0],'heart']})},   /* tour 13 quinquies : sans l'image (« rouge : le cœur rouge ») */
 /* ---- 2. Les nombres de 1 à 10 ---- */
 ()=>{const n=R(1,10),w=CP_NUM[n],near=[n-1,n+1,n+2,n-2,n+3].filter(x=>x>=1&&x<=10);
  return CP_Q(2,`🔊 ${PICK(['Écoute','Écoute bien','Écoute le mot'])} (ou lis : « ${w} »). Combien d'étoiles ?`,`Écoute le nombre en anglais. Combien d'étoiles ?`,w,
-  CP_rep('⭐',n),near.map(x=>CP_rep('⭐',x)),['Appuie encore sur 🔊 et compte sur tes doigts.','Regarde la fiche « Compter de 1 à 10 » avec un adulte.'],`« ${w} » = ${n}`)},
+  CP_rep('⭐',n),near.map(x=>CP_rep('⭐',x)),CP_HN(w,String(n),['⭐']),`« ${w} » = ${n}`,{k:[w],img:'⭐'})},
 ()=>{const n=R(1,5),a=PICK(CP_COUNT),b=PICK(CP_COUNT.filter(x=>x!==a)),m=n===1?2:PICK([n-1,n+1].filter(x=>x<=5)),en=`${CP_NUM[n]} ${n>1?a[1]:a[0]}`;
  return CP_Q(2,`🔊 ${CP_EC()} (ou lis : « ${en} »). Quelle image ?`,`Écoute bien : combien, et quel animal ? Quelle image est la bonne ?`,en,
-  CP_rep(a[2],n),[CP_rep(b[2],n),CP_rep(a[2],m),CP_rep(b[2],m)],['Écoute le nombre, puis le nom de l\'animal.','Compte les animaux avec ton doigt.'],`« ${en} » : ${n} ${a[3]}${n>1?'s':''}`)},
-()=>{const n=R(1,5),i=R(0,CP_COLS.length-1),c=CP_COLS[i],d=PICK(CP_COLS.filter((x,j)=>j!==i)),m=n===1?2:PICK([n-1,n+1].filter(x=>x<=5)),en=`${CP_NUM[n]} ${c[0]} heart${n>1?'s':''}`;
+  CP_rep(a[2],n),[CP_rep(b[2],n),CP_rep(a[2],m),CP_rep(b[2],m)],CP_HN(en,`${n} ${a[3]}${n>1?'s':''}`,[a[2],b[2]]),`« ${en} » : ${n} ${a[3]}${n>1?'s':''}`,{k:[CP_NUM[n],n>1?a[1]:a[0]],img:a[2]})},
+()=>{const n=R(1,5),i=R(0,CP_COLS.length-1),c=CP_COLS[i],d=PICK(CP_COLS.filter((x,j)=>j!==i&&!CP_apart([c[3],x[3]]))),m=n===1?2:PICK([n-1,n+1].filter(x=>x<=5)),en=`${CP_NUM[n]} ${c[0]} heart${n>1?'s':''}`;
  return CP_Q(2,`🔊 ${CP_EC()} (ou lis : « ${en} »). Quels cœurs ?`,`Écoute bien : combien de cœurs, et de quelle couleur ? Quelle image est la bonne ?`,en,
-  CP_rep(c[3],n),[CP_rep(d[3],n),CP_rep(c[3],m),CP_rep(d[3],m)],['Écoute le nombre, puis la couleur.','Compte les cœurs avec ton doigt.'],`« ${en} » : ${n} cœur${n>1?'s':''} ${c[1]}${n>1&&!/s$/.test(c[1])&&c[1]!=='orange'&&c[1]!=='marron'?'s':''}`)},
+  CP_rep(c[3],n),[CP_rep(d[3],n),CP_rep(c[3],m),CP_rep(d[3],m)],CP_HN(en,`${n} cœur${n>1?'s':''} ${c[1]}${n>1&&!/s$/.test(c[1])&&c[1]!=='orange'&&c[1]!=='marron'?'s':''}`,[c[3],d[3]]),`« ${en} » : ${n} cœur${n>1?'s':''} ${c[1]}${n>1&&!/s$/.test(c[1])&&c[1]!=='orange'&&c[1]!=='marron'?'s':''}`,{k:[CP_NUM[n]],k2:[c[0],'heart']})},
 ()=>{const s=R(1,7),seq=[s,s+1,s+2].map(x=>CP_NUM[x]),en=`${seq[0][0].toUpperCase()+seq[0].slice(1)}, ${seq.slice(1).join(', ')}…`,n=s+3;
  return CP_Q(2,`🔊 ${CP_EC()} (ou lis : « ${en} »). Quel nombre vient après ?`,`Écoute : on compte en anglais. Quel nombre vient juste après ?`,en.replace('…','...'),
-  CP_rep('⭐',n),[n-1,n+1,n-2].filter(x=>x>=1&&x<=10).map(x=>CP_rep('⭐',x)),['Compte avec tes doigts en même temps.','Le nombre suivant, c\'est un de plus.'],`${s}, ${s+1}, ${s+2}, puis ${n} : « ${CP_NUM[n]} »`)},
+  CP_rep('⭐',n),[n-1,n+1,n-2].filter(x=>x>=1&&x<=10).map(x=>CP_rep('⭐',x)),CP_HN(en.replace('…',''),`${s}, ${s+1}, ${s+2}`,['⭐']),`${s}, ${s+1}, ${s+2}, puis ${n} : « ${CP_NUM[n]} »`,{k:seq,img:'⭐'})},
 /* ---- 3. Les animaux ---- */
-()=>CP_LISTEN(3,CP_ANIM,'Quel animal ?','Quel animal entends-tu ?','Les animaux')(),
+()=>CP_LISTEN(3,CP_ANIM,'Quel animal ?','Quel animal entends-tu ?')(),
 ()=>{const i=R(0,CP_CRI.length-1),v=CP_CRI[i];
  return CP_Q(3,`🔊 ${CP_EC()} le cri (ou lis : « ${v[0]} »). Quel animal ?`,`Écoute le cri en anglais. Quel animal fait ce cri ?`,v[0],v[1],
-  CP_CRI.filter((x,j)=>j!==i).map(x=>x[1]),['Appuie encore sur 🔊 et imite le cri.','Regarde la fiche « Les animaux » avec un adulte.'],`En anglais, ${v[2]} fait « ${v[0]} » ${v[1]}`)},
+  CP_CRI.filter((x,j)=>j!==i).map(x=>x[1]),CP_HN(v[0],`${v[3]}, en français`),`En anglais, ${v[2]} fait « ${v[0]} ».`,{k:[v[0].split('!')[0]],img:v[1]})},
 ()=>{const i=R(0,CP_WHO.length-1),v=CP_WHO[i],en=`${v[0]} Who am I?`;
  return CP_Q(3,`🔊 Devinette ! ${CP_EC()} (ou lis : « ${en} »). Qui est-ce ?`,`C'est une devinette en anglais. Écoute bien les indices. Quel animal est-ce ?`,en,v[1],
-  CP_WHO.filter((x,j)=>j!==i).map(x=>x[1]),['Appuie encore sur 🔊 : écoute le cri ou la couleur.','Regarde la fiche « Les animaux » avec un adulte.'],`C'est ${v[2]} ${v[1]}`)},
+  CP_WHO.filter((x,j)=>j!==i).map(x=>x[1]),CP_HN(v[0],`: ${v[5]}`),`C'est ${v[2]} ${v[1]}`,{k:v[3],k2:[...(v[4]||[]),'Who am I'],img:v[1]})},
 /* ---- 4. La famille ---- */
-()=>CP_LISTEN(4,CP_FAM,'Qui est-ce ?','Qui est-ce ?','La famille')(),
-()=>CP_PHRASE(4,CP_FAM,['This is my X.','I love my X.','Hello, X!'],'Qui est-ce ?','Écoute la phrase en anglais. De qui parle l\'enfant ?','La famille')(),
-()=>CP_PHRASE(4,CP_FAM,['Give me the X, please!','Pick a card. Give me the X, please!','Have you got the X?'],'Quelle carte ? 🃏','C\'est le jeu des 7 familles. Écoute la phrase en anglais. Quelle carte faut-il donner ?','La famille')(),
+()=>CP_LISTEN(4,CP_FAM,'Qui est-ce ?','Qui est-ce ?')(),
+/* « Hello, grandma! » : l'enfant parle À quelqu'un (pas DE quelqu'un) ; seulement avec maman, papa, mamie, papi */
+()=>CP_PHRASE(4,CP_FAM,['This is my X.','I love my X.',['Hello, X!','À qui dit-on bonjour ?','Écoute la phrase en anglais. L\'enfant dit bonjour. À qui parle-t-il ?',w=>/^(mum|dad|grandma|grandpa)$/.test(w)]],'Qui est-ce ?','Écoute la phrase en anglais. De qui parle l\'enfant ?')(),
+()=>CP_PHRASE(4,CP_FAM,['Give me the X, please!'],'Quelle carte ? 🃏','C\'est le jeu des 7 familles. Écoute la phrase en anglais. Quelle carte faut-il donner ?')(),
 /* ---- 5. Le corps ---- */
-()=>CP_LISTEN(5,CP_BODY1(),'Montre la partie du corps.','Quelle partie du corps entends-tu ?','Le corps')(),
-()=>CP_PHRASE(5,CP_BODY1(),['Touch your X!','Show me your X!','Point to your X!'],'Que dois-tu toucher ?','Écoute la consigne en anglais. Fais le geste. Quelle partie du corps faut-il toucher ?','Le corps')(),
-()=>{const L=PICK(CP_SONG),g=PICK(L[1]),bad=CP_SONG_NOT.filter(e=>!(g==='👄'&&e==='👅'));   /* distracteurs : jamais dans la chanson (ni l'un ni l'autre vers) */
+()=>CP_LISTEN(5,CP_BODY,'Quelle partie du corps ?','Quelle partie du corps entends-tu ?')(),
+()=>CP_PHRASE(5,CP_BODY,['Touch your X!','Show me your X!'],'Que dois-tu toucher ?','Écoute la consigne en anglais. Fais le geste. Quelle partie du corps faut-il toucher ?')(),
+()=>{const L=PICK(CP_SONG),g=PICK(L[1]),bad=CP_SONG_NOT.filter(x=>g!=='👄'||!['👅','🦷'].includes(x));   /* distracteurs : jamais dans la chanson (ni l'un ni l'autre vers) ; ni langue ni dent avec la bouche */
  return CP_Q(5,`🔊 Chanson ! ${CP_EC()} (ou lis : « ${L[0]} »). Qu'entends-tu ?`,`Écoute la chanson en anglais. Une de ces parties du corps est dans la chanson. Laquelle ?`,L[0],g,bad,
-  ['Chante la chanson et touche chaque partie de ton corps.','Regarde la fiche « Le corps » avec un adulte.'],`La chanson dit « ${L[0]} » : on y entend ${g}`)},
+  CP_HN(L[0],`: ${L[3]}`),`La chanson dit « ${L[0]} » : on y entend ${g}`,{k:[L[2][L[1].indexOf(g)]],img:g})},
 /* ---- 6. Les consignes de classe ---- */
 ()=>{const i=R(0,CP_ORD.length-1),v=CP_ORD[i],t=PICK(['Mrs Smith','Mr Brown','Miss Taylor']);
  return CP_Q(6,`🔊 ${t} dit (ou lis : « ${v[0]} »). Que fais-tu ?`,`${t==='Mr Brown'?'Le maître':'La maîtresse'} parle anglais. Écoute la consigne. Que dois-tu faire ?`,v[0],v[2],
-  CP_ORD.filter((x,j)=>j!==i).map(x=>x[2]),['Appuie encore sur 🔊, puis fais le geste.','Regarde la fiche « Les consignes » avec un adulte.'],`« ${v[0]} » : ${v[1]} ${v[2]}`)},
-()=>CP_PHRASE(6,CP_TOOLS,['Take your X, please!','Show me your X!','Where WHERE your X?'],'Que prends-tu ?','Écoute la consigne en anglais. Quel objet faut-il prendre ?','Les consignes')(),
-()=>CP_PHRASE(6,CP_MOVE,["Let's X!",'Now, X!','Can you X?'],'Que faut-il faire ?','Écoute la consigne en anglais. Que faut-il faire ?','Les consignes')(),
+  CP_ORD.filter((x,j)=>j!==i).map(x=>x[2]),CP_HN(v[0],v[4]),`« ${v[0]} » : ${v[1]} ${v[2]}`,{k:[v[0]],img:v[2]})},
+()=>CP_PHRASE(6,CP_TOOLS,['Take your X, please!','Show me your X!'],'Que prends-tu ?','Écoute la consigne en anglais. Quel objet faut-il prendre ?')(),
+()=>CP_PHRASE(6,CP_MOVE,["Let's X!"],'Que faut-il faire ?','Écoute la consigne en anglais. Que faut-il faire ?')(),
 /* ---- 7. Comptines et fêtes ---- */
 ()=>{const i=R(0,CP_FEST.length-1),v=CP_FEST[i];
  return CP_Q(7,`🔊 ${CP_EC()} (ou lis : « ${v[0]} »). Quelle fête ?`,`Écoute bien. On souhaite une fête en anglais. Quelle fête est-ce ?`,v[0],v[2],
-  CP_FEST.filter((x,j)=>j!==i).map(x=>x[2]),CP_H('Comptines et fêtes'),`« ${v[0]} » veut dire ${v[1]} ${v[2]}`)},
-()=>CP_PHRASE(7,CP_XMAS,['Give me the X, please!','Look! The X!','I like the X.'],'Quelle image ?','Écoute la phrase en anglais. De quoi parle-t-on ?','Comptines et fêtes')(),
+  CP_FEST.filter((x,j)=>j!==i).map(x=>x[2]),CP_HN(v[0],v[1]),`« ${v[0]} » veut dire ${v[1]} ${v[2]}`,{k:[v[0]],img:v[2]})},
+/* « Father Christmas » : sans article */
+()=>CP_PHRASE(7,CP_XMAS,[[w=>w==='Father Christmas'?'Look! X!':'Look! The X!'],[w=>w==='Father Christmas'?'Hello, X!':'Give me the X, please!']],'Quelle image ?','Écoute la phrase en anglais. De quoi parle-t-on ?')(),
 ()=>{const i=R(0,CP_RHYME.length-1),v=CP_RHYME[i];
  return CP_Q(7,`🔊 Comptine ! ${CP_EC()} (ou lis : « ${v[0]} »). De quoi parle-t-elle ?`,`Écoute la comptine en anglais. De quoi parle-t-elle ?`,v[0],v[1],
-  CP_RHYME.filter((x,j)=>j!==i).map(x=>x[1]),['Appuie encore sur 🔊 et chante avec la comptine.','Regarde la fiche « Comptines et fêtes » avec un adulte.'],`« ${v[0]} » : ${v[2]} ${v[1]}`)}];
+  CP_RHYME.filter((x,j)=>j!==i&&!(v[3]||[]).includes(x[1])).map(x=>x[1]),CP_HN(v[0],`: ${v[4]}`),`« ${v[0]} » : ${v[2]} ${v[1]}`,{k:[v[0]],img:v[1]})}];
 
 /* données partagées (déclarées après le tableau : elles sont lues seulement quand un générateur est appelé) */
 const CP_GREET=[['Hello!','bonjour','👋'],['Goodbye!','au revoir','👋'],['Good night!','bonne nuit','🌙'],['Thank you!','merci','🙏'],['Good morning!','bonjour, le matin','🌅'],['Yes!','oui','👍'],['No!','non','👎']];
-/* [anglais, français, émoji] */
-const CP_FEEL=[['happy','content','😀'],['sad','triste','😢'],['tired','fatigué','😴'],['hungry','affamé, j\'ai faim','😋'],['sick','malade','🤒'],['angry','en colère','😠'],['scared','qui a peur','😨']];
+/* [anglais, traduction de « I'm … », émoji] */
+const CP_FEEL=[['happy','je suis content','😀'],['sad','je suis triste','😢'],['tired','je suis fatigué','😴'],['hungry',"j'ai faim",'😋',['😀']],['scared',"j'ai peur",'😨'],['angry','je suis en colère','😠']];
 /* [anglais, français, cercle, cœur] */
 const CP_COLS=[['red','rouge','🔴','❤️'],['blue','bleu','🔵','💙'],['green','vert','🟢','💚'],['yellow','jaune','🟡','💛'],['black','noir','⚫','🖤'],['white','blanc','⚪','🤍'],
  ['pink','rose','💗','💗'],['orange','orange','🟠','🧡'],['brown','marron','🟤','🤎'],['purple','violet','🟣','💜']];
-/* une chose bien connue de chaque couleur */
-const CP_COLTHING={red:['🍓','🍅','🚒'],blue:['🐳','🫐','🧢'],green:['🐸','🥦','🌲'],yellow:['🍌','🐥','🌻'],black:['🎩','🕷️','🎱'],white:['⛄','🥛','☁️'],
- pink:['🦩','🐷','🌸'],orange:['🥕','🎃','🍊'],brown:['🐻','🍫','🌰'],purple:['🍆','🍇','☂️']};
-/* [singulier, pluriel, émoji, français] */
-const CP_COUNT=[['cat','cats','🐱','chat'],['dog','dogs','🐶','chien'],['duck','ducks','🦆','canard'],['fish','fish','🐟','poisson'],['pig','pigs','🐷','cochon'],['bird','birds','🐦','oiseau'],['rabbit','rabbits','🐰','lapin']];
+/* une chose bien connue de chaque couleur (sans myrtille : elle paraît violette ; ni parapluie : sa couleur change selon l'appareil) */
+const CP_COLTHING={red:['🍓','🍅','🚒'],blue:['🐳','👖','🧢'],green:['🐸','🥦','🌲'],yellow:['🍌','🐥','🌻'],black:['🎩','🕷️','🎱'],white:['⛄','🥛','☁️'],
+ pink:['🦩','🐷','🌸'],orange:['🥕','🎃','🍊'],brown:['🐻','🍫','🌰'],purple:['🍆','🍇']};
+/* [singulier, pluriel, émoji, français] : les animaux de la fiche « Compter de 1 à 10 » */
+const CP_COUNT=[['cat','cats','🐱','chat'],['dog','dogs','🐶','chien'],['duck','ducks','🦆','canard'],['fish','fish','🐟','poisson']];
 const CP_ANIM=[['cat','le chat','🐱'],['dog','le chien','🐶'],['rabbit','le lapin','🐰'],['fish','le poisson','🐟'],['bird',"l'oiseau",'🐦'],['cow','la vache','🐮'],['pig','le cochon','🐷'],
- ['horse','le cheval','🐴'],['duck','le canard','🦆'],['mouse','la souris','🐭'],['lion','le lion','🦁'],['elephant',"l'éléphant",'🐘'],['monkey','le singe','🐵'],['frog','la grenouille','🐸'],['owl','le hibou','🦉'],['sheep','le mouton','🐑']];
-const CP_CRI=[['Woof! Woof!','🐶','le chien'],['Miaow!','🐱','le chat'],['Moo!','🐮','la vache'],['Oink! Oink!','🐷','le cochon'],['Quack! Quack!','🦆','le canard'],['Neigh!','🐴','le cheval'],
- ['Roar!','🦁','le lion'],['Tweet! Tweet!','🐦',"l'oiseau"],['Squeak!','🐭','la souris'],['Ribbit!','🐸','la grenouille'],['Baa!','🐑','le mouton'],['Hoot! Hoot!','🦉','le hibou']];
-const CP_WHO=[["I'm big and grey. I have a long nose.",'🐘',"l'éléphant"],['I say moo. I give milk.','🐮','la vache'],["I'm small. I say squeak.",'🐭','la souris'],["I'm small. I say quack.",'🦆','le canard'],
- ["I'm green. I say ribbit. I can jump.",'🐸','la grenouille'],['I have long ears. I can jump.','🐰','le lapin'],['I can fly. I say tweet.','🐦',"l'oiseau"],['I like bananas. I can climb.','🐵','le singe'],
- ["I'm pink. I say oink.",'🐷','le cochon'],['I say woof. I like bones.','🐶','le chien'],['I say roar. I am big and yellow.','🦁','le lion']];
+ ['horse','le cheval','🐴'],['duck','le canard','🦆'],['lion','le lion','🦁'],['elephant',"l'éléphant",'🐘'],['sheep','le mouton','🐑']];
+/* [cri anglais, émoji, animal, cri en français] */
+const CP_CRI=[['Woof! Woof!','🐶','le chien','ouaf ouaf'],['Miaow!','🐱','le chat','miaou'],['Moo!','🐮','la vache','meuh'],['Oink! Oink!','🐷','le cochon','groin groin'],['Quack! Quack!','🦆','le canard','coin coin'],['Baa!','🐑','le mouton','bê']];
+/* devinettes : rien que des mots des fiches (cris des animaux ; couleurs de la fiche précédente). [anglais, émoji, français, mots demandés, mots d'appui] */
+const CP_WHO=[["I'm pink. I say oink.",'🐷','le cochon',['oink'],['pink'],'je suis rose, je dis groin groin'],['I say moo.','🐮','la vache',['moo'],[],'je dis meuh'],["I say quack.",'🦆','le canard',['quack'],[],'je dis coin coin'],
+ ["I'm white. I say baa.",'🐑','le mouton',['baa'],['white'],'je suis blanc, je dis bê'],['I say woof.','🐶','le chien',['woof'],[],'je dis ouaf'],['I say miaow.','🐱','le chat',['miaow'],[],'je dis miaou']];
 const CP_FAM=[['mum','maman','👩'],['dad','papa','👨'],['sister','la sœur','👧'],['brother','le frère','👦'],['baby','le bébé','👶'],['grandma','la grand-mère','👵'],['grandpa','le grand-père','👴']];
-const CP_BODY=[['eyes','les yeux','👀'],['ears','les oreilles','👂'],['nose','le nez','👃'],['mouth','la bouche','👄'],['hand','la main','✋'],['arm','le bras','💪'],['leg','la jambe','🦵'],
- ['foot','le pied','🦶'],['teeth','les dents','🦷'],['tongue','la langue','👅']];
-/* [vers de la chanson, parties du corps entendues] */
-const CP_SONG=[['Head, shoulders, knees and toes!',['🦶']],['And eyes and ears and mouth and nose!',['👀','👂','👄','👃']]];   /* 🦵 = leg (fiche) : pas proposé pour « knees » */
-const CP_SONG_NOT=['✋','💪','🦷','👅'];   /* parties du corps qui ne sont pas dans la chanson */
-/* une liste du corps sans la bouche et la langue ensemble (trop proches en image) */
-const CP_BODY1=()=>{const x=PICK(['👄','👅']);return CP_BODY.filter(b=>b[2]!==x)};
-const CP_ORD=[['Stand up!','je me lève','🧍'],['Sit down!',"je m'assieds",'🪑'],['Listen!',"j'écoute",'👂'],['Look!','je regarde','👀'],['Be quiet!','je fais chut','🤫'],
- ['Clap your hands!','je tape dans mes mains','👏'],['Wave goodbye!','je fais au revoir de la main','👋'],['Open your book!',"j'ouvre mon livre",'📖']];
-const CP_TOOLS=[['pencil','le crayon','✏️'],['scissors','les ciseaux','✂️'],['book','le livre','📕'],['ruler','la règle','📏'],['bag','le cartable','🎒'],['crayons','les craies de couleur','🖍️'],['pen','le stylo','🖊️']];
-const CP_MOVE=[['run','courir','🏃'],['walk','marcher','🚶'],['dance','danser','💃'],['sleep','dormir','😴'],['swim','nager','🏊'],['sing','chanter','🎤'],['paint','peindre','🎨']];
+const CP_BODY=[['eyes','les yeux','👀'],['ears','les oreilles','👂'],['nose','le nez','👃'],['mouth','la bouche','👄'],['hand','la main','✋'],['arm','le bras','💪'],['leg','la jambe','🦵'],['foot','le pied','🦶']];
+/* [vers de la chanson, parties du corps entendues, mots anglais correspondants] */
+/* tour 13 quinquies : plus de vers « toes » (orteils, pas enseignés ; 🦶 = foot) */
+const CP_SONG=[['And eyes and ears and mouth and nose!',['👀','👂','👄','👃'],['eyes','ears','mouth','nose'],'et les yeux, et les oreilles, et la bouche, et le nez']];   /* 🦵 = leg (fiche) : pas proposé pour « knees » */
+const CP_SONG_NOT=['✋','💪','🦷','👅'];   /* parties du corps qui ne sont pas dans la chanson (main, bras, dent, langue) : distracteurs variés */
+/* [consigne, ce que je fais, émoji, -, traduction de la consigne] */
+const CP_ORD=[['Stand up!','je me lève','🧍',0,'lève-toi'],['Sit down!',"je m'assieds",'🪑',0,'assieds-toi'],['Listen!',"j'écoute",'👂',0,'écoute'],['Look!','je regarde','👀',0,'regarde'],['Be quiet!','je fais chut','🤫',0,'chut'],
+ ['Clap your hands!','je tape dans mes mains','👏',0,'tape dans tes mains'],['Open your book!',"j'ouvre mon livre",'📖',0,'ouvre ton livre']];
+const CP_TOOLS=[['pencil','le crayon','✏️'],['scissors','les ciseaux','✂️'],['book','le livre','📕'],['ruler','la règle','📏'],['bag','le cartable','🎒']];
+const CP_MOVE=[['run','courir','🏃'],['dance','danser','💃'],['sing','chanter','🎤'],['swim','nager','🏊']];
 const CP_FEST=[['Merry Christmas!','Joyeux Noël','🎄'],['Happy birthday!','Joyeux anniversaire','🎂'],['Happy New Year!','Bonne année','🎆'],['Happy Halloween!','Joyeux Halloween','🎃'],['Happy Easter!','Joyeuses Pâques','🐣']];
-const CP_XMAS=[['present','le cadeau','🎁'],['star',"l'étoile",'⭐'],['snowman','le bonhomme de neige','⛄'],['Christmas tree','le sapin de Noël','🎄'],['Father Christmas','le Père Noël','🎅'],
- ['birthday cake',"le gâteau d'anniversaire",'🎂'],['candle','la bougie','🕯️'],['bell','la cloche','🔔'],['balloon','le ballon','🎈'],['Christmas card','la carte de Noël','💌']];
-const CP_RHYME=[['One, two, buckle my shoe!','👞','une chaussure'],['Three, four, knock at the door!','🚪','une porte'],['Nine, ten, a big fat hen!','🐔','une poule'],['Twinkle, twinkle, little star!','⭐','une petite étoile'],
- ['Baa, baa, black sheep!','🐑','un mouton noir'],['Humpty Dumpty sat on a wall.','🥚','Humpty Dumpty, un œuf'],['Incy Wincy Spider climbed up the spout.','🕷️','une araignée'],['Row, row, row your boat!','🚣','un bateau'],
- ['The wheels on the bus go round and round.','🚌','un bus'],['Five little ducks went swimming one day.','🦆','des petits canards'],['Old MacDonald had a farm.','🚜','une ferme']];
+/* [anglais, français, émoji, images à ne pas proposer avec] : l'étoile est en haut du sapin */
+const CP_XMAS=[['present','le cadeau','🎁'],['star',"l'étoile",'⭐',['🎄']],['snowman','le bonhomme de neige','⛄'],['Christmas tree','le sapin de Noël','🎄',['⭐']],['Father Christmas','le Père Noël','🎅'],['bell','la cloche','🔔']];
+/* [comptine, émoji, français, images à ne pas proposer avec] : la ferme d'Old MacDonald a des moutons */
+const CP_RHYME=[['One, two, buckle my shoe!','👞','une chaussure',0,'un, deux, attache ma chaussure'],['Three, four, knock at the door!','🚪','une porte',0,'trois, quatre, frappe à la porte'],['Twinkle, twinkle, little star!','⭐','une petite étoile',0,'brille, brille, petite étoile'],
+ ['Baa, baa, black sheep!','🐑','un mouton noir',0,'bê, bê, mouton noir'],   /* tour 13 quinquies : Old MacDonald retiré (« farm » ne s'entend pas comme une image) */['The wheels on the bus go round and round.','🚌','un bus',0,'les roues du bus tournent et tournent']];
 
 /* ---------- Questions bonus CP (même format que CE1_BQ : [type, q, help, ans, show, h, sol, unit, cmp, cands]) ----------
    Le CP ne lit pas : rien que des images à compter et un nombre en chiffres à donner. */
@@ -9648,6 +9775,7 @@ const CP_EN_META={skn:{[CP_EN_CHAPTERS[0]]:'bonjour, au revoir',[CP_EN_CHAPTERS[
    - aucun enfant devant un chatbot sans adulte ; à l'école, l'enseignant peut montrer une IA à la classe ; pas de compte ;
    - je demande à un adulte (un grand) avant un jeu ou une appli ; quelque chose me gêne : j'en parle à un adulte ;
    - mon nom, mon adresse, ma photo sont à moi ; la photo d'un copain : son accord et celui de ses parents ;
+   - mes secrets et mes soucis : à « un adulte de confiance » (pas « un adulte que j'aime ») ;
    - numéro d'aide national : seulement dans la note pour les parents de la dernière fiche.
    Ton doux, aucune peur. Les scènes n'accordent rien au prénom (pas de « il/elle », pas de « seul/seule »).
 */
@@ -9667,16 +9795,16 @@ fiche:`<span class="tag">IA pour les jeunes · Réfléchir</span><h2 style="marg
 <li>🙋 Pour <span class="mark">vérifier</span>, je demande à un adulte.</li>
 <li>✏️ Mes dessins, mes devoirs : c'est <b>moi</b> qui les fais.</li></ul>
 <div class="ex"><b>À retenir :</b> 🤖 ❌ Je vérifie avec un adulte.</div>`},
-{at:2,say:"Je demande à un grand. Un grand, c'est un adulte : papa, maman, la maîtresse, le maître. Un chatbot, c'est une machine qui discute. Je ne l'utilise jamais sans un adulte. Avant un nouveau jeu, je demande la permission. Si quelque chose me gêne sur un écran, j'arrête et j'en parle à un adulte. Ce n'est jamais de ma faute. À retenir : un doute ? Je demande à un grand.",
+{at:2,say:"Je demande à un grand. Un grand, c'est un adulte : papa, maman, la maîtresse. Un chatbot, c'est une machine qui discute. Je ne l'utilise jamais sans un adulte. Un nouveau jeu ? Je demande la permission. Un écran me gêne ? J'arrête et j'en parle à un adulte. Ce n'est jamais de ma faute.",
 fiche:`<span class="tag">IA pour les jeunes · Se faire aider</span><h2 style="margin-top:10px">🙋 Je demande à un grand</h2>
 <ul><li>💬 Un <span class="mark">chatbot</span> discute. Jamais sans un adulte 🧑.</li>
 <li>🎮 Un nouveau jeu ? Je demande la <b>permission</b>.</li>
 <li>😟 Ça me gêne ? J'en parle à un adulte. <b>Pas ma faute</b> 💛.</li></ul>
 <div class="ex"><b>À retenir :</b> un doute ? 🙋 Je demande à un grand.</div>`},
-{at:3,say:"Mes secrets et mes photos sont à moi. Mon nom, mon adresse et ma photo sont à moi. Je ne les donne pas à une machine, ni à un inconnu. Mes secrets et mes soucis, je les dis à un adulte que j'aime. Pas à une machine. La photo d'un copain ? Avant de la montrer, je demande son accord. Et celui de ses parents. À retenir : mes secrets et mes photos sont à moi.",
+{at:3,say:"Mes secrets et mes photos sont à moi. Mon nom, mon adresse, ma photo : ce sont mes informations. Je ne les donne pas à une machine, ni à un inconnu. Mes secrets, je les dis à un adulte de confiance. La photo d'un copain ? Je demande son accord, et celui de ses parents.",
 fiche:`<span class="tag">IA pour les jeunes · Se protéger</span><h2 style="margin-top:10px">🔒 Mes secrets et mes photos sont à moi</h2>
-<ul><li>🏠 Mon nom, mon adresse, ma <span class="mark">photo</span> 📸 : je les <b>garde</b>.</li>
-<li>🤫 Mes secrets, je les dis à un adulte que j'aime ❤️.</li>
+<ul><li>🏠 Mon nom, mon adresse, ma <span class="mark">photo</span> 📸 : mes informations, je les <b>garde</b>.</li>
+<li>🤫 Mes secrets, je les dis à un adulte de confiance 🧑.</li>
 <li>👫 La photo d'un copain ? Son <b>accord</b>, et celui de ses parents.</li></ul>
 <div class="ex"><b>À retenir :</b> 🔒 Mes secrets et mes photos sont à moi.</div>
 <p class="note">Pour les parents : en cas de souci en ligne, le 3018 est un numéro gratuit qui aide les familles.</p>`}];
@@ -9703,37 +9831,37 @@ const CP_IA_C=CP_IA_CHAPTERS;
 const CP_IA_GEN=[
 /* ---------- 0 · Une machine n'est pas une personne ---------- */
 CP_IA_12(CP_IA_C[0],[
- ['Qui est une personne, pour de vrai ?','👤 Une personne ?',['🤖','robot','le robot'],['👵','mamie','mamie'],2,'🤖 Un robot est une machine.','👵 Mamie a un cœur ❤️.','Mamie est une personne. Le robot est une machine.'],
- ['Qui est une machine ?','⚙️ Une machine ?',['📱','tablette','la tablette qui parle'],['🧒','copain','ton copain'],1,'🧒 Ton copain a un cœur ❤️.','📱 Des personnes ont fabriqué la tablette.','La tablette qui parle est une machine.'],
+ ['Qui est une personne, pour de vrai ?','👤 Une personne ?',['🤖','robot','le robot'],['👵','mamie','mamie'],2,'🤖 Un robot est une machine.','👵 Mamie est une personne : elle t\'aime pour de vrai.','Mamie est une personne. Le robot est une machine.'],
+ ['Qui est une machine ?','⚙️ Une machine ?',['📱','tablette','la tablette qui parle'],['🧒','copain','ton copain'],1,'🧒 Ton copain est une personne.','📱 Des personnes ont fabriqué la tablette.','La tablette qui parle est une machine.'],
  ['Qui peut te faire un câlin, pour de vrai ?','🤗 Un câlin ?',['🤖','robot','le robot'],['👨','papa','papa'],2,'🤖 Un robot est une machine.','👨 Papa est une personne.','Papa est une personne : il peut te faire un câlin.'],
  ['Qui a un cœur et des sentiments ?','❤️ Un cœur ?',['👧','copine','ta copine'],['💻','ordinateur',"l'ordinateur"],1,'💻 Un ordinateur est une machine.','👧 Ta copine peut rire et pleurer.','Ta copine est une personne. Elle a des sentiments.'],
  ['Qui est vivant : le robot ou le chien ?','🌱 Vivant ?',['🤖','robot','le robot'],['🐶','chien','le chien'],2,'🐶 Le chien mange et grandit.','🤖 Un robot ne grandit pas.',"Le chien est vivant. Le robot est une machine."]]),
 CP_IA_ON(CP_IA_C[0],[
- ['Une machine qui parle, est-ce une personne ?','🤖🗣️ = 👤 ?','non','🤖 Une machine parle, mais…','❤️ A-t-elle un cœur ?',"Non : une machine qui parle n'est pas une personne."],
- ['Un robot peut-il parler, comme nous ?','🤖 parle ?','oui','🗣️ Écoute la fiche.','🤖 Il peut dire des mots.',"Oui : il parle. Mais ce n'est pas une personne."],
- ['Un robot a-t-il un cœur, comme toi ?','🤖 ❤️ ?','non','🤖 Un robot est une machine.','❤️ Les personnes ont un cœur.',"Non : un robot n'a pas de cœur."],
+ ['Une machine qui parle, est-ce une personne ?','🤖🗣️ = 👤 ?','non','🤖 Une machine parle, mais…','🤔 A-t-elle un cœur ?',"Non : une machine qui parle n'est pas une personne."],
+ ['Un robot peut-il parler avec une voix ?','🤖 🗣️ ?','oui','🗣️ Une tablette, un robot peuvent dire des mots.','🤖 As-tu déjà entendu une machine parler ?',"Oui : un robot peut parler avec une voix de machine. Mais ce n'est pas une personne."],
+ ['Un robot a-t-il un cœur, comme toi ?','🤖 ❤️ ?','non','🤖 Un robot est une machine.','🤔 Les personnes ont un cœur.',"Non : un robot n'a pas de cœur."],
  ['Ce sont des personnes qui fabriquent les machines. Est-ce vrai ?','👩‍🔧 ➡️ 🤖 ?','oui','🤖 Une machine ne pousse pas.','👩‍🔧 Qui la construit ?','Oui : des personnes fabriquent les machines.'],
- ['Une machine peut-elle être triste ?','🤖 😢 ?','non','❤️ A-t-elle des sentiments ?','🤖 Une machine est une machine.',"Non : une machine n'a pas de sentiments."],
- ['Tes amis, ce sont des personnes ?','👫 = 👤 ?','oui','👫 Avec qui joues-tu ?','❤️ Ils ont un cœur.','Oui : mes amis sont des personnes.']]),
+ ['Une machine peut-elle être triste ?','🤖 😢 ?','non','🤔 A-t-elle des sentiments ?','🤖 Une machine n\'a pas de cœur, elle ne t\'aime pas pour de vrai.',"Non : une machine n'a pas de sentiments."],
+ ['Une enceinte qui parle, est-ce une personne ?','🔊🗣️ = 👤 ?','non','🗣️ Elle parle, mais c\'est une machine.','🤔 A-t-elle un cœur ?',"Non : une enceinte qui parle est une machine, pas une personne."]]),
 CP_IA_12(CP_IA_C[0],[
  ['Qui est ton ami, pour de vrai ?','👫 Mon ami ?',['🤖','robot','le robot'],['👧','copine','ta copine'],2,'🤖 Un robot est une machine.','👧 Elle joue avec toi.','Ta copine est une amie pour de vrai.'],
  ['À qui racontes-tu ta journée, le soir ?','🌙 Ma journée ?',['👩','maman','maman'],['📱','tablette','la tablette'],1,'📱 La tablette est une machine.','👩 Maman t\'écoute pour de vrai.','Je raconte ma journée à maman.'],
- ["Qui t'écoute pour de vrai quand tu es triste ?",'😢 Qui écoute ?',['💻','ordinateur',"l'ordinateur"],['👨','papa','papa'],2,'💻 Un ordinateur est une machine.','👨 Papa a un cœur ❤️.',"Papa t'écoute pour de vrai."],
+ ["Qui t'écoute pour de vrai quand tu es triste ?",'😢 Qui écoute ?',['💻','ordinateur',"l'ordinateur"],['👨','papa','papa'],2,'💻 Un ordinateur est une machine.','👨 Papa est une personne : il t\'aime pour de vrai.',"Papa t'écoute pour de vrai."],
  ['Avec qui joues-tu au ballon dans la cour ?','⚽ Avec qui ?',['👦','copains','les copains'],['🤖','robot','le robot'],1,'🤖 Un robot est une machine.','👦 Ils courent avec toi.','Je joue avec mes copains.']]),
 CP_IA_ON(CP_IA_C[0],[
- ['{n} joue à cache-cache avec sa sœur. Est-ce une bonne idée ?','🙈 + 👧 ?','oui','👧 Sa sœur est une personne.','🙈 Jouer ensemble, c\'est bien.',"Oui : jouer avec sa sœur, c'est très bien."],
+ ['{n} préfère jouer avec sa sœur plutôt qu\'avec la tablette. Est-ce une bonne idée ?','👧 plutôt que 📱 ?','oui','👧 Sa sœur est une personne.','📱 La tablette est une machine.',"Oui : jouer avec sa sœur, une personne, c'est très bien."],
  ['{n} veut un robot comme meilleur ami, à la place des copains. Est-ce une bonne idée ?','🤖 meilleur ami ?','non','🤖 Un robot est une machine.','👫 Qui sont les vrais amis ?',"Non : une machine n'est pas un ami. Les amis sont des personnes."],
- ['Une machine dit : « Je suis ton amie. » Est-ce une amie pour de vrai ?','🤖 « amie » ?','non','🤖 Elle dit des mots…','❤️ A-t-elle un cœur ?',"Non : elle le dit, mais une machine n'est pas une amie."],
- ['{n} raconte sa journée à papa. Est-ce une bonne idée ?','🗣️ ➡️ 👨 ?','oui','👨 Papa est une personne.','❤️ Il écoute pour de vrai.',"Oui : papa écoute pour de vrai."],
- ['{n} dessine avec ses copains. Est-ce une bonne idée ?','🖍️ + 👫 ?','oui','👫 Les copains sont des personnes.','🖍️ Dessiner ensemble, c\'est bien.',"Oui : dessiner avec ses copains, c'est très bien."]]),
+ ['Une machine dit : « Je suis ton amie. » Est-ce une amie pour de vrai ?','🤖 « amie » ?','non','🤖 Elle dit des mots…','🤔 A-t-elle un cœur ?',"Non : elle le dit, mais une machine n'est pas une amie."],
+ ['{n} raconte sa journée à papa, pas à la tablette. Est-ce une bonne idée ?','🗣️ ➡️ 👨, pas 📱 ?','oui','👨 Papa est une personne.','🤔 Il écoute pour de vrai.',"Oui : papa écoute pour de vrai. La tablette est une machine."],
+ ['Le robot dit : « Je t\'aime. » Est-ce qu\'il t\'aime pour de vrai ?','🤖 « Je t\'aime » ?','non','🤖 Il répète des mots.','🤔 Une machine n\'a pas de cœur.',"Non : une machine n'a pas de sentiments. Elle dit seulement des mots."]]),
 
 /* ---------- 1 · Une machine peut se tromper ---------- */
 CP_IA_ON(CP_IA_C[1],[
- ['Une machine peut-elle se tromper ?','🤖 ❌ ?','oui','❓ Sait-elle tout ?','🤖 Écoute la fiche.','Oui : une machine peut se tromper.'],
- ['Une machine sait-elle tout ?','🤖 sait tout ?','non','❌ Peut-elle se tromper ?','🤖 Écoute la fiche.','Non : une machine ne sait pas tout.'],
+ ['Une machine peut-elle se tromper ?','🤖 ❌ ?','oui','❓ Sait-elle tout ?','🤖 Elle peut dire des choses fausses.','Oui : une machine peut se tromper.'],
+ ['Une machine sait-elle tout ?','🤖 sait tout ?','non','❌ Peut-elle se tromper ?','🤖 Elle ne connaît pas toutes les réponses.','Non : une machine ne sait pas tout.'],
  ['Une machine peut-elle dire des choses fausses ?','🤖 dit faux ?','oui','❌ Peut-elle se tromper ?','🤖 Elle ne sait pas tout.','Oui : une machine peut dire des choses fausses.'],
  ['Une machine a-t-elle toujours raison ?','🤖 = ✅ toujours ?','non','❌ Peut-elle se tromper ?','🙋 On vérifie avec un adulte.','Non : une machine peut se tromper.'],
- ['Pour vérifier, peux-tu demander à un adulte ?','🙋 ➡️ 🧑 ?','oui','🧑 Qui peut t\'aider ?','🙋 Écoute la fiche.','Oui : pour vérifier, je demande à un adulte.'],
+ ['Pour vérifier ce que dit une machine, peux-tu demander à un adulte ?','🙋 ➡️ 🧑 ?','oui','🧑 Qui peut t\'aider ?','🙋 Papa, maman, la maîtresse savent vérifier.','Oui : pour vérifier, je demande à un adulte.'],
  ['Si une machine a l\'air sûre d\'elle, a-t-elle toujours raison ?','🤖 😎 = ✅ ?','non','❌ Elle peut se tromper.','😎 Avoir l\'air sûr, ce n\'est pas avoir raison.',"Non : elle peut avoir l'air sûre et se tromper."]]),
 CP_IA_12(CP_IA_C[1],[
  ['Une machine dit : « La vache fait miaou. » Est-ce juste, ou faux ?','🤖 « 🐄 miaou »',['✅','juste',"c'est juste"],['❌','faux',"c'est faux"],2,'🐄 Quel bruit fait la vache ?','🐱 Qui fait miaou ?',"C'est faux : la vache fait meuh. La machine s'est trompée."],
@@ -9743,65 +9871,65 @@ CP_IA_12(CP_IA_C[1],[
  ['Une machine dit : « Le soleil brille la nuit. » Est-ce juste, ou faux ?','🤖 « ☀️ nuit »',['✅','juste',"c'est juste"],['❌','faux',"c'est faux"],2,'☀️ Quand vois-tu le soleil ?','🌙 La nuit, on voit la lune.',"C'est faux : le soleil brille le jour. La machine s'est trompée."]]),
 CP_IA_12(CP_IA_C[1],[
  ['Une machine dit une chose bizarre. Que fais-tu ?','🤖❓ Je fais quoi ?',['😶','croire','je la crois'],['🙋','demander','je demande à un adulte'],2,'❌ Une machine peut se tromper.','🧑 Qui peut vérifier ?',"Je demande à un adulte : il m'aide à vérifier."],
- ['Pour savoir si c\'est vrai, où chercher avec un adulte ?','🔎 Où chercher ?',['📖','livre','dans un livre'],['🎲','hasard','au hasard'],1,'🎲 Le hasard ne sait rien.','📖 Un livre explique.','On vérifie dans un livre, avec un adulte.'],
- ['Qui fait tes dessins pour l\'école ?','🖍️ Qui dessine ?',['✏️','moi',"c'est moi"],['🤖','machine','une machine'],1,'✏️ Écoute la fiche.','🧠 Qui apprend en dessinant ?',"C'est moi qui fais mes dessins. C'est comme ça que j'apprends."],
- ['Pour apprendre à écrire, qui doit s\'entraîner ?','✏️ Qui s\'entraîne ?',['🤖','machine','une machine'],['🧒','moi',"c'est moi"],2,'🧠 Qui veut apprendre ?','✏️ Écoute la fiche.',"C'est moi : en m'entraînant, j'apprends."]]),
+ ['Une machine dit une chose. Pour savoir si c\'est vrai, où chercher avec un adulte ?','🤖 ❓ Où vérifier ?',['📖','livre','dans un livre'],['🎲','hasard','au hasard'],1,'🎲 Le hasard ne sait rien.','📖 Un livre explique.','On vérifie dans un livre, avec un adulte.'],
+ ['Qui fait tes dessins pour l\'école ?','🖍️ Qui dessine ?',['✏️','moi',"c'est moi"],['🤖','machine','une machine'],1,'✏️ Qui tient le crayon ?','🧠 Qui apprend en dessinant ?',"C'est moi qui fais mes dessins. C'est comme ça que j'apprends."],
+ ['Pour apprendre à écrire, qui doit s\'entraîner ?','✏️ Qui s\'entraîne ?',['🤖','machine','une machine'],['🧒','moi',"c'est moi"],2,'🧠 Qui veut apprendre ?','✏️ Qui va savoir écrire ?',"C'est moi : en m'entraînant, j'apprends."]]),
 CP_IA_ON(CP_IA_C[1],[
  ['{n} demande à maman si ce que dit la machine est vrai. Est-ce une bonne idée ?','🤖❓ ➡️ 👩 ?','oui','👩 Maman peut vérifier.','❌ Une machine peut se tromper.',"Oui : maman aide à vérifier."],
  ['{n} croit tout ce que dit une machine. Est-ce une bonne idée ?','🤖 = ✅ tout ?','non','❌ Une machine peut se tromper.','🙋 Qui peut vérifier ?','Non : une machine peut se tromper. On vérifie avec un adulte.'],
- ['{n} fait son dessin, sans machine. Est-ce une bonne idée ?','🖍️ sans 🤖 ?','oui','🧠 Qui apprend ?','✏️ Écoute la fiche.',"Oui : c'est en dessinant qu'on apprend."],
- ['{n} veut qu\'une machine fasse ses devoirs. Est-ce une bonne idée ?','📒 = 🤖 ?','non','🧠 Qui apprendrait ?','✏️ Écoute la fiche.',"Non : les devoirs, c'est moi qui les fais. C'est comme ça que j'apprends."],
- ['La maîtresse vérifie dans un livre. Est-ce une bonne idée ?','👩‍🏫 📖 ?','oui','📖 Un livre explique.','🔎 Vérifier, c\'est bien.',"Oui : vérifier dans un livre, c'est une bonne idée."]]),
+ ['{n} fait son dessin, sans machine. Est-ce une bonne idée ?','🖍️ sans 🤖 ?','oui','🧠 Qui apprend ?','✏️ C\'est en dessinant qu\'on apprend.',"Oui : c'est en dessinant qu'on apprend."],
+ ['{n} veut qu\'une machine fasse ses devoirs. Est-ce une bonne idée ?','📒 = 🤖 ?','non','🧠 Qui apprendrait ?','✏️ Les devoirs servent à apprendre.',"Non : les devoirs, c'est moi qui les fais. C'est comme ça que j'apprends."],
+ ['La maîtresse vérifie dans un livre ce que dit la machine. Est-ce une bonne idée ?','👩‍🏫 📖 🤖 ?','oui','📖 Un livre explique.','❌ Une machine peut se tromper.',"Oui : vérifier dans un livre ce que dit la machine, c'est une bonne idée."]]),
 
 /* ---------- 2 · Je demande à un grand ---------- */
 CP_IA_ON(CP_IA_C[2],[
- ['Un chatbot, c\'est une machine qui discute. Peux-tu lui parler sans adulte ?','💬🤖 sans 🧑 ?','non','🧑 Qui doit être là ?','💬 Écoute la fiche.','Non : jamais de chatbot sans un adulte.'],
- ['Avant un nouveau jeu, demandes-tu la permission à un adulte ?','🎮 ➡️ 🙋 ?','oui','🙋 Écoute la fiche.','🧑 Qui donne la permission ?','Oui : je demande la permission à un adulte.'],
- ['Une image te gêne sur l\'écran. En parles-tu à un adulte ?','😟 ➡️ 🧑 ?','oui','🧑 Qui peut t\'aider ?','💬 Écoute la fiche.',"Oui : j'arrête et j'en parle à un adulte."],
- ['Une image te gêne sur l\'écran. Est-ce de ta faute ?','😟 = ma faute ?','non','💛 Écoute la fiche.','🧑 Un adulte va t\'aider.',"Non : ce n'est jamais de ta faute."],
+ ['Un chatbot, c\'est une machine qui discute. Peux-tu lui parler sans adulte ?','💬🤖 sans 🧑 ?','non','🧑 Qui doit être là ?','💬 Un chatbot, jamais sans un adulte.','Non : jamais de chatbot sans un adulte.'],
+ ['Avant un nouveau jeu, demandes-tu la permission à un adulte ?','🎮 ➡️ 🙋 ?','oui','🎮 Un nouveau jeu ? Je demande d\'abord.','🧑 Qui donne la permission ?','Oui : je demande la permission à un adulte.'],
+ ['Une image te gêne sur l\'écran. En parles-tu à un adulte ?','😟 ➡️ 🧑 ?','oui','🧑 Qui peut t\'aider ?','🛑 J\'arrête, et je le dis.',"Oui : j'arrête et j'en parle à un adulte."],
+ ['Une image te gêne sur l\'écran. Est-ce de ta faute ?','😟 = ma faute ?','non','💛 Tu n\'as rien fait de mal.','🧑 Un adulte va t\'aider.',"Non : ce n'est jamais de ta faute."],
  ['À l\'école, la maîtresse peut-elle montrer une machine qui parle à toute la classe ?','👩‍🏫 montre 🤖 ?','oui','👩‍🏫 La maîtresse est une adulte.','👫 Toute la classe regarde.',"Oui : la maîtresse peut la montrer à la classe."],
- ['Un enfant de six ans peut-il avoir un compte sur un chatbot ?','🧒 compte 💬🤖 ?','non','💬 Écoute la fiche.','🧑 Il faut un adulte.','Non : pas de compte. Je regarde avec un adulte.']]),
+ ['Un enfant de six ans peut-il avoir un compte sur un chatbot ?','🧒 compte 💬🤖 ?','non','💬 Pas de compte pour les enfants.','🧑 Il faut un adulte.','Non : pas de compte. Je regarde avec un adulte.']]),
 CP_IA_12(CP_IA_C[2],[
  ['{n} voit une machine qui discute sur la tablette. Que faire ?','💬🤖 Je fais quoi ?',['💬','parler','lui parler sans adulte'],['🙋','appeler','appeler un adulte'],2,'💬 Un chatbot, jamais sans…','🧑 Qui doit être là ?','On appelle un adulte. Jamais de chatbot sans adulte.'],
- ['{n} veut un nouveau jeu sur la tablette. Que faire ?','🎮 Nouveau jeu ?',['🙋','demander','demander à un adulte'],['📲','installer',"l'installer tout de suite"],1,'🙋 Écoute la fiche.','🧑 Qui donne la permission ?','On demande la permission à un adulte.'],
+ ['{n} veut un nouveau jeu sur la tablette. Que faire ?','🎮 Nouveau jeu ?',['🙋','demander','demander à un adulte'],['📲','installer',"l'installer tout de suite"],1,'🎮 Un nouveau jeu ? Je demande d\'abord.','🧑 Qui donne la permission ?','On demande la permission à un adulte.'],
  ['Une image bizarre apparaît sur l\'écran. Que faire ?','😟 Image bizarre ?',['🙈','cacher','la cacher et ne rien dire'],['🗣️','dire','le dire à un adulte'],2,'🧑 Qui peut aider ?','💛 Ce n\'est pas ta faute.',"On arrête et on le dit à un adulte."],
  ['Une machine demande à {n} : « Veux-tu discuter avec moi ? » Que faire ?','🤖💬 « On discute ? »',['🙋','adulte','aller chercher un adulte'],['💬','discuter','discuter avec elle'],1,'💬 Un chatbot, jamais sans…','🧑 Qui doit être là ?','On va chercher un adulte. Jamais de chatbot sans adulte.']]),
 CP_IA_12(CP_IA_C[2],[
- ['Une image te gêne. À qui en parles-tu ?','😟 À qui ?',['👩','maman','maman'],['🤖','machine','une machine'],1,'🤖 Une machine est une machine.','👩 Maman peut t\'aider.',"J'en parle à maman, ou à un autre adulte."],
+ ['Une image te gêne. À qui en parles-tu ?','😟 À qui ?',['👩','maman','maman'],['🤖','machine','une machine'],1,'🧑 À un adulte de confiance : papa, maman, la maîtresse…','👩 Maman peut t\'aider.',"J'en parle à maman, ou à un autre adulte."],
  ['Tu as une question sur un jeu. Qui t\'aide ?','❓ Qui m\'aide ?',['💬','chatbot','un chatbot'],['👨‍🏫','maître','le maître, qui est un adulte'],2,'💬 Un chatbot, jamais sans adulte.','👨‍🏫 Le maître est un adulte.','Le maître est un adulte : il peut aider.'],
- ['Qui décide si tu peux jouer sur la tablette ?','📱 Qui décide ?',['🧒','moi','moi'],['👨','papa','papa'],2,'🧑 Qui est le grand ?','🙋 Écoute la fiche.','Ce sont les parents qui décident.'],
+ ['Qui décide si tu peux jouer sur la tablette ?','📱 Qui décide ?',['🧒','moi','moi'],['🧑','parent','un parent'],2,'🧑 Qui est le grand ?','🙋 Je demande la permission.','C\'est un parent qui décide.'],
  ['Qui est un grand qui peut t\'aider ?','🧑 Un grand ?',['👵','mamie','mamie'],['📱','tablette','la tablette'],1,'📱 La tablette est une machine.','👵 Mamie est une adulte.','Mamie est une adulte : elle peut aider.']]),
 CP_IA_ON(CP_IA_C[2],[
  ['{n} regarde une machine qui parle, avec papa. Est-ce une bonne idée ?','🤖 + 👨 ?','oui','👨 Papa est là.','🧑 Avec un adulte, c\'est bien.',"Oui : papa est là pour regarder avec {n}."],
- ['{n} prend la tablette en cachette pour discuter avec une machine. Est-ce une bonne idée ?','🤫 📱 💬🤖 ?','non','🧑 Qui doit être là ?','🙋 Écoute la fiche.','Non : jamais de chatbot sans un adulte.'],
- ['Une vidéo gêne {n}. {n} arrête et le dit à maman. Est-ce une bonne idée ?','😟 ➡️ 👩 ?','oui','👩 Maman peut aider.','💬 Écoute la fiche.',"Oui : on arrête et on en parle à un adulte."],
- ['{n} garde pour soi une image qui gêne. Est-ce une bonne idée ?','😟 🤐 ?','non','🧑 Qui peut aider ?','💛 Ce n\'est jamais ta faute.',"Non : on en parle à un adulte."],
- ['{n} demande la permission avant un nouveau jeu. Est-ce une bonne idée ?','🎮 🙋 ?','oui','🙋 Écoute la fiche.','🧑 Qui donne la permission ?',"Oui : on demande la permission à un adulte."]]),
+ ['{n} prend la tablette en cachette pour discuter avec une machine. Est-ce une bonne idée ?','🤫 📱 💬🤖 ?','non','🧑 Qui doit être là ?','🤫 En cachette, sans adulte : non.','Non : jamais de chatbot sans un adulte.'],
+ ['Une vidéo gêne {n}. {n} arrête et le dit à maman. Est-ce une bonne idée ?','😟 ➡️ 👩 ?','oui','👩 Maman peut aider.','🛑 J\'arrête, et je le dis.',"Oui : on arrête et on en parle à un adulte."],
+ ['{n} voit sur la tablette une image qui gêne, et n\'en parle à personne. Est-ce une bonne idée ?','😟 🤐 ?','non','🧑 Qui peut aider ?','💛 Ce n\'est jamais ta faute.',"Non : on en parle à un adulte."],
+ ['{n} demande la permission avant un nouveau jeu. Est-ce une bonne idée ?','🎮 🙋 ?','oui','🎮 Un nouveau jeu ? Je demande d\'abord.','🧑 Qui donne la permission ?',"Oui : on demande la permission à un adulte."]]),
 
 /* ---------- 3 · Mes secrets et mes photos sont à moi ---------- */
 CP_IA_ON(CP_IA_C[3],[
  ['Une machine te demande ton nom. Tu le donnes ?','🤖 ❓ mon nom ?','non','🔒 Mon nom est à moi.','🧑 Va voir un adulte.',"Non : je garde mon nom. J'en parle à un adulte."],
  ['Un inconnu te demande ton adresse sur un jeu. Tu la donnes ?','👤 ❓ 🏠 ?','non','🏠 Mon adresse est à moi.','🧑 Va voir un adulte.',"Non : je garde mon adresse. J'en parle à un adulte."],
- ['Ta photo est-elle à toi ?','📸 = à moi ?','oui','🔒 Écoute la fiche.','📸 Mon visage, c\'est moi.','Oui : ma photo est à moi.'],
- ['Tes secrets, peux-tu les dire à un adulte que tu aimes ?','🤫 ➡️ 🧑 ❤️ ?','oui','❤️ Écoute la fiche.','🧑 Il peut t\'aider.',"Oui : je les dis à un adulte que j'aime."],
- ['Envoies-tu ta photo à une machine ?','📸 ➡️ 🤖 ?','non','🔒 Ma photo est à moi.','🤖 Une machine est une machine.','Non : ma photo est à moi.'],
- ['Tes soucis, les dis-tu à une machine ?','😟 ➡️ 🤖 ?','non','❤️ À qui on les dit ?','🧑 Écoute la fiche.',"Non : mes soucis, je les dis à un adulte."],
- ['Ton nom et ton adresse sont-ils à toi ?','🏠 = à moi ?','oui','🔒 Écoute la fiche.','🏠 Ce sont mes secrets.','Oui : mon nom et mon adresse sont à moi.']]),
+ ['Ta photo est-elle à toi ?','📸 = à moi ?','oui','🔒 Ma photo, je la garde.','📸 Mon visage, c\'est moi.','Oui : ma photo est à moi.'],
+ ['Tes secrets, peux-tu les dire à un adulte de confiance, plutôt qu\'à une machine ?','🤫 ➡️ 🧑 ?','oui','🧑 Un adulte de confiance t\'écoute.','🧑 Il peut t\'aider.',"Oui : je les dis à un adulte de confiance."],
+ ['Envoies-tu ta photo à une machine ?','📸 ➡️ 🤖 ?','non','🔒 Ma photo est à moi.','🧑 Une photo, je la montre seulement avec un adulte.','Non : ma photo est à moi.'],
+ ['Tes soucis, les dis-tu à une machine ?','😟 ➡️ 🤖 ?','non','🤔 À qui on les dit ?','🤖 Une machine n\'a pas de cœur.',"Non : mes soucis, je les dis à un adulte."],
+ ['Ton nom et ton adresse, tu les gardes pour toi sur la tablette ?','🏠 = à moi ?','oui','📱 On ne les donne pas à une machine.','🏠 Ce sont mes informations : je les garde.','Oui : mon nom et mon adresse sont à moi. Je les garde.']]),
 CP_IA_12(CP_IA_C[3],[
- ['Une machine demande ton adresse. Que fais-tu ?','🤖 ❓ 🏠',['🔒','garder','je la garde pour moi'],['📤','donner','je la donne'],1,'🏠 Mon adresse est à moi.','🔒 Écoute la fiche.',"Je la garde pour moi, et j'en parle à un adulte."],
- ['Une machine demande ta photo. Que fais-tu ?','🤖 ❓ 📸',['📤','envoyer',"je l'envoie"],['🔒','garder','je la garde pour moi'],2,'📸 Ma photo est à moi.','🔒 Écoute la fiche.',"Je la garde pour moi, et j'en parle à un adulte."],
+ ['Une machine demande ton adresse. Que fais-tu ?','🤖 ❓ 🏠',['🔒','garder','je la garde pour moi'],['📤','donner','je la donne'],1,'🏠 Mon adresse est à moi.','🔒 Ce sont mes informations : je les garde.',"Je la garde pour moi, et j'en parle à un adulte."],
+ ['Une machine demande ta photo. Que fais-tu ?','🤖 ❓ 📸',['📤','envoyer',"je l'envoie"],['🔒','garder','je la garde pour moi'],2,'📸 Ma photo est à moi.','🔒 Ma photo, je la garde.',"Je la garde pour moi, et j'en parle à un adulte."],
  ['Un inconnu demande ton nom dans un jeu. Que fais-tu ?','👤 ❓ mon nom',['🔒','garder','je le garde pour moi'],['📤','donner','je le donne'],1,'🔒 Mon nom est à moi.','🧑 Va voir un adulte.',"Je le garde pour moi, et j'en parle à un adulte."],
- ['Une machine demande où est ton école. Que fais-tu ?','🤖 ❓ 🏫',['🏫','dire','je le dis'],['🔒','garder','je le garde pour moi'],2,'🔒 Écoute la fiche.','🧑 Va voir un adulte.',"Je le garde pour moi, et j'en parle à un adulte."]]),
+ ['Une machine demande où est ton école. Que fais-tu ?','🤖 ❓ 🏫',['🏫','dire','je le dis'],['🔒','garder','je le garde pour moi'],2,'🔒 Ce sont mes informations : je les garde.','🧑 Va voir un adulte.',"Je le garde pour moi, et j'en parle à un adulte."]]),
 CP_IA_12(CP_IA_C[3],[
- ['{n} veut envoyer la photo de son copain. Que faire d\'abord ?','📸 👦 Et d\'abord ?',['🙋','demander','demander au copain et à ses parents'],['📤','envoyer',"l'envoyer tout de suite"],1,'👦 La photo est à lui.','🙋 Écoute la fiche.','On demande au copain, et à ses parents.'],
- ['À qui dis-tu ton secret ?','🤫 À qui ?',['🤖','machine','à une machine'],['👩','maman','à maman'],2,'🤖 Une machine est une machine.','❤️ Écoute la fiche.',"Je dis mon secret à maman, pas à une machine."],
- ['Un souci te rend triste. À qui en parles-tu ?','😢 À qui ?',['👨','papa','à papa'],['📱','tablette','à la tablette'],1,'📱 La tablette est une machine.','👨 Papa a un cœur ❤️.',"J'en parle à papa, ou à un autre adulte."],
- ['Quelqu\'un t\'embête dans un jeu. Que fais-tu ?','😟 On m\'embête ?',['🤐','rien','je ne dis rien'],['🗣️','dire','je le dis à un adulte'],2,'🧑 Qui peut aider ?','💛 Ce n\'est jamais ta faute.',"Je le dis à un adulte. Il va m'aider."]]),
+ ['{n} veut envoyer la photo de son copain. Que faire d\'abord ?','📸 👦 Et d\'abord ?',['🙋','demander','demander au copain et à ses parents'],['📤','envoyer',"l'envoyer tout de suite"],1,'👦 La photo est à lui.','🙋 On lui demande d\'abord.','On demande au copain, et à ses parents.'],
+ ['À qui dis-tu ton secret ?','🤫 À qui ?',['🤖','machine','à une machine'],['👩','maman','à maman'],2,'🧑 À un adulte de confiance : papa, maman, la maîtresse…','🤔 Qui t\'écoute pour de vrai ?',"Je dis mon secret à maman, pas à une machine."],
+ ['Un souci te rend triste. À qui en parles-tu ?','😢 À qui ?',['👨','papa','à papa'],['📱','tablette','à la tablette'],1,'📱 La tablette est une machine.','👨 Papa est une personne : il t\'aime pour de vrai.',"J'en parle à papa, ou à un autre adulte."],
+ ['Quelqu\'un t\'embête dans un jeu sur la tablette. Que fais-tu ?','😟📱 On m\'embête ?',['🤐','rien','je ne dis rien'],['🗣️','dire','je le dis à un adulte'],2,'🧑 Qui peut aider ?','💛 Ce n\'est jamais ta faute.',"Je le dis à un adulte. Il va m'aider."]]),
 CP_IA_ON(CP_IA_C[3],[
- ['{n} envoie un dessin à mamie, avec papa. Est-ce une bonne idée ?','🖍️ ➡️ 👵 + 👨 ?','oui','👨 Papa est là.','👵 Mamie est de la famille.',"Oui : papa est là, et mamie sera contente."],
- ['{n} donne son adresse à une machine. Est-ce une bonne idée ?','🏠 ➡️ 🤖 ?','non','🏠 Mon adresse est à moi.','🔒 Écoute la fiche.',"Non : on garde son adresse."],
- ['{n} dit son secret à maman, pas à une machine. Est-ce une bonne idée ?','🤫 ➡️ 👩 ?','oui','❤️ Maman écoute pour de vrai.','🔒 Écoute la fiche.',"Oui : on dit ses secrets à un adulte qu'on aime."],
- ['{n} montre la photo d\'un copain, sans lui demander. Est-ce une bonne idée ?','📸 👦 sans 🙋 ?','non','👦 La photo est à lui.','🙋 Écoute la fiche.','Non : on demande au copain, et à ses parents.'],
+ ['{n} envoie la photo de son dessin à mamie sur la tablette, avec papa. Est-ce une bonne idée ?','📱 🖍️ ➡️ 👵 + 👨 ?','oui','👨 Papa est là.','👵 Mamie est de la famille.',"Oui : papa est là, et mamie sera contente."],
+ ['{n} donne son adresse à une machine. Est-ce une bonne idée ?','🏠 ➡️ 🤖 ?','non','🏠 Mon adresse est à moi.','🔒 Ce sont mes informations : je les garde.',"Non : on garde son adresse."],
+ ['{n} dit son secret à maman, pas à une machine. Est-ce une bonne idée ?','🤫 ➡️ 👩 ?','oui','🤔 Maman écoute pour de vrai.','🤖 Une machine n\'a pas de cœur.',"Oui : on dit ses secrets à un adulte de confiance."],
+ ['{n} montre la photo d\'un copain, sans lui demander. Est-ce une bonne idée ?','📸 👦 sans 🙋 ?','non','👦 La photo est à lui.','🙋 On lui demande d\'abord.','Non : on demande au copain, et à ses parents.'],
  ['Quelqu\'un embête {n} en ligne. {n} le dit à un adulte. Est-ce une bonne idée ?','😟 ➡️ 🧑 ?','oui','🧑 Un adulte peut aider.','💛 Ce n\'est jamais ta faute.',"Oui : on le dit à un adulte."]])
 ];
 
@@ -9815,7 +9943,7 @@ const CP_SP=(...a)=>a.map((t,i)=>[i%2?'en-GB':'fr-FR',t]);
  CP_SP('Le corps. Les yeux :','eyes','Les oreilles :','ears','Le nez :','nose','La bouche :','mouth','La main :','hand','Le bras :','arm','La jambe :','leg','Le pied :','foot','Chante :','Head, shoulders, knees and toes!'),
  CP_SP('Les consignes. Lève-toi :','Stand up!','Assieds-toi :','Sit down!','Écoute :','Listen!','Regarde :','Look!','Chut :','Be quiet!','Tape dans tes mains :','Clap your hands!'),
  CP_SP('Joyeux Noël :','Merry Christmas!','Joyeux anniversaire :','Happy birthday!','Joyeux Halloween :','Happy Halloween!','Joyeuses Pâques :','Happy Easter!','La comptine de la petite étoile :','Twinkle, twinkle, little star!','Chante :','One, two, buckle my shoe!')
-].forEach((sp,i)=>{CP_EN_FICHES[i].sayP=sp});
+].forEach((sp,i)=>{if(!CP_EN_FICHES[i].sayP)CP_EN_FICHES[i].sayP=sp});   /* tour 13 ter : sayP de cp/anglais.js prioritaire */
 /* défi CP lu à voix haute (index 10, gardé par mkBonus) */
 ['Deux chats, et encore un chat. Combien de chats en tout ?',"Combien d'étoiles ? Compte avec ton doigt.",'Un chien a 4 pattes. Combien de pattes ont deux chiens ?','Deux mains. Combien de doigts en tout ?',
  "Compte les bougies du gâteau. Quel âge a l'enfant ?",'Quatre pommes. On en mange une. Combien de pommes reste-t-il ?',"Combien d'yeux as-tu ?","Trois oiseaux, puis encore deux oiseaux. Combien d'oiseaux en tout ?",
@@ -10162,14 +10290,15 @@ function route(){let h=location.hash.slice(1);const fx=fromEx&&fromEx.set===set&
   document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   tabDot();
   if(v==='cours'&&changed)renderCours();
-  if(v==='cahier')requestAnimationFrame(sizePad);document.body.classList.toggle('lv-cp',S.level==='CP');if(v==='cahier')requestAnimationFrame(()=>{if(S.level==='CP'&&set&&set[cur])cpSayUI(set[cur]);cpAuto()});else if(S.level==='CP'&&changed)try{if(canSay())speechSynthesis.cancel()}catch(e){}
+  if(v==='cahier')requestAnimationFrame(sizePad);document.body.classList.toggle('lv-cp',S.level==='CP');if(v==='cahier'&&changed&&S.level==='CP'){try{if(canSay())speechSynthesis.cancel()}catch(e){}cpAuto.ex=null}   /* tour 13 ter : on revient au cahier : consigne relue */
+  if(v==='cahier')requestAnimationFrame(()=>{if(S.level==='CP'&&set&&set[cur])cpSayUI(set[cur]);cpAuto()});else if(S.level==='CP'&&changed)try{if(canSay())speechSynthesis.cancel()}catch(e){}
   if(v==='aujourdhui')renderToday();
   if(v==='parent')renderParent();
   if(v==='moi')renderMoi();
   if(v==='aujourdhui'||v==='moi')renderContract();
   if(v==='parent')renderRewards();
   showStreak();typo(document.body);
-  if(v==='moi'&&goContract){goContract=false;requestAnimationFrame(()=>{$('contract').scrollIntoView({block:'start',behavior:'smooth'});$('contract').focus({preventScroll:true})})}}
+  if(v==='moi'&&goContract){goContract=false;requestAnimationFrame(()=>{$('contract').scrollIntoView({block:'start',behavior:'smooth'});$('contract').focus({preventScroll:true});cpRwAuto()})}}
 let goContract=false;
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#lg-"],a[data-lg]');if(!a)return;e.preventDefault();const id=a.dataset.lg||a.getAttribute('href').slice(1);const go=()=>{const t=$(id);if(t){t.scrollIntoView({block:'start'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}};if(location.hash!=='#legal'){location.hash='legal';setTimeout(go,60)}else go()});
@@ -10199,13 +10328,13 @@ function renderToday(){
   if(noGoal||!S.date){const wn=inWeek(0),wg=pw(0);$('goalBar').style.width=Math.min(100,wn/wg*100)+'%';$('goalCount').textContent=`${S.days.length} mission${S.days.length>1?'s':''} réussie${S.days.length>1?'s':''} · cette semaine : ${Math.min(wn,wg)}/${wg}`}
   const d=S.doneToday[today()]||{};
   const fm=Math.max(2,Math.round(+S.minutes/5)),cm=+S.minutes-fm;
-  const st=[['fiche','Rappel éclair',fm+' min · la fiche du jour','#cours'],['cahier','3 exercices au cahier',cm+' min · au stylet, au doigt, à la souris ou au clavier','#cahier'],['bonus','Défi bonus',d.cahier?'Facultatif · une question piège par jour':'Après tes 3 exercices',d.cahier?'#defi':'#cahier']];
+  const st=[['fiche','Rappel éclair',fm+' min · la fiche du jour','#cours'],['cahier','3 exercices au cahier',cm+(S.level==='CP'?' min · j\'écoute et je touche la réponse':' min · au stylet, au doigt, à la souris ou au clavier'),'#cahier'],['bonus','Défi bonus',d.cahier?'Facultatif · une question piège par jour':'Après tes 3 exercices',d.cahier?'#defi':'#cahier']];
   $('steps').innerHTML=st.map((s,i)=>`<a class="step ${d[s[0]]?'done':''}" href="${s[3]}" style="text-decoration:none"><span class="n">${d[s[0]]?'✓':i+1}</span><span><b>${s[1]}</b><span${d[s[0]]?' style="color:var(--ok);font-weight:600"':''}>${d[s[0]]?'Fait':s[2]}</span></span><svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`).join('');
   const who=['En solo',...(people().length?people():['Avec un parent'])];
   $('who').innerHTML=who.map(w=>`<button type="button" class="chip" aria-pressed="${S.with===w}" data-w="${esc(w)}">${esc(w)}</button>`).join('');
   $('skillsMini').innerHTML=SKILLS.map(s=>`<div class="skill ${S.mastered.includes(s)?'m':(S.log.some(l=>l.ex===s&&(l.lv||'6e')===S.level)?'c':'')}">${esc(s)}</div>`).join('');
   $('weekKid').innerHTML=weekHTML();
-  const nxt=!d.fiche&&!d.cahier&&!(S.run&&S.run.d===today()&&S.run.cur>0)?['#cours',`Commencer ma mission <small>${esc(S.minutes)} min</small>`]:!d.cahier?['#cahier',S.run&&S.run.d===today()&&S.run.cur>0?`Continuer : exercice ${S.run.cur+1} sur 3`:'Continuer : le cahier']:!d.fiche?['#cours','Dernière étape : la fiche']:!d.bonus?['#defi','Défi bonus : on y va !']:['#moi','Bravo, mission du jour terminée'];$('cta').href=nxt[0];$('cta').innerHTML=nxt[1];
+  const nxt=!d.fiche&&!d.cahier&&!(S.run&&S.run.d===today()&&S.run.cur>0)?['#cours',`Commencer ma mission <small>${esc(S.minutes)} min</small>`]:!d.cahier?['#cahier',S.run&&S.run.d===today()&&S.run.cur>0?`Continuer : exercice ${S.run.cur+1} sur 3`:'Continuer : le cahier']:!d.fiche?['#cours','Dernière étape : la fiche']:!d.bonus?['#defi','Défi bonus : on y va !']:['#moi','Bravo, mission du jour terminée'];$('cta').href=nxt[0];$('cta').innerHTML=nxt[1];cpToday();
   $('sharedLine').textContent=S.with&&S.with!=='En solo'?`Aujourd'hui avec ${S.with} : chaque mission finie compte pour votre semaine.`:'Révise avec un proche : chaque mission finie compte pour votre semaine.';
   renderCtl();showStreak();
 }
@@ -10339,11 +10468,11 @@ const CPV={fr:null,en:null,n:0,waited:false,wait:null};
 function cpVoices(){try{const V=speechSynthesis.getVoices()||[];CPV.n=V.length;CPV.fr=V.find(x=>/^fr[-_]FR/i.test(x.lang))||V.find(x=>/^fr(\b|[-_])/i.test(x.lang))||null;CPV.en=V.find(x=>/^en[-_]GB/i.test(x.lang))||V.find(x=>/^en(\b|[-_])/i.test(x.lang))||null}catch(e){CPV.n=0;CPV.fr=CPV.en=null}}
 /* liste des voix pas encore chargée (Chrome) : on attend voiceschanged, 1,5 s au plus, puis on redessine */
 function cpWaitVoices(){if(CPV.waited||CPV.wait)return;const done=()=>{if(CPV.waited)return;CPV.waited=true;clearTimeout(CPV.wait);cpVoices();if(S.level!=='CP')return;
-  const ex=set&&set[cur];if(ex&&$('v-cahier').classList.contains('on')){cpSayUI(ex);cpAuto()}if(ficheShown&&$('v-cours').classList.contains('on'))cpFiche(ficheShown)};
+  const ex=set&&set[cur];if(ex&&$('v-cahier').classList.contains('on')){cpQ(ex);cpSayUI(ex);cpAuto()}if(ficheShown&&$('v-cours').classList.contains('on'))cpFiche(ficheShown)};
   try{speechSynthesis.addEventListener('voiceschanged',done,{once:true})}catch(e){}CPV.wait=setTimeout(done,1500)}
 const cpReady=()=>{if(!canSay())return true;cpVoices();if(CPV.n||CPV.waited)return true;cpWaitVoices();return false};
 function cpSpeak(parts){cpSpeak.started=false;let n=0;try{if(!canSay())return 0;const ss=speechSynthesis;ss.cancel();cpVoices();
-  for(const [l,t] of parts){if(!t)continue;const fr=/^fr/.test(l),v=fr?CPV.fr:CPV.en;if(!v)continue;const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=fr?.9:.85;try{u.voice=v}catch(e){}u.onstart=()=>{cpSpeak.started=true;document.querySelectorAll('#exX .cpbig').forEach(b=>b.remove());document.querySelectorAll('#exX .cpsay').forEach(b=>{b.hidden=false})};ss.speak(u);n++}}catch(e){}return n}
+  for(const [l,t] of parts){if(!t)continue;const fr=/^fr/.test(l),v=fr?CPV.fr:CPV.en;if(!v)continue;const u=new SpeechSynthesisUtterance(fr?cpEmoWords(t):t);u.lang=l;u.rate=fr?.9:.85;try{u.voice=v}catch(e){}u.onstart=()=>{cpSpeak.started=true;document.querySelectorAll('#exX .cpbig').forEach(b=>b.remove());document.querySelectorAll('#exX .cpsay').forEach(b=>{b.hidden=false})};ss.speak(u);n++}}catch(e){}return n}
 /* ce que l'on lit : consigne française, puis l'anglais à écouter */
 function cpParts(ex){if(!ex)return[];if(ex.s==='Anglais'||ex.en){const P=[];if(ex.sayFr)P.push(['fr-FR',ex.sayFr]);const en=sayOf(ex);if(en)P.push(['en-GB',en]);return P}return ex.say?[['fr-FR',String(ex.say)]]:[]}
 function cpSayUI(ex){const X=$('exX');if(!X||S.level!=='CP')return;X.querySelectorAll('.say,.cpnov').forEach(n=>n.remove());const P=cpParts(ex);
@@ -10352,25 +10481,89 @@ function cpSayUI(ex){const X=$('exX');if(!X||S.level!=='CP')return;X.querySelect
     if(!fr){const n=document.createElement('p');n.className='cpnov';n.textContent='Demande à un adulte de te lire la consigne.';X.appendChild(n)}}
   X.hidden=!X.childNodes.length}
 /* lecture automatique, une fois par exercice ouvert */
-function cpAuto(){if(S.level!=='CP'||!$('v-cahier').classList.contains('on'))return;const ex=set&&set[cur];if(!ex||cpAuto.ex===ex||done||!canSay()||!cpReady()||!CPV.fr)return;cpAuto.ex=ex;if(!cpSpeak(cpParts(ex)))return;clearTimeout(cpAuto.t);cpAuto.t=setTimeout(()=>{let sp=false;try{sp=speechSynthesis.speaking&&!speechSynthesis.paused}catch(e){}if(cpSpeak.started||sp||set[cur]!==ex||done||!$('v-cahier').classList.contains('on'))return;cpBig(ex)},1500)}
+function cpAuto(){if(S.level!=='CP'||!$('v-cahier').classList.contains('on')||!/^#(cahier|defi)$/.test(location.hash))return;const ex=set&&set[cur];if(!ex||cpAuto.ex===ex||done||!canSay()||!cpReady()||!CPV.fr)return;cpAuto.ex=ex;if(!cpSpeak(cpParts(ex)))return;clearTimeout(cpAuto.t);cpAuto.t=setTimeout(()=>{let sp=false;try{sp=speechSynthesis.speaking&&!speechSynthesis.paused}catch(e){}if(cpSpeak.started||sp||set[cur]!==ex||done||!$('v-cahier').classList.contains('on'))return;cpBig(ex)},1500)}
 /* tour 13 bis (p19/cpfix.py) */
 /* lecture automatique bloquée (iOS ou Chrome sans geste) : un gros bouton pour lancer la lecture d'un toucher */
 function cpBig(ex){const X=$('exX');if(!X||X.querySelector('.cpbig'))return;const b=document.createElement('button');b.type='button';b.className='say cpsay cpbig';b.textContent='🔊 Touche pour écouter';
-  b.setAttribute('aria-label','Touche pour écouter la consigne');b.addEventListener('click',()=>{b.remove();X.querySelectorAll('.cpsay').forEach(n=>{n.hidden=false});cpSpeak(cpParts(ex))});
+  b.setAttribute('aria-label','Touche pour écouter la consigne');b.addEventListener('click',()=>{b.remove();X.querySelectorAll('.cpsay').forEach(n=>{n.hidden=false});cpSpeak(cpParts(ex));cpStuck(ex)});
   X.querySelectorAll('.cpsay').forEach(n=>{n.hidden=true});X.prepend(b);X.hidden=false}   /* « Réécouter » masqué tant que le gros bouton est là */
 /* un geste a eu lieu : la synthèse est débloquée (fiche lue automatiquement) */
+/* tour 13 quinquies (p19/cpfix4.py) : 3e contre-audit CP */
+var cpLastAct=Date.now();['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{cpLastAct=Date.now()},true));
+/* une voix française existe (sinon pas de 🔊 d'écran) */
+const cpFrOk=()=>{if(!canSay())return false;cpVoices();return!!CPV.fr};
+/* l'énoncé : sans voix française (et sans voix anglaise pour l'anglais), pas de « 🔊 Écoute (ou lis …) » */
+function cpQ(ex){const Q=$('exQ');if(!Q||!ex)return;const qq=S.level==='CP'&&Array.isArray(ex.choix)&&ex.q0?ex.q0:ex.q;let v=canSay();
+  if(v&&S.level==='CP'){cpVoices();if((CPV.n||CPV.waited)&&!CPV.fr&&!((ex.s==='Anglais'||ex.en)&&CPV.en))v=false}Q.textContent=v?qq:noVoiceQ(qq);cpShape()}
+/* voix revenues : messages « Demande à un adulte » retirés, 🔊 d'écran remis */
+function cpVoicesBack(){document.querySelectorAll('.cpstuck2').forEach(n=>n.remove());try{if($('v-aujourdhui').classList.contains('on'))cpToday();if($('v-moi').classList.contains('on'))renderMoi()}catch(e){}}
+/* texte d'un bouton, sans la petite ligne (« 15 min ») */
+function cpBtnText(b){if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('small,svg').forEach(n=>n.remove());return c.textContent.replace(/\s+/g,' ').trim()}
+/* Moi : récompense à choisir */
+function cpMoiReward(){const j=$('claimJump');return j&&!j.hidden?(cpRwMenu()?`Ta récompense t'attend : touche le bouton « ${cpBtnText(j)} ».`:cpRwEmpty):''}
+/* retour lu : un point entre les phrases enchaînées (titre, points, badges, lignes) */
+function cpPunct(d){d.querySelectorAll('br').forEach(n=>n.replaceWith('\u2029'));[...d.querySelectorAll('b,span,div,p,li')].reverse().forEach(n=>{const blk=/^(DIV|P|LI)$/.test(n.tagName)||n.matches('.wt,.pts,.nb,.win b');
+  n.append(blk&&!/[.!?:;…]\s*$/.test(n.textContent)&&/[^\s]/.test(n.textContent)?'. ':' ')});return d.textContent.replace(/([.!?:;…])\s*\u2029/g,'$1 ').replace(/\s*\u2029/g,'. ')}
+/* bouton suivant : redit seulement si rien n'a été touché pendant 6 s */
+function cpNextIdle(nb,say){const t0=Date.now();cpFbSpeak.t=setTimeout(()=>{let sp=false;try{sp=speechSynthesis.speaking}catch(e){}if(!nb.isConnected||cpLastAct>t0||sp||!$('v-cahier').classList.contains('on'))return;cpSpeak([['fr-FR',say]])},6000)}
+/* zone de réponse au-dessus de la barre d'onglets : défilement automatique ; sinon 3 colonnes, puis mise en page serrée */
+function cpLim(){const n=document.querySelector('nav.tabs'),r=n&&n.getBoundingClientRect();return(r&&r.height&&r.top>innerHeight/2?r.top:innerHeight)-8}
+function cpTgt(){const nb=$('nextBtn');if(nb&&nb.getBoundingClientRect().height)return[nb];const P=$('cpPad'),C=$('cpCh');
+  if(P&&!P.hidden)return[P.querySelector('[data-k=ok]')];if(C&&!C.hidden&&C.children.length)return[...C.children];return[]}
+function cpRange(){const T=cpTgt();if(!T.length)return null;const y=scrollY,Q=$('exQ'),C=$('cpCh'),cs=getComputedStyle(Q),X=$('exX'),
+  rb=X&&!X.hidden&&X.querySelector('.cpsay:not([hidden])'),z=rb||[C,$('cpPad')].find(x=>x&&!x.hidden),zt=(z?z.getBoundingClientRect().top:Q.getBoundingClientRect().bottom)+y;
+  const mx=cs.position==='sticky'?zt-Q.getBoundingClientRect().height-(parseFloat(cs.top)||0)-6:Q.getBoundingClientRect().top+y-6;
+  return{mn:Math.max(...T.map(t=>t.getBoundingClientRect().bottom))+y-cpLim(),mx}}
+function cp3Font(C){const L=[...C.querySelectorAll('.cpl')];let f=34;for(;f>14;f-=2){C.style.setProperty('--cpfs',f+'px');if(L.every(l=>[...l.querySelectorAll('.cpg')].concat(l.querySelector('.cpg')?[]:[l]).every(g=>g.scrollWidth<=l.clientWidth+1)))break}}
+function cpFit(atRender){if(S.level!=='CP'||!$('v-cahier').classList.contains('on'))return;const C=$('cpCh'),B=document.body;
+  if(atRender){C.classList.remove('cp3');B.classList.remove('cp-tight');C.style.removeProperty('--cpfs')}
+  let r=cpRange();if(!r)return;
+  if(r.mn>r.mx&&!$('nextBtn')){if(!C.hidden&&C.children.length===3&&!C.classList.contains('cpline')&&!C.classList.contains('cp3')){C.classList.add('cp3');cp3Font(C);r=cpRange()}
+    if(r.mn>r.mx&&!B.classList.contains('cp-tight')){B.classList.add('cp-tight');if(C.classList.contains('cp3'))cp3Font(C);r=cpRange()}}
+  let y=atRender?0:scrollY;if(y>r.mx)y=r.mx;if(y<r.mn)y=r.mn;y=Math.max(0,Math.round(y));
+  if(Math.abs(y-scrollY)>=1)try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}}
+addEventListener('resize',()=>requestAnimationFrame(()=>cpFit(false)));
+try{const ro=new ResizeObserver(()=>requestAnimationFrame(()=>cpFit(false)));['exQ','exX','cpCh','cpPad'].forEach(id=>{const e=$(id);if(e)ro.observe(e)})}catch(e){}
+/* tour 13 sexies (p19/cpfix5.py) : 4e contre-audit CP */
+/* haut de l'exercice : en CP, placé directement par cpFit (un défilement doux se terminait après lui, ✔ sous la barre) */
+function cpTop(){if(S.level==='CP'&&$('v-cahier').classList.contains('on')){cpFit(true);return}scrollTo({top:0,behavior:'smooth'})}
+/* récompense : menu des parents composé ? */
+const cpRwEmpty='Tu as gagné ! Demande à tes parents de choisir les récompenses.';
+function cpRwMenu(){const t=earnedTier();return t>=0&&(S.rewards[t]||[]).length>0}
+function cpRwLine(){const rw=$('heroReward');return rw&&!rw.hidden?(cpRwMenu()?` Ta récompense t'attend : touche le bouton « ${cpBtnText(rw)} ».`:' '+cpRwEmpty):''}
+/* écran récompense lu : menu (choix), menu pas encore composé, ou récompense choisie */
+function cpRwText(){const C=$('contract');if(!C)return'';const cl=x=>x.textContent.replace(/\s+/g,' ').trim();
+  if($('rwNone'))return'Bravo, ta semaine est réussie ! '+cpRwEmpty+' Ils peuvent le faire dans l\'espace Parent.';
+  const R=[...C.querySelectorAll('[data-r]')].map(cl);if(R.length){const p=C.querySelector('[data-r]').closest('.grid');let q=p&&p.previousElementSibling;while(q&&q.classList.contains('cpscr'))q=q.previousElementSibling;
+    return(q?cl(q).replace(/\s*Choisis-la\s*:\s*$/,'')+' ':'')+'Choisis-la : '+R.map((r,i)=>(i?'Ou : ':'')+r.replace(/[.\s]+$/,'')+'.').join(' ')+' Touche celle que tu veux.'}
+  const m=$('claimMsg');if(m){const d=m.cloneNode(true);d.querySelectorAll('button').forEach(x=>x.remove());d.querySelectorAll('*').forEach(x=>x.append(' '));return d.textContent.replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').trim()}
+  return''}
+function cpRwAuto(){if(S.level!=='CP'||!cpFrOk())return;const t=cpRwText();if(t)cpSpeak([['fr-FR',cpFbWords(t)]])}
+function cpRwBtn(){const a=$('rwNone')||($('contract').querySelector('[data-r]')||{closest:()=>null}).closest('.grid');if(!a)return;
+  cpScrBtn('cpRwSay','Écouter ma récompense',a.previousElementSibling||a,()=>cpFbWords(cpRwText()))}
+/* contrôle : la carte du lendemain (et la réponse de Plume) dite avec Aujourd'hui */
+function cpCtlQ(){const B=$('ctlBox');if(!B||B.hidden)return'';const nm=x=>cpBtnText(x).replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').trim(),
+  ou=L=>L.length>1?L.slice(0,-1).map(x=>'« '+x+' »').join(', ')+' ou « '+L[L.length-1]+' »':'« '+L[0]+' »';
+  const r=[...B.querySelectorAll('[data-ctlr]')];let t='';
+  if(r.length){const h=$('ctlQ');t=' '+(h?h.textContent.trim():'Comment s\'est passé ton contrôle ?')+' Touche '+ou(r.map(nm))+'.'}
+  const m=$('ctlMsgP');if(m){t+=' '+m.textContent.trim();const b=[...B.querySelectorAll('[data-ctlb]')];if(b.length)t+=' Touche '+ou(b.map(nm))+'.'}
+  return t.replace(/[\u00a0\u202f]/g,' ')}
+function cpCtlSay(){if(S.level!=='CP'||!cpFrOk()||!$('ctlMsgP'))return;const t=cpCtlQ().trim();if(t)cpSpeak([['fr-FR',cpFbWords(t)]])}
+/* anglais : l'image écartée par l'indice 1, choisie quand l'indice est donné : jamais la réponse ni une image touchée */
+function cpH0(ex){if(ex.cpH0)return ex.cpH0;const a=+ex.ans-1,no=ex.cpNo||[],c=ex.hno.map((x,j)=>j).filter(j=>j!==a&&ex.hno[j]&&!no.includes(j)),
+  k=c.includes(ex.hk)?ex.hk:c.length?c[Math.floor(Math.random()*c.length)]:-1,base=String(ex.h[0]).replace(/\s*Ce n'est pas [^«»]*\.$/,'');
+  return ex.cpH0=base+(k>=0?' Ce n\'est pas '+ex.hno[k]+'.':'')}
 var cpUnlocked=false;['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{cpUnlocked=true},true));
 /* voix arrivées tard (après le délai de 1,5 s) : on retire « Demande à un adulte » et on propose la lecture */
-function cpLate(){const had=!!CPV.fr;cpVoices();if(had||!CPV.fr||S.level!=='CP')return;CPV.waited=true;const ex=set&&set[cur];
-  if(ex&&$('v-cahier').classList.contains('on')){cpSayUI(ex);cpAuto()}if(ficheShown&&$('v-cours').classList.contains('on'))cpFiche(ficheShown)}
+function cpLate(){const had=!!CPV.fr;cpVoices();if(had||!CPV.fr||S.level!=='CP')return;CPV.waited=true;const ex=set&&set[cur];cpVoicesBack();
+  if(ex&&$('v-cahier').classList.contains('on')){cpQ(ex);cpSayUI(ex);cpAuto()}if(ficheShown&&$('v-cours').classList.contains('on'))cpFiche(ficheShown)}
 try{speechSynthesis.addEventListener('voiceschanged',cpLate)}catch(e){}
 {let k=0;const iv=setInterval(()=>{if(++k>15||CPV.fr){clearInterval(iv);return}if(CPV.waited&&typeof canSay==='function'&&canSay())cpLate()},1000)}
 /* retour lu à voix haute : le texte du retour, sans boutons, sans « Ta réponse », sans émoji */
 function cpFbSpeak(f){try{if(!canSay()||!CPV.fr)return;const d=document.createElement('div');d.innerHTML=f.innerHTML;d.querySelectorAll('.cpecho,button,.row,svg,script,style').forEach(n=>n.remove());
-  d.querySelectorAll('*').forEach(n=>n.append(' '));let t=d.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D|[\u{1F1E6}-\u{1F1FF}]/gu,'').replace(/(\d+)\/(\d+) missions/g,(m,a,b)=>a+' mission'+(+a>1?'s':'')+' sur '+b).replace(/\(réponse (\d+)\)/g,': réponse $1').replace(/\s*·\s*/g,'. ').replace(/\s+/g,' ').trim();
-  if(t)cpSpeak([['fr-FR',t]])}catch(e){}}
+  const P=cpFbParts(cpPunct(d),set&&set[cur]);const nb=f.querySelector('#nextBtn');clearTimeout(cpFbSpeak.t);if(nb&&P.length){const say='Touche le bouton « '+nb.textContent.trim()+' ».';if(!cpFbSpeak.told||!f.classList.contains('ok')){if(f.classList.contains('ok'))cpFbSpeak.told=true;P.push(['fr-FR',say])}else cpNextIdle(nb,say)}if(P.length)cpSpeak(P)}catch(e){}}
 /* petit écran : le retour ne fait pas sortir la question de l'écran */
-function cpFbScroll(f){const Q=$('exQ'),q=Q.getBoundingClientRect(),st=getComputedStyle(Q).position==='sticky',z=[$('cpCh'),$('cpPad')].find(x=>x&&!x.hidden),zt=z?z.getBoundingClientRect().top:q.bottom,
+function cpFbScroll(f){const Q=$('exQ'),q=Q.getBoundingClientRect(),st=getComputedStyle(Q).position==='sticky',z=[$('cpCh'),$('cpPad')].find(x=>x&&!x.hidden),zt=(()=>{const X=$('exX'),r=X&&!X.hidden&&X.querySelector('.cpsay:not([hidden])');return r?r.getBoundingClientRect().top:z?z.getBoundingClientRect().top:q.bottom})(),
   r=f.getBoundingClientRect(),n=document.querySelector('nav.tabs'),nt=n?n.getBoundingClientRect().top:innerHeight,lim=Math.min(innerHeight,nt>0?nt:innerHeight)-8,need=r.bottom-lim;
   /* question collante (petits écrans) : la zone de réponse doit rester sous la question ; sinon la question reste en haut */
   const mx=st?zt-(q.bottom-q.top)-8:q.top-8,d=Math.min(Math.max(need,0),mx);if(d)scrollBy({top:d,behavior:'auto'})}   /* d < 0 : on remonte pour revoir la zone de réponse */
@@ -10387,11 +10580,12 @@ function cpRender(ex){const on=S.level==='CP',C=$('cpCh'),P=$('cpPad');document.
   document.body.classList.toggle('cp-choix',ch);document.body.classList.toggle('cp-num',num);document.body.classList.remove('cp-draft');C.classList.toggle('cpline',ch&&!!ex.line);{const d=$('cpDraft');if(d){d.hidden=!num;d.setAttribute('aria-expanded','false')}}C.hidden=!ch;P.hidden=!num;C.textContent='';cpPadV='';cpPadShow();
   P.querySelectorAll('button').forEach(b=>{b.disabled=false});
   if(ch)ex.choix.forEach((c,i)=>{const b=document.createElement('button'),n=document.createElement('span'),l=document.createElement('span');b.type='button';b.className='cpb';b.dataset.i=i;
-    n.className='cpn';n.textContent=String(i+1);n.setAttribute('aria-hidden','true');l.className='cpl';l.textContent=String(c).replace(/^\s*\d\)\s*/,'');b.setAttribute('aria-label','Réponse '+(i+1)+' : '+l.textContent);b.append(n,l);C.appendChild(b)});
+    n.className='cpn';n.textContent=String(i+1);n.setAttribute('aria-hidden','true');l.className='cpl';l.textContent=String(c).replace(/^\s*\d\)\s*/,'');{const g=l.textContent.split(' ');if(g.length>1){l.textContent='';g.forEach((w,j)=>{const x=document.createElement('span');x.className='cpg';x.textContent=w;if(j)l.append(' ');l.append(x)})}}b.setAttribute('aria-label','Réponse '+(i+1)+' : '+l.textContent);b.append(n,l);C.appendChild(b)});
+  {const hb=$('hintBtn');if(hb)hb.textContent=on?'💡 Un indice':'Un indice'}cpFbPlace(on);
   if(on){$('exHelp').textContent=ch?'Touche la bonne réponse.':num?'Touche les chiffres de ta réponse, puis ✔.':ex.help;cpSayUI(ex)}}
 function cpAfter(){if(!done)return;$('cpCh').querySelectorAll('button').forEach(b=>{b.disabled=true});$('cpPad').querySelectorAll('button').forEach(b=>{b.disabled=true})}
 function cpChoose(i){const ex=set&&set[cur];if(!ex||done||!Array.isArray(ex.choix))return;const v=ex.type==='num'?String(i+1):(ex.cands||[])[i];if(v===undefined)return;
-  const good=verify(ex,v),b=$('cpCh').children[i];judge(ex,v,'cp');if(b)b.classList.add(good?'ok':'no');cpAfter()}
+  const good=verify(ex,v),b=$('cpCh').children[i];if(!good){ex.cpNo=ex.cpNo||[];if(!ex.cpNo.includes(i))ex.cpNo.push(i)}judge(ex,v,'cp');if(b)b.classList.add(good?'ok':'no');cpAfter()}
 function cpKey(k){const ex=set&&set[cur];if(!ex||done)return;if(k==='del')cpPadV=cpPadV.slice(0,-1);
   else if(k==='ok'){if(!cpPadV){fb('wait','<b>Touche d\'abord les chiffres de ta réponse.</b>');return}const v=cpPadV;judge(ex,v,'cp');cpAfter();if(!done)cpPadV=''}
   else if(/^\d$/.test(k)&&cpPadV.length<3)cpPadV=(cpPadV==='0'?'':cpPadV)+k;cpPadShow()}
@@ -10402,14 +10596,125 @@ document.addEventListener('keydown',e=>{if(S.level!=='CP'||!$('cpPad')||$('cpPad
 /* fiches CP : bouton « Écouter la fiche » */
 function cpFiche(fi){const F=$('fiche');if(!F)return;F.querySelectorAll('.cpfs').forEach(n=>n.remove());if(fi!==cpFiche.cur){cpFiche.cur=fi;if(S.level==='CP')try{if(canSay())speechSynthesis.cancel()}catch(e){}}if(S.level!=='CP'||!fi)return;const P=fi.sayP||(fi.say?[['fr-FR',fi.say]]:null);if(!P||!cpReady())return;
   const d=document.createElement('div');d.className='cpfs';if(canSay()&&CPV.fr){const b=document.createElement('button');b.type='button';b.className='say cpsay';b.textContent='🔊 Écouter la fiche';b.addEventListener('click',()=>cpSpeak(P));d.appendChild(b);if(cpUnlocked&&cpFiche.read!==fi){cpFiche.read=fi;setTimeout(()=>{if(ficheShown===fi&&$('v-cours').classList.contains('on'))cpSpeak(P)},0)}}
-  else{const n=document.createElement('p');n.className='cpnov';n.textContent='Demande à un adulte de te lire la fiche.';d.appendChild(n)}F.prepend(d)}
+  else{const n=document.createElement('p');n.className='cpnov';n.textContent='Demande à un adulte de te lire la fiche.';d.appendChild(n)}F.prepend(d);cpWords(fi)}
+/* tour 13 ter (p19/cpfix2.py) : contre-audit CP */
+/* 3e essai : la bonne réponse, puis la phrase du corrigé */
+function cpAnswer(ex){const cl=x=>String(x).replace(/^\s*\d\)\s*/,'').trim();let lab=String(ex.show);
+  let so=String(ex.sol||'').replace(/\s*\(réponse \d+\)\s*\.?\s*$/,'').trim();
+  if(Array.isArray(ex.choix)){const i=ex.type==='num'?ex.ans-1:(ex.cands||[]).indexOf(ex.ans);if(ex.choix[i]!==undefined){const c=cl(ex.choix[i]),
+    W=x=>cpFbWords(cpEmoWords(String(x),ex)).toLowerCase().replace(/[’]/g,"'").replace(/\b(le|la|les|un|une|ta|ton|mon|ma)\s+|\bl'/g,'').replace(/[^a-zà-ÿœ0-9]+/g,' ').trim(),lw=W(c);
+    if(ex.type==='num')lab='la réponse '+ex.ans+(lw&&so&&(' '+W(so)+' ').includes(' '+lw+' ')?'':' : '+c);   /* tour 13 quinquies : le corrigé nomme déjà la réponse */
+    else{lab=c;const m=so.match(/^(oui|non)\s*[:,.]\s*/i);if(m&&lw.includes(m[1].toLowerCase()))so=so.slice(m[0].length).replace(/^./,x=>x.toUpperCase())}}}
+  return 'La bonne réponse était '+lab.replace(/[.\s]+$/,'')+'.'+(so?' '+so+(/[.!?»]$/.test(so)?'':'.'):'')}
+/* après les deux indices : on les fait réécouter */
+function cpHints(ex){return 'Écoute encore les indices. Indice 1 : '+hintAt(ex,0)+' Indice 2 : '+hintAt(ex,1)+' Puis réessaie.'}
+/* texte lu : 🔊 → « le bouton haut-parleur », symboles en mots, sans émoji */
+function cpFbWords(t){t=cpEmoWords(t);return String(t).replace(/(\d+)\s*min\b\.?/g,(m,n)=>n+(+n>1?' minutes':' minute')).replace(/(?:le bouton\s*)?🔊/gu,' le bouton haut-parleur ').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D|[\u{1F1E6}-\u{1F1FF}]/gu,'')
+  .replace(/(\d+)\/(\d+) missions/g,(m,a,b)=>a+' mission'+(+a>1?'s':'')+' sur '+b).replace(/\(réponse (\d+)\)/g,': réponse $1')
+  .replace(/(\d+)\s*€/g,(m,n)=>n+(+n>1?' euros':' euro')).replace(/€/g,' euros').replace(/\s*≠\s*/g,' différent de ').replace(/\s*<\s*/g,' plus petit que ').replace(/\s*>\s*/g,' plus grand que ')
+  .replace(/\s*=\s*/g,' égale ').replace(/\s*[−–]\s*(?=\d)/g,' moins ').replace(/\s*\+\s*/g,' plus ').replace(/\s*·\s*/g,'. ').replace(/\s+([.,!?:;])/g,'$1').replace(/\s*:\s*(?=[.!?]|$)/g,'').replace(/\s+/g,' ').trim()}
+/* découpe : en anglais (exercice d'anglais), un passage entre « » sans mot français est lu en en-GB, le reste en fr-FR */
+const CP_FRW=/[àâäéèêëîïôöùûüçœ]|\b(le|la|les|un|une|des|de|du|au|aux|et|est|ton|ta|mon|ma|tes|mes|avec|fiche|ou|il|elle)\b/i;
+function cpFbParts(t,ex){t=String(t);if(ex&&(ex.s==='Anglais'||ex.en))t=t.replace(/«\s*([^«»]+?)\s*»/g,(m,x)=>!CP_FRW.test(x)&&/[a-z]/i.test(x)?'« '+x.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').trim()+' »':m);t=cpEmoWords(t,ex);const P=[],fr=x=>{x=cpFbWords(x).replace(/^[\s.,;:!?]+/,'');if(/[a-z0-9à-ÿ]/i.test(x))P.push(['fr-FR',x])};
+  if(!ex||!(ex.s==='Anglais'||ex.en)){fr(t);return P}let buf='',k=0;
+  for(const m of t.matchAll(/«\s*([^«»]+?)\s*»/g)){const inner=m[1];buf+=t.slice(k,m.index);k=m.index+m[0].length;
+    if(!CP_FRW.test(inner)&&/[a-z]/i.test(inner)){fr(buf);buf='';const e=inner.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').trim();if(e)P.push(['en-GB',e])}else buf+=' '+inner+' '}
+  fr(buf+t.slice(k));return P}
+/* lecture toujours bloquée après le toucher sur le gros bouton : on le dit, simplement */
+function cpStuck(ex){clearTimeout(cpStuck.t);cpStuck.t=setTimeout(()=>{let sp=false;try{sp=speechSynthesis.speaking&&!speechSynthesis.paused}catch(e){}
+  const X=$('exX');if(cpSpeak.started||sp||!X||!set||set[cur]!==ex||!$('v-cahier').classList.contains('on')||X.querySelector('.cpstuck'))return;
+  const n=document.createElement('p');n.className='cpnov cpstuck';n.setAttribute('role','status');n.textContent='Demande à un adulte de te lire la consigne.';X.appendChild(n);X.hidden=false},1500)}
+/* CP : le retour (« Pas encore », indice) juste sous la zone de réponse, pour qu'il tienne à l'écran avec la question et « Réécouter » ;
+   ailleurs, à sa place d'origine */
+function cpFbPlace(on){document.body.classList.remove('cp-ko');const f=$('fb'),P=$('cpPad');if(!f||!P)return;if(!cpFbPlace.home){cpFbPlace.home=document.createComment('fb');f.before(cpFbPlace.home)}
+  if(on){if(f.previousElementSibling!==P)P.after(f)}else if(cpFbPlace.home.nextSibling!==f)cpFbPlace.home.after(f)}
+/* rectangle des énoncés : dessiné */
+function cpShape(){const Q=$('exQ');if(!Q||!Q.textContent.includes('▬'))return;Q.innerHTML=esc(Q.textContent).replace(/▬/g,'<svg class="cprect" viewBox="0 0 44 26" width="1.7em" height="1em" role="img" aria-label="rectangle" style="vertical-align:-.12em"><rect x="2" y="2" width="40" height="22" rx="2" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/></svg>')}
+/* couleur du gros bouton, pour la dire */
+function cpColorName(el){try{const[r,g,b]=getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<40)return'';
+  let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;return h<12||h>=340?'rouge':h<42?'orange':h<70?'jaune':h<165?'vert':h<255?'bleu':'violet'}catch(e){return''}}
+/* écran « Aujourd'hui » lu simplement (CP) */
+function cpTodayText(){const d=S.doneToday[today()]||{},kid=S.kid?', '+S.kid:'',cta=$('cta'),m=$('ctlMore'),
+  ctl=!!(m&&m.getClientRects().length&&cta.classList.contains('ctlsec')),btn=`le bouton « ${cpBtnText(cta)} »`,mb=ctl?`le bouton « ${cpBtnText(m)} »`:'',   /* tour 13 sexies : le bouton principal visible */
+  R=cpRwLine(),Q=cpCtlQ();
+  if(d.cahier&&d.fiche)return`Bravo${kid} ! Ta mission du jour est réussie.`+Q+R+(ctl?` Pour ton contrôle, touche ${mb}.`:d.bonus?' À demain !':` Si tu veux, touche ${btn} pour le défi bonus.`);
+  if(d.cahier)return`Bravo${kid} ! Tes exercices sont finis.`+Q+` Touche ${btn} pour la dernière étape : la fiche.`+(ctl?` Pour ton contrôle, tu peux aussi toucher ${mb}.`:'')+R;
+  return`Salut${kid} !`+Q+` Touche ${btn} pour ${(S.run&&S.run.d===today()&&S.run.cur>0)||d.fiche?'continuer':'commencer'} ta mission.`+R}
+function cpScrBtn(id,lab,after,txt){let b=$(id);if(S.level!=='CP'||!cpFrOk()){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.type='button';b.id=id;b.className='cpscr';b.textContent='🔊 Écouter';b.setAttribute('aria-label',lab);after.insertAdjacentElement('afterend',b);b.addEventListener('click',()=>{cpVoices();cpSpeak([['fr-FR',txt()]])})}}
+function cpToday(){cpScrBtn('cpTodaySay','Écouter ce qu\'il faut faire',$('h-auj'),cpTodayText)}
+/* « Moi » lu simplement (CP) : palier, points, badges */
+function cpMoiText(){const nm=$('lvlName').textContent.replace(/^Palier (\d+)\s*·\s*/,'Tu es au palier $1 : '),pt=$('lvlNext').textContent.replace(/^(\d+) \/ (\d+) points$/,(m,a,b)=>`Tu as ${a} point${+a>1?'s':''}. Le palier suivant est à ${b} point${+b>1?'s':''}`).replace(/^(\d+) points$/,(m,a)=>`Tu as ${a} point${+a>1?'s':''}`),
+  B=[...document.querySelectorAll('#badges .badge.on>span')].map(x=>((x.firstChild&&x.firstChild.textContent)||'').trim()).filter(Boolean);
+  return[S.kid?S.kid+', voici ta progression.':'Voici ta progression.',nm+'.',pt+'.',B.length?'Tes badges : '+B.join(', ')+'.':'Pas encore de badge : fais ta mission pour gagner le premier.',cpMoiReward()].filter(Boolean).join(' ')}
+function cpMoi(){cpScrBtn('cpMoiSay','Écouter mon palier, mes points et mes badges',$('h-moi'),cpMoiText)}
+/* récompenses (texte écrit par le parent) : un 🔊 par choix */
+function cpRewards(){if(S.level!=='CP'||!cpFrOk())return;$('contract').querySelectorAll('[data-r]').forEach(c=>{const w=document.createElement('div'),b=document.createElement('button');w.className='cprwrow';c.replaceWith(w);
+  b.type='button';b.className='cprw';b.textContent='🔊';b.dataset.sp=c.textContent;b.setAttribute('aria-label','Écouter : '+c.textContent);w.append(c,b)})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cprw');if(b){cpVoices();cpSpeak([['fr-FR',b.dataset.sp]])}});
+/* tour 13 quater (p19/cpfix3.py) : 2e contre-audit CP */
+/* table émoji → mot (ce que montre l'image), pour les textes lus. [avec article, pluriel (facultatif)] */
+const CP_EMOW={'🐱':['le chat','chats'],'🐶':['le chien','chiens'],'🐰':['le lapin','lapins'],'🐟':['le poisson','poissons'],'🐦':["l'oiseau",'oiseaux'],'🐮':['la vache','vaches'],'🐷':['le cochon','cochons'],
+ '🐴':['le cheval','chevaux'],'🦆':['le canard','canards'],'🦁':['le lion','lions'],'🐘':["l'éléphant",'éléphants'],'🐑':['le mouton','moutons'],'🐤':['le poussin','poussins'],'🐥':['le poussin','poussins'],'🐞':['la coccinelle','coccinelles'],
+ '🐸':['la grenouille'],'🐳':['la baleine'],'🐻':["l'ours"],'🦩':['le flamant rose'],'🕷':["l'araignée"],'🐣':["le poussin qui sort de l'œuf"],
+ '👩':['la maman'],'👨':['le papa'],'👧':['la petite fille'],'👦':['le petit garçon'],'👶':['le bébé'],'👵':['la mamie'],'👴':['le papi'],'🧒':["l'enfant",'enfants'],
+ '👀':['les yeux'],'👂':["l'oreille"],'👃':['le nez'],'👄':['la bouche'],'✋':['la main'],'💪':['le bras'],'🦵':['la jambe'],'🦶':['le pied'],'🦷':['la dent'],'👅':['la langue'],
+ '👋':['la main qui dit coucou'],'🌅':['le soleil du matin'],'🌙':['la lune'],'🙏':['les mains qui disent merci'],'👍':['le pouce levé'],'👎':['le pouce baissé'],
+ '😀':['le visage content'],'😢':['le visage triste'],'😴':['le visage qui dort'],'😋':['le visage qui a faim'],'😨':['le visage qui a peur'],'😠':['le visage en colère'],
+ '🕯':['la bougie','bougies'],'⭐':["l'étoile",'étoiles'],'🎂':["le gâteau d'anniversaire"],
+ '🔴':['le rond rouge'],'🔵':['le rond bleu'],'🟢':['le rond vert'],'🟡':['le rond jaune'],'⚫':['le rond noir'],'⚪':['le rond blanc'],'🟠':['le rond orange'],'🟤':['le rond marron'],'🟣':['le rond violet'],
+ '❤':['le cœur rouge','cœurs rouges'],'💙':['le cœur bleu','cœurs bleus'],'💚':['le cœur vert','cœurs verts'],'💛':['le cœur jaune','cœurs jaunes'],'🖤':['le cœur noir','cœurs noirs'],'🤍':['le cœur blanc','cœurs blancs'],
+ '💗':['le cœur rose','cœurs roses'],'🧡':['le cœur orange','cœurs orange'],'🤎':['le cœur marron','cœurs marron'],'💜':['le cœur violet','cœurs violets'],
+ '🍓':['la fraise','fraises'],'🍅':['la tomate'],'🚒':['le camion de pompiers'],'👖':['le jean'],'🧢':['la casquette'],'🥦':['le brocoli'],'🌲':['le sapin'],'🍌':['la banane','bananes'],'🌻':['le tournesol'],
+ '🎩':['le chapeau'],'🎱':['la boule noire'],'⛄':['le bonhomme de neige'],'🥛':['le verre de lait'],'☁':['le nuage'],'🌸':['la fleur','fleurs'],'🥕':['la carotte'],'🎃':['la citrouille'],'🍊':["l'orange",'oranges'],
+ '🍫':['le chocolat'],'🌰':['la châtaigne'],'🍆':["l'aubergine"],'🍇':['le raisin'],'🍎':['la pomme','pommes'],'🍒':['la cerise','cerises'],'🍐':['la poire','poires'],
+ '🧍':["l'enfant debout"],'🪑':['la chaise'],'🤫':['le doigt sur la bouche'],'👏':['les mains qui applaudissent'],'📖':['le livre ouvert'],'✏':['le crayon'],'✂':['les ciseaux'],'📕':['le livre'],'📏':['la règle'],'🎒':['le cartable'],
+ '🏃':["l'enfant qui court"],'💃':['la danseuse'],'🎤':['le micro'],'🏊':["l'enfant qui nage"],'🎄':['le sapin de Noël'],'🎆':["le feu d'artifice"],'🎁':['le cadeau'],'🎅':['le Père Noël'],'🔔':['la cloche'],
+ '👞':['la chaussure'],'🚪':['la porte'],'🚜':['le tracteur'],'🚌':['le bus'],'🎈':['le ballon','ballons'],'🚗':['la voiture','voitures'],'🍪':['le biscuit','biscuits'],'🧁':['le gâteau','gâteaux'],
+ '🍬':['le bonbon','bonbons'],'🃏':['la carte','cartes'],'🧺':['le panier','paniers'],'🟩':['le carreau','carreaux'],'🟦':['le carreau','carreaux'],'🔺':['le triangle','triangles'],'💶':['le billet','billets'],'🪙':['la pièce','pièces'],
+ '🎲':['le dé','dés'],'⚽':['le ballon','ballons'],'📦':['la boîte','boîtes']};
+/* en maths, les formes et les solides ont leur nom */
+const CP_EMOW_M={'🔵':['le disque','disques'],'🟦':['le carré','carrés'],'🎲':['le cube','cubes'],'⚽':['la boule','boules'],'📦':['le pavé','pavés']};
+function cpEmoWords(t,ex){t=String(t);if(!/\p{Extended_Pictographic}/u.test(t))return t;ex=ex||(typeof set!=='undefined'&&set&&set[cur]&&$('v-cahier').classList.contains('on')?set[cur]:null);
+  const M=ex&&ex.s==='Maths',E=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?|[\u{1F3FB}-\u{1F3FF}])*/gu,key=x=>x.replace(/\uFE0F/g,''),
+    get=k=>(M&&CP_EMOW_M[k])||CP_EMOW[k],nn=a=>a[0].replace(/^(le |la |les |l'|l’)/,''),pl=a=>a[1]||nn(a)+'s';
+  const ms=[...t.matchAll(E)];if(!ms.length)return t;let out='',k=0,i=0;
+  while(i<ms.length){const m=ms[i],kk=key(m[0]);let j=i+1,end=m.index+m[0].length;
+    while(j<ms.length&&key(ms[j][0])===kk&&/^\s*$/.test(t.slice(end,ms[j].index))){end=ms[j].index+ms[j][0].length;j++}
+    const n=j-i,before=t.slice(k,m.index),a=kk==='🔊'?null:get(kk);let w=kk==='🔊'?m[0]:'';   /* 🔊 : laissé à cpFbWords (« le bouton haut-parleur ») */
+    if(a){const num=before.match(/(\d+)\s*$/),after=t.slice(end),sent=(out+before).split(/[.!?]\s/).pop().toLowerCase();
+      if(num&&n===1)w=+num[1]>1?pl(a):nn(a);
+      else if(n>1)w=sent.includes(pl(a).toLowerCase())?'':n+' '+pl(a);
+      else if(/^\s*[A-Za-zÀ-ÿ]/.test(after)||sent.includes(nn(a).toLowerCase()))w='';
+      /* image d'illustration juste après la traduction (« « Hello! » veut dire bonjour 👋 », « : je me lève 🧍 ») : déjà dite */
+      else if(/»/.test(sent)&&/[A-Za-zÀ-ÿ]\s*$/.test(before)&&!/(?:\bpas|entend|\best|voit|vois|touche|montre|choisis|était)\s*$/i.test(before))w='';
+      else w=a[0]}
+    out+=before+(w?(before&&!/\s$/.test(before)?' ':'')+w:'');k=end;i=j}
+  return (out+t.slice(k)).replace(/[ \t]{2,}/g,' ')}
+/* fiches d'anglais : un petit 🔊 après chaque mot ou phrase en gras (la paire français, anglais de sayP) */
+function cpWords(fi){const F=$('fiche');if(!F||S.level!=='CP'||!fi||!Array.isArray(fi.sayP)||!canSay()||!(CPV.fr||CPV.en))return;F.querySelectorAll('.cpw').forEach(b=>b.remove());
+  const B=[...F.querySelectorAll('b')].filter(b=>!b.closest('.cpfs')),used=new Set();
+  for(let i=0;i+1<fi.sayP.length;i+=2){const fr=fi.sayP[i],en=fi.sayP[i+1];if(!en||!/^en/.test(en[0]))continue;const b=B.find(x=>!used.has(x)&&x.textContent.trim()===en[1]);if(!b)continue;used.add(b);
+    const w=document.createElement('button');w.type='button';w.className='cpw';w.textContent='🔊';w.setAttribute('aria-label','Écouter : '+en[1]);w.addEventListener('click',()=>{cpVoices();cpSpeak([fr,en])});b.after(w)}}
+/* bouton suivant toujours au-dessus de la barre d'onglets (petits écrans) */
+function cpNextVis(){const b=$('nextBtn');if(!b||S.level!=='CP')return;const r=b.getBoundingClientRect();if(!r.height)return;const n=document.querySelector('nav.tabs'),nt=n?n.getBoundingClientRect().top:innerHeight,lim=Math.min(innerHeight,nt>0?nt:innerHeight)-8,need=r.bottom-lim;if(need>0)scrollBy({top:need,behavior:'auto'})}
+/* lecture bloquée (aucun son 1,5 s après un 🔊 d'écran) : « Demande à un adulte de te lire … » */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cpscr,.cpfs .cpsay,.cpw,.cprw');if(!b||S.level!=='CP')return;clearTimeout(cpStuck.t2);cpStuck.t2=setTimeout(()=>{let sp=false;try{sp=speechSynthesis.speaking&&!speechSynthesis.paused}catch(e){}
+  if(cpSpeak.started||sp||!b.isConnected)return;const what=b.closest('#fiche')?'la fiche':b.id==='cpTodaySay'?'ce qu\'il faut faire':b.id==='cpMoiSay'?'ta progression':b.closest('#contract')?'ta récompense':'l\'écran';
+  const host=b.closest('.cprwrow')||(b.classList.contains('cpw')?b.closest('li,div.ex')||b:b);const nx=host.nextElementSibling;if(nx&&nx.classList.contains('cpstuck2'))return;
+  const n=document.createElement('p');n.className='cpnov cpstuck2';n.setAttribute('role','status');n.textContent='Demande à un adulte de te lire '+what+'.';host.after(n)},1500)},true);
+/* récompense choisie ou demandée : 🔊 */
+function cpClaimSay(){const m=$('claimMsg');if(S.level!=='CP'||!cpFrOk()||!m||$('cpClaimSay'))return;const b=document.createElement('button');b.type='button';b.className='cpscr';b.id='cpClaimSay';b.textContent='🔊 Écouter';b.setAttribute('aria-label','Écouter ma récompense');
+  b.addEventListener('click',()=>{const d=m.cloneNode(true);d.querySelectorAll('button').forEach(x=>x.remove());d.querySelectorAll('*').forEach(x=>x.append(' '));let t=d.textContent.replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').trim();
+    const y=$('sendClaim'),c=$('changePick');if(y&&c)t+=' Touche le bouton : '+y.textContent.trim()+'. Ou touche : '+c.textContent.trim()+'.';cpVoices();cpSpeak([['fr-FR',t]])});
+  const r=m.querySelector('.row');if(r)r.before(b);else m.appendChild(b)}
 function renderEx(){const ex=set[cur];$('exTag').textContent=ex.s+' · '+ex.skill;$('exCount').textContent=`Exercice ${cur+1} sur ${set.length}`;
-  {const qq=S.level==='CP'&&Array.isArray(ex.choix)&&ex.q0?ex.q0:ex.q;$('exQ').textContent=canSay()?qq:noVoiceQ(qq)}exExtras(ex);$('exHelp').textContent=ex.help;cpRender(ex);$('exCount').textContent=bonusMode?(set[0].s==='Défi'?'Défi bonus':set._ctl?`Pour ton contrôle · ${cur+1} sur ${set.length}`:`Entraînement ${set[0].s==='Anglais'?'d\'anglais':set[0].s==='IA pour les jeunes'?'sur l\'IA':''} · ${cur+1} sur ${set.length}`):(S.doneToday[today()]||{}).cahier?`Entraînement libre · ${cur+1} sur ${set.length}`:`Exercice ${cur+1} sur ${set.length}`;strokes=[];redraw();tries=0;hintsUsed=0;lastHints=[];autoHint=0;$('typed').value='';
-  $('fb').className='feedback';$('fb').innerHTML='';done=false;$('typedBox').hidden=false;$('checkBtn').hidden=false;$('typed').disabled=false;$('typedBtn').disabled=false;renderHints();saveRun();delete $('exQ').dataset.open;if(typeof fitPad==='function')requestAnimationFrame(fitPad);cpAuto();requestAnimationFrame(cpAuto)}
-function hintAt(ex,i){return lastHints[i]?'Indice de l\'IA : '+lastHints[i]:(ex.h&&ex.h[i])||ex.help}
+  cpQ(ex);exExtras(ex);$('exHelp').textContent=ex.help;cpRender(ex);$('exCount').textContent=bonusMode?(set[0].s==='Défi'?'Défi bonus':set._ctl?`Pour ton contrôle · ${cur+1} sur ${set.length}`:`Entraînement ${set[0].s==='Anglais'?'d\'anglais':set[0].s==='IA pour les jeunes'?'sur l\'IA':''} · ${cur+1} sur ${set.length}`):(S.doneToday[today()]||{}).cahier?`Entraînement libre · ${cur+1} sur ${set.length}`:`Exercice ${cur+1} sur ${set.length}`;strokes=[];redraw();tries=0;hintsUsed=0;lastHints=[];autoHint=0;delete ex.cpNo;delete ex.cpH0;$('typed').value='';
+  $('fb').className='feedback';$('fb').innerHTML='';done=false;$('typedBox').hidden=false;$('checkBtn').hidden=false;$('typed').disabled=false;$('typedBtn').disabled=false;renderHints();saveRun();delete $('exQ').dataset.open;if(typeof fitPad==='function')requestAnimationFrame(fitPad);requestAnimationFrame(cpAuto);requestAnimationFrame(()=>cpFit(true))}
+function hintAt(ex,i){if(!lastHints[i]&&i===0&&ex&&Array.isArray(ex.hno)&&ex.h)return cpH0(ex);return lastHints[i]?'Indice de l\'IA : '+lastHints[i]:(ex.h&&ex.h[i])||ex.help}
 function renderFicheLink(){const r=exFiche(set&&set[cur]),f=$('fb'),show=!!r&&(hintsUsed>0||tries>0)&&f.classList.contains('show')&&!f.classList.contains('ok')&&!!f.textContent.trim();$('ficheLinkP').hidden=!show;if(show)$('ficheLinkT').textContent='Revoir la fiche : '+r.t}
 function renderHints(){const ex=set[cur];[...$('hintDots').children].forEach((d,i)=>d.classList.toggle('on',i<hintsUsed));$('hintText').innerHTML=hintsUsed?'<ol>'+[...Array(Math.min(hintsUsed,2))].map((_,i)=>'<li>'+esc(hintAt(ex,i))+'</li>').join('')+'</ol>':'Aucun pour l\'instant.';const hb=$('hintBtn');hb.hidden=hintsUsed>=2||done;renderFicheLink();if(S.run&&!bonusMode){S.run.tries=tries;S.run.hints=hintsUsed;save()}}
-function fb(cls,html){const f=$('fb');f.className='feedback show '+cls;f.innerHTML=html;typo(f);renderFicheLink();const cp=S.level==='CP'&&$('v-cahier').classList.contains('on');if(cp)cpFbSpeak(f);requestAnimationFrame(()=>cp&&cls!=='ok'?cpFbScroll(f):f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}
+function fb(cls,html){const f=$('fb');f.className='feedback show '+cls;f.innerHTML=html;typo(f);renderFicheLink();const cp=S.level==='CP'&&$('v-cahier').classList.contains('on');if(cp)cpFbSpeak(f);document.body.classList.toggle('cp-ko',cp&&cls==='ko');requestAnimationFrame(()=>{cp&&cls!=='ok'?cpFbScroll(f):f.scrollIntoView({block:'nearest',behavior:cp||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(cp){cpNextVis();cpFit(false)}})}
 function confetti(N=40){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';const cols=[getComputedStyle(document.documentElement).getPropertyValue('--heroFill'),'#ffd84d','#6fd8a2','#8ea6ff','#ff9b73'];const fbR=$('fb').getBoundingClientRect(),top0=Math.max(10,Math.min(85,fbR.top/innerHeight*100));for(let i=0;i<N;i++){const p=document.createElement('i');p.style.left=(30+Math.random()*40)+'%';p.style.setProperty('--t',top0+'%');p.style.background=cols[i%cols.length];p.style.setProperty('--x',(Math.random()*360-180)+'px');p.style.setProperty('--y',(Math.random()*-320-60)+'px');p.style.setProperty('--r',(Math.random()*540-270)+'deg');c.append(p)}document.body.append(c);setTimeout(()=>c.remove(),1500)}
 async function readCopy(ex){
   if(!S.aiConsent||!((sample&&canImg)||S.aiToken))return{demo:true};
@@ -10469,16 +10774,17 @@ function judge(ex,read,typed){
     confetti(valid&&last?90:40);$('nextBtn').addEventListener('click',next);requestAnimationFrame(()=>$('nextBtn').focus({preventScroll:true}));return}
   const lu=lastU(String(read).toLowerCase()),bv=SVU(ex,read),du=durUnits(ex,read);const unitWarn=du&&!du.okU&&du.okN?`Bonne valeur, mais attention à l'unité : la réponse s'écrit en ${du.want}. `:bv?`Bonne valeur, mais réponds en ${bv}. `:!lu||!ex.unit||lu===ex.unit?'':ex.unit==='cm'&&lu==='cm²'?'Attention à l\'unité : un périmètre se mesure en cm, pas en cm². ':ex.unit==='cm²'&&lu==='cm'?'Attention à l\'unité : une aire se mesure en cm², pas en cm. ':`Attention à l'unité : la réponse s'écrit en ${ex.unit}. `;
   let hint,valid=false;
-  if(tries>=3){hintsUsed=3;valid=finish();const how=ex.type==='word'||/Nombres entiers|Symétrie/.test(ex.skill)?'Pourquoi :':'Voici le calcul :';const so=String(ex.sol||ex.show);hint=`La réponse était ${String(ex.show).replace(/\.$/,'')}. ${how} ${/^[A-ZÀ-Ý][a-zà-ÿ]/.test(so)&&!/^(I|Tom|She|He|It|We|You|They|My)\b/.test(so)?so[0].toLowerCase()+so.slice(1):so} Compare avec ta réponse pour voir où ça a coincé.`}
-  else if(hintsUsed<2){hint=unitWarn+hintAt(ex,hintsUsed);hintsUsed++;autoHint=1}
-  else hint=unitWarn+'Relis tes deux indices, puis réessaie.';
+  if(tries>=3&&S.level==='CP'){hintsUsed=3;valid=finish();hint=cpAnswer(ex)}   /* tour 13 ter : une phrase simple en CP */
+  else if(tries>=3){hintsUsed=3;valid=finish();const how=ex.type==='word'||/Nombres entiers|Symétrie/.test(ex.skill)?'Pourquoi :':'Voici le calcul :';const so=String(ex.sol||ex.show);hint=`La réponse était ${String(ex.show).replace(/\.$/,'')}. ${how} ${/^[A-ZÀ-Ý][a-zà-ÿ]/.test(so)&&!/^(I|Tom|She|He|It|We|You|They|My)\b/.test(so)?so[0].toLowerCase()+so.slice(1):so} Compare avec ta réponse pour voir où ça a coincé.`}
+  else if(hintsUsed<2){hint=unitWarn+(S.level==='CP'?'Indice '+(hintsUsed+1)+' : ':'')+hintAt(ex,hintsUsed);hintsUsed++;autoHint=1}
+  else hint=unitWarn+(S.level==='CP'?cpHints(ex):'Relis tes deux indices, puis réessaie.');
   renderHints();
   if(tries<3&&ex.type==='fracIrr'){const m=String(read).match(/(\d+)\s*\/\s*(\d+)/g);if(m){const f=m[m.length-1].split('/').map(Number);if(f[1]&&f[0]*ex.ans[1]===f[1]*ex.ans[0])hint='Ta fraction est bien égale, mais on peut encore la simplifier. '+hint}}
   fb('ko',`${typed?echo:`<div class="muted" style="font-size:14px">${esc(ex.q)}</div><div><span class="muted">J'ai lu :</span> <span class="read">${esc(read)}</span> <button class="btn alt" type="button" id="misread" style="min-height:36px;padding:6px 12px;font-size:14px">Ce n'est pas ce que j'ai écrit</button></div>`}<b>${tries>=3?'On regarde ensemble.':'Pas encore.'}</b><div>${esc(hint)}</div>${tries>=3&&last?doneCard(valid):''}${tries>=3?`<div class="row"><button class="btn" type="button" id="nextBtn">${bonusMode?(ex.s==='Défi'?'Retour à ma journée':'Continuer'):!last?'Exercice suivant':valid||freeRun?'Voir ma journée':'3 nouveaux exercices'}</button>${!bonusMode&&GEN.some(g=>g().skill===ex.skill)?'<button class="btn alt" type="button" id="againBtn">Un exercice du même type</button>':''}</div>`:''}`);
-  $('nextBtn')?.addEventListener('click',next);$('againBtn')?.addEventListener('click',()=>{const l=GEN.filter(g=>g().skill===ex.skill);bonusMode=true;set=[PICK(l)()];cur=0;renderEx();$('exCount').textContent='Pour vérifier · même type';scrollTo({top:0,behavior:'smooth'})});$('misread')?.addEventListener('click',()=>{tries--;if(autoHint){hintsUsed=Math.max(0,hintsUsed-1);autoHint=0;renderHints()}$('typed').closest('details').open=true;$('typed').focus()});}
-function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMode&&set[0].s!=='Défi'){if(cur<set.length-1){cur++;renderEx();scrollTo({top:0,behavior:'smooth'});return}const wasPr=practice;practice=false;bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(S.run.doneIdx===cur){if(cur<2){cur++;S.run.cur=cur}else{set=newSet();cur=0;S.run={d,set,cur:0,ok:0}}}renderEx();if(wasPr||(S.doneToday[d]||{}).cahier&&cur===0&&S.run.ok===0)location.hash='#aujourdhui';else scrollTo({top:0,behavior:'smooth'});return}if(bonusMode){S.doneToday[d]={...(S.doneToday[d]||{}),bonus:true};save();bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx();location.hash='#aujourdhui';return}
-  if(cur<set.length-1){cur++;renderEx();scrollTo({top:0,behavior:'smooth'});$('exQ').focus({preventScroll:true});return}
-  const valid=(S.doneToday[d]||{}).cahier;set=newSet();cur=0;S.run={d,set,cur:0,ok:0};renderEx();if(valid)location.hash='#aujourdhui';else{scrollTo({top:0,behavior:'smooth'});$('exQ').focus({preventScroll:true})}}
+  $('nextBtn')?.addEventListener('click',next);$('againBtn')?.addEventListener('click',()=>{const l=GEN.filter(g=>g().skill===ex.skill);bonusMode=true;set=[PICK(l)()];cur=0;renderEx();$('exCount').textContent='Pour vérifier · même type';cpTop()});$('misread')?.addEventListener('click',()=>{tries--;if(autoHint){hintsUsed=Math.max(0,hintsUsed-1);autoHint=0;renderHints()}$('typed').closest('details').open=true;$('typed').focus()});}
+function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMode&&set[0].s!=='Défi'){if(cur<set.length-1){cur++;renderEx();cpTop();return}const wasPr=practice;practice=false;bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(S.run.doneIdx===cur){if(cur<2){cur++;S.run.cur=cur}else{set=newSet();cur=0;S.run={d,set,cur:0,ok:0}}}renderEx();if(wasPr||(S.doneToday[d]||{}).cahier&&cur===0&&S.run.ok===0)location.hash='#aujourdhui';else cpTop();return}if(bonusMode){S.doneToday[d]={...(S.doneToday[d]||{}),bonus:true};save();bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx();location.hash='#aujourdhui';return}
+  if(cur<set.length-1){cur++;renderEx();cpTop();$('exQ').focus({preventScroll:true});return}
+  const valid=(S.doneToday[d]||{}).cahier;set=newSet();cur=0;S.run={d,set,cur:0,ok:0};renderEx();if(valid)location.hash='#aujourdhui';else{cpTop();$('exQ').focus({preventScroll:true})}}
 $('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('checkBtn');b.disabled=true;fb('wait','Je lis ta copie…');
   const r=await readCopy(ex);b.disabled=false;if(r.err){fb('wait',esc(r.err));const d=$('typed').closest('details');if(d)d.open=true;return}
   if(r.demo){const d=$('typed').closest('details');d.open=true;if($('fb').classList.contains('ko')){requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true});$('typed').select()});return}fb('wait',r.lost?`<b>Qu'as-tu écrit ?</b><span>${esc(ex.q)}</span><span>Tape ta réponse dans la case juste au-dessus, puis touche Valider.</span>`:`<b>Démo : qu'as-tu écrit ?</b><span>${esc(ex.q)}</span><span>Tape ta réponse dans la case juste au-dessus, puis touche Valider. Dans l'app, Plume la lira pour toi.</span>`);requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true})});return}
@@ -10489,7 +10795,7 @@ $('typedBtn').addEventListener('click',()=>{const v=$('typed').value.trim();if(!
 $('typed').addEventListener('focus',()=>setTimeout(()=>{const b=$('typedBtn').getBoundingClientRect(),n=document.querySelector('nav.tabs').getBoundingClientRect(),lim=Math.min(innerHeight,n.top>0?n.top:innerHeight)-8;if(b.bottom>lim)scrollBy({top:b.bottom-lim+8,behavior:'auto'})},60));
 $('typed').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();$('typedBtn').click()}});
 $('ficheLink').addEventListener('click',e=>{const ex=set[cur],r=exFiche(ex);if(!r){e.preventDefault();return}subj=r.k;ficheSel=r.f;ficheAt=null;fromEx={set,cur};ficheFocus=true;S.fromEx={nk:r.f.nk,k:r.k,lv:S.level,d:today(),q:ex.q,cur,run:!bonusMode&&!!S.run&&set===S.run.set};save();if(location.hash==='#cours'){e.preventDefault();renderCours()}});
-$('hintBtn').addEventListener('click',()=>{const ex=set[cur];if(hintsUsed<2)hintsUsed++;renderHints();fb('wait',`<b>Indice ${hintsUsed}</b><span>${esc(hintAt(ex,hintsUsed-1))}</span>${hintsUsed>=2?'<span class="muted">C\'était ton dernier indice : essaie, tu y es presque.</span>':''}`)});
+$('hintBtn').addEventListener('click',()=>{const ex=set[cur];if(hintsUsed<2)hintsUsed++;renderHints();fb('wait',`<b>Indice ${hintsUsed}${S.level==='CP'?' :':''}</b><span>${esc(hintAt(ex,hintsUsed-1))}</span>${hintsUsed>=2?'<span class="muted">C\'était ton dernier indice : essaie, tu y es presque.</span>':''}`)});
 
 /* ---------- Parent ---------- */
 const gate=$('gate');
@@ -10578,7 +10884,7 @@ const BICONS={first:'<path d="M5 21V4l12 5-12 5"/>',streak:'<path d="M12 3s5 5 5
 function badgeList(){
   return [['Première mission',S.days.length>=1,'first','Valide ta première mission'],['3 semaines tenues',weekStreak()>=3,'streak','Tiens ton contrat 3 semaines de suite'],['Sans indice',S.tot.nohint>=5,'nohint','5 exercices justes sans indice'],['Persévérance',S.tot.persev>=3,'persev','3 exercices réussis après une erreur'],['Exploration IA',S.tot.ia,'ia','Réussis une question d\'IA'],[S.level!=='6e'?'Premiers mots d\'anglais':'Anglais : be',S.tot.en,'en',S.level!=='6e'?'Réussis un exercice d\'anglais':'Réussis un exercice sur be'],['Révise en famille',S.tot.fam,'family','Réussis un exercice avec un proche'],['Notion maîtrisée',S.mastered.length>=1,'master','3 fois juste du premier coup sur une notion']];}
 function checkBadges(){const nw=[];badgeList().forEach(b=>{if(b[1]&&!S.badges.includes(b[0])){S.badges.push(b[0]);nw.push(b[0])}});return nw}
-function renderMoi(){
+function renderMoi(){cpMoi();
   const ok={length:S.tot.ok},first=S.tot.first,persev=S.tot.persev;
   const pts=ok.length*2+first+S.days.length*3+(S.tot.free||0);
   let li=0;LEVELS.forEach((l,i)=>{if(pts>=l[0])li=i});const nx=LEVELS[li+1];
@@ -10630,7 +10936,7 @@ function renderContract(){
   else if(t>=0&&pick===null&&!(S.rewards[t]||[]).length)h+=`<p style="margin-top:12px;font-weight:700">Bravo, ta semaine est réussie !</p><p class="note" id="rwNone">Tes parents n'ont pas encore composé le menu de récompenses : demande-leur de le remplir dans l'espace Parent.</p>`;
   else if(t>=0&&pick===null)h+=`<p style="margin-top:12px;font-weight:700">Bravo ! Tu as gagné ${TIERLBL[t]}${t?' ('+runWeeks()+' semaines de suite)':''}${late?' la semaine dernière. À choisir '+(dow===6?'aujourd\'hui, dernier jour':'d\'ici dimanche soir'):''}. Choisis-la :</p><div class="grid" style="gap:8px;margin-top:8px">${S.rewards[t].map((r,i)=>`<button type="button" class="chip" data-r="${i}" style="text-align:left">${esc(r)}</button>`).join('')}</div>`;
   else h+=`<p class="note">Une petite récompense après 1 semaine réussie, une moyenne après 2 semaines de suite, une grande après 4.</p>`;
-  $('contract').innerHTML=h;
+  $('contract').innerHTML=h;cpRewards();cpClaimSay();cpRwBtn();
 }
 let pick=null;
 const focusClaim=()=>requestAnimationFrame(()=>($('claimMsg')||$('contract')).focus());
@@ -10639,7 +10945,7 @@ $('contract').addEventListener('click',e=>{const t=earnedTier();if(t<0||!(S.rewa
   if(e.target.closest('#changePick')){pick=null;renderContract();$('contract').focus();return}
   if(e.target.closest('#unclaim')){const i=S.claims.findIndex(c=>c.week===weekKey()&&c.status!=='accordée');if(i>=0)S.claims.splice(i,1);save();renderContract();tabDot();$('contract').focus();return}
   const b=e.target.closest('[data-r]');if(!b)return;pick=+b.dataset.r;renderContract();focusClaim()});
-$('claimJump').addEventListener('click',()=>{$('contract').scrollIntoView({block:'start',behavior:'smooth'});$('contract').focus({preventScroll:true})});
+$('claimJump').addEventListener('click',()=>{$('contract').scrollIntoView({block:'start',behavior:'smooth'});$('contract').focus({preventScroll:true});cpRwAuto()});
 document.addEventListener('click',e=>{if(e.target.closest('#toContract,#heroReward'))goContract=true});
 document.addEventListener('click',e=>{if(!e.target.closest('#goalCfg a'))return;e.preventDefault();location.hash='#parent';setTimeout(()=>{if($('parentOpen').hidden)$('openGate').click()},60)});
 function renderRewards(){S.rewards.forEach((l,i)=>$('rw'+i).value=l.join('\n'));
@@ -10664,7 +10970,7 @@ function renderCtl(){ctlTick();ctlAnsTick(ctlOf());const box=$('ctlBox'),add=$('
     h=`<p class="ctlh"><b>Contrôle ${ctlSN(x.c.s)} ${ctlWhen(x.c.d)} : ${chs}.</b>${x.n>1?(far?' Dans '+x.n+' jours.':' Plus que '+x.n+' jours.'):''}</p>`;
     if(x.paused)h+=`<p>Tes révisions pour ce contrôle sont en pause : ${esc(x.c.s)} n'est plus dans tes matières. Parles-en à tes parents.</p>`;
     else{const has=ctlGroups(x).length>0,on=ctlRunOn(x);
-      if(x.n===1){const st=ctlStats(x.c,S.level),nf=(x.c.fl||[]).length;h+=`<p>Demain, lis bien chaque consigne. ${st.n||nf?`Tu as révisé : ${st.n} exercice${st.n>1?'s':''}, ${nf} fiche${nf>1?'s':''}.`:on&&has?'Ta mission du jour révise ton contrôle.':''} ${ctlAfter17()?(d.cahier?'Bonne nuit !':'Avant de dormir, fais ta mission du jour : une courte révision, et tu seras prêt pour demain.'):'À demain !'}</p>`}
+      if(x.n===1){const st=ctlStats(x.c,S.level),nf=(x.c.fl||[]).length;h+=`<p>${S.level==='CP'?'Demain, écoute bien la maîtresse ou le maître.':'Demain, lis bien chaque consigne.'} ${st.n||nf?`Tu as révisé : ${st.n} exercice${st.n>1?'s':''}, ${nf} fiche${nf>1?'s':''}.`:on&&has?'Ta mission du jour révise ton contrôle.':''} ${ctlAfter17()?(d.cahier?'Bonne nuit !':'Avant de dormir, fais ta mission du jour : une courte révision, et tu seras prêt pour demain.'):'À demain !'}</p>`}
       else if(!has)h+=`<p>Pas encore d'exercices sur ces chapitres : ta fiche du jour en parle.</p>`;
       else if(!on)h+=`<p>Ta mission d'aujourd'hui était déjà commencée : dès ta prochaine mission, tes exercices réviseront ton contrôle. Tu peux déjà t'entraîner :</p>`;
       else if(x.n>14)h+=`<p>Tes révisions commenceront 14 jours avant : 1 exercice sur 3, puis 3 sur 3 les 3 derniers jours.</p>`;
@@ -10673,8 +10979,8 @@ function renderCtl(){ctlTick();ctlAnsTick(ctlOf());const box=$('ctlBox'),add=$('
       if(has&&(d.cahier||!on)){more=!!d.cahier;h+=`<button class="btn ${d.cahier?'ctlgo':'alt'}" type="button" id="ctlMore">Encore 3 exercices pour mon contrôle</button>`}
       if(has&&on&&x.n<=14&&$('goalLine'))$('goalLine').textContent=$('goalLine').textContent.replace(/ Aujourd'hui : .*$/,far?' Aujourd\'hui : 1 exercice pour ton contrôle et 2 pour ton objectif.':' Aujourd\'hui, ta mission révise ton contrôle.')}
     h+=ctlKidTools(x.c)}
-  else if(x&&x.n===0)h=`<p class="ctlh"><b>C'est le jour du contrôle : bon courage !</b></p><p>${esc(x.c.s)} : ${esc(ctlChTxt(x))}. Respire et lis bien chaque consigne. Ta mission d'aujourd'hui est une mission normale.</p>`+(x.c.by==='kid'?`<p class="note" style="color:inherit;opacity:.9">Tu t'es trompé de date ?</p>`+ctlKidTools(x.c):'');
-  else if(x&&x.n<0)h=`<p class="ctlh" id="ctlQ"><b>Comment s'est passé ton contrôle ${ctlSN(x.c.s)} ?</b></p><p>${esc(ctlChTxt(x))}</p><div class="row" role="group" aria-labelledby="ctlQ">${[['bien','Bien'],['moyen','Moyen'],['difficile','Difficile']].map(r=>`<button class="btn alt" type="button" data-ctlr="${r[0]}">${r[1]}</button>`).join('')}</div>`;
+  else if(x&&x.n===0)h=`<p class="ctlh"><b>C'est le jour du contrôle : bon courage !</b></p><p>${esc(x.c.s)} : ${esc(ctlChTxt(x))}. ${S.level==='CP'?'Respire et écoute bien la maîtresse ou le maître.':'Respire et lis bien chaque consigne.'} Ta mission d'aujourd'hui est une mission normale.</p>`+(x.c.by==='kid'?`<p class="note" style="color:inherit;opacity:.9">Tu t'es trompé de date ?</p>`+ctlKidTools(x.c):'');
+  else if(x&&x.n<0)h=`<p class="ctlh" id="ctlQ"><b>Comment s'est passé ton contrôle ${ctlSN(x.c.s)} ?</b></p><p>${esc(ctlChTxt(x))}</p><div class="row" role="group" aria-labelledby="ctlQ">${(S.level==='CP'?[['bien','🙂 Bien'],['moyen','😐 Moyen'],['difficile','😟 Difficile']]:[['bien','Bien'],['moyen','Moyen'],['difficile','Difficile']]).map(r=>`<button class="btn alt" type="button" data-ctlr="${r[0]}">${r[1]}</button>`).join('')}</div>`;
   if(ctlMsg&&ctlMsg.lv===S.level){const m=ctlMsg;h+=`<p id="ctlMsgP" tabindex="-1">${m.t}</p>`+(m.ask?`<div class="row"><button class="btn ctlgo" type="button" data-ctlb="1">Oui, on revoit ça</button><button class="btn alt" type="button" data-ctlb="0">Non merci</button></div>`:'')+(m.undo?`<div class="row"><button class="btn alt" type="button" data-ctlu="1">Annuler</button></div>`:'')}
   box.innerHTML=h;box.hidden=!h;add.hidden=!!x;ctlTypo(box);
   /* un contrôle proche, mission faite : « Encore 3 exercices » reste le bouton principal */
@@ -10691,9 +10997,9 @@ function ctlKidTools(c){ctlAnsTick(c);if(!ctlLocked(c))return `<div class="row">
 let ctlAskOpen=false;
 function ctlRate(r){const c=ctlOf();if(!c)return;const x=ctlX(c);S.ctlHist=[{lv:S.level,s:c.s,ch:x?x.ch:c.ch,d:c.d,r,at:today(),...ctlStats(c,S.level)},...(S.ctlHist||[])].slice(0,30);delete S.ctl[S.level];S.ctlFd=null;
   ctlMsg={lv:S.level,t:r==='bien'?'Bravo : tes révisions ont payé. C\'est noté !':r==='moyen'?'Merci de l\'avoir dit. Tu as fait de ton mieux, et chaque révision compte.':'Un contrôle difficile, ça arrive à tout le monde : ce n\'est pas grave. Veux-tu revoir ces chapitres dans tes 2 prochaines missions ?',ask:r==='difficile',b:{s:c.s,ch:x?x.ch:c.ch,nk:Array.isArray(c.nk)?c.nk:[]}};
-  save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus())}
+  save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus());cpCtlSay()}
 function ctlBoostAns(yes){const m=ctlMsg;if(!m)return;if(yes){S.ctlBoost[S.level]={...m.b,days:[],from:today()};S.fday=null;S.ctlFd=null;ctlRefreshRun()}
-  ctlMsg={lv:S.level,t:yes?'D\'accord : tes 2 prochaines missions reprennent ces chapitres, en douceur. Tu vas y arriver !':'D\'accord. Les fiches restent dans Cours si tu veux les relire.'};save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus())}
+  ctlMsg={lv:S.level,t:yes?'D\'accord : tes 2 prochaines missions reprennent ces chapitres, en douceur. Tu vas y arriver !':'D\'accord. Les fiches restent dans Cours si tu veux les relire.'};save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus());cpCtlSay()}
 function ctlRefreshRun(){if(!bonusMode&&!(S.doneToday[today()]||{}).cahier&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}}
 function ctlMore(){const x=ctlLive();if(!x)return;const pk=ctlPick(x,3);if(!pk)return;practice=true;bonusMode=true;set=pk;set._ctl=1;cur=0;renderEx();location.hash='#cahier'}
 /* suppression : message avec « Annuler » ; la même matière remise dans les 24 h reprend le suivi */
