@@ -14,7 +14,7 @@
 --ok:light-dark(#1d7a4c,#6fd8a2);--okBg:light-dark(#e2f4ea,#16342a);--line:light-dark(#dcd6c8,#2d3448);--seyes:light-dark(#c9c3ee,#3a3f66);--margin:light-dark(#f2a39c,#7a3a35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}
 h1{font-size:clamp(26px,4vw,36px);font-weight:800}
 h2{font-size:22px;font-weight:700}
@@ -60,6 +60,7 @@ html[data-pal=tournesol] .btn.cta{color:light-dark(#fff,#1b1b1b)}
 .muted{color:var(--soft);font-size:14px}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--blueBg);color:var(--blue);white-space:nowrap;align-self:flex-start}
 .tag.warn{background:light-dark(#fff1e6,#3a2a1c);color:light-dark(#9a3b0c,#ffb48a)}.tag.good{background:var(--okBg);color:var(--ok)}
+#fiche .tag{white-space:normal;max-width:100%} /* p22/fixes22.py */
 .subjects{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:40px}
 .chip.soon{border-style:dashed;color:var(--soft);background:transparent}
 .subjects>*{flex:none;white-space:nowrap}
@@ -103,7 +104,7 @@ fieldset{border:0;padding:0;margin:0}
 .week div.d::after{content:" ✓"}.week div.t{outline:2px solid var(--blue);outline-offset:-2px}
 .log{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .log li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
-.gate{position:fixed;inset:0;background:rgb(10 14 30/.7);display:none;place-items:center;z-index:9;padding:16px}
+.gate{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgb(10 14 30/.7);display:none;place-items:center;z-index:9;padding:16px}
 .err{color:var(--red);font-weight:500}
 .gate.show{display:grid}
 .gate .card{max-width:460px;width:100%}
@@ -154,7 +155,7 @@ body.drawing nav.tabs{transform:translateY(110%)}nav.tabs{transition:transform .
 nav.tabs a{position:relative}nav.tabs .dot{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
 .hero{isolation:isolate}.hero .feather{position:absolute;right:-24px;top:-24px;bottom:auto;width:160px;height:160px;opacity:.1;color:var(--heroInk);z-index:-1;pointer-events:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--soft)}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.confetti i{position:absolute;top:var(--t,40%);width:10px;height:16px;border-radius:2px;animation:conf 1400ms cubic-bezier(.2,.7,.3,1) forwards}
+.confetti{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;z-index:20;overflow:hidden}.confetti i{position:absolute;top:var(--t,40%);width:10px;height:16px;border-radius:2px;animation:conf 1400ms cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}nav.tabs{transition:none}}
 .streak.zero svg{color:var(--soft)}.streak.zero{border-style:dashed;font-weight:500;color:var(--soft)}
@@ -806,6 +807,21 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
 </div>
 
 <script>
+/* p22/fixes22.py : Safari < 16.4 (iOS 12 à 16.3) refuse (?<=…) et (?<!…). Les expressions du script sont écrites en new RegExp("…")
+   pour que l'analyse passe ; ici, sur ces seuls moteurs, un motif refusé est recompilé sans ses regards en arrière (approximation). */
+(function(){var N=window.RegExp,ok=true;try{new N('(?<=a)b');new N('(?<!a)b')}catch(e){ok=false}window.__plumeLB=ok;if(ok)return;
+  function close(p,i){var d=0,k=i,c;for(;k<p.length;k++){c=p[k];if(c==='\\'){k++;continue}
+      if(c==='['){for(k++;k<p.length&&p[k]!==']';k++)if(p[k]==='\\')k++;continue}
+      if(c==='(')d++;else if(c===')'){d--;if(!d)return k}}return -1}
+  function strip(p){var o='',i=0,c,j,x,neg;while(i<p.length){c=p[i];
+      if(c==='\\'){o+=p.substr(i,2);i+=2;continue}
+      if(c==='['){j=i+1;while(j<p.length&&p[j]!==']'){if(p[j]==='\\')j++;j++}o+=p.slice(i,j+1);i=j+1;continue}
+      if(p.substr(i,4)==='(?<='||p.substr(i,4)==='(?<!'){j=close(p,i);if(j<0){o+=c;i++;continue}neg=p[i+3]==='!';x=strip(p.slice(i+4,j));
+        if(!neg)o+='(?:'+x+')';else if(/^\[(?:[^\]\\]|\\.)*\]$/.test(x))o+='(?:^|'+(x[1]==='^'?'['+x.slice(2):'[^'+x.slice(1))+')';
+        i=j+1;continue}
+      o+=c;i++}return o}
+  var W=function RegExp(a,f){try{return f===undefined?new N(a):new N(a,f)}catch(e){if(typeof a==='string'&&/\(\?<[=!]/.test(a))return f===undefined?new N(strip(a)):new N(strip(a),f);throw e}};
+  W.prototype=N.prototype;try{Object.setPrototypeOf(W,N)}catch(e){}W.__strip=strip;window.RegExp=W})();
 /* vieux iPad (iOS 12) : String.prototype.matchAll (Safari 13) et \\p{Extended_Pictographic} peuvent manquer */
 if(!String.prototype.matchAll)String.prototype.matchAll=function(re){const r=new RegExp(re.source,re.flags.indexOf('g')<0?re.flags+'g':re.flags),t=String(this),o=[];let m;while((m=r.exec(t))!==null){o.push(m);if(m[0]==='')r.lastIndex++}return o[Symbol.iterator]()};
 function plRx(src,fl){try{return new RegExp(src,fl)}catch(e){return new RegExp(src.replace(/\\p\{Extended_Pictographic\}/g,'(?:[\\u00A9\\u00AE\\u203C\\u2049\\u2122\\u2139\\u2194-\\u21AA\\u231A-\\u23FF\\u24C2\\u25AA-\\u27BF\\u2934\\u2935\\u2B05-\\u2B55\\u3030\\u303D\\u3297\\u3299]|[\\u{1F000}-\\u{1FAFF}])'),fl)}}
@@ -14776,7 +14792,7 @@ const CM2_FR_GNL=(g,n)=>(g==='f'?'féminin':'masculin')+' '+(n?'pluriel':'singul
 const CM2_FR_DET=['le','la','les','l\'','un','une','des','du','au','aux','ses','son','sa','mes','mon','ma','ta','ton','tes','leur','leurs','ce','cet','cette','ces','notre','nos','qu\'','que'];
 const CM2_FR_NOMS=['Léa','Lou','Tom','Lina','Paul','Zoé','Malo','Léo','Inès','Sami'];
 /* mots d'une phrase utilisables comme distracteurs (ni déterminants, ni mots exclus) */
-const CM2_FR_MOTS=(s,ex)=>[...new Set(s.split(/[\s,.;:?!«»]+|(?<=')/).map(w=>w.trim()).filter(w=>w.length>2&&!CM2_FR_DET.includes(w.toLowerCase())&&!ex.some(e=>CM2_FR_na(e)===CM2_FR_na(w)||CM2_FR_na(e).split(' ').includes(CM2_FR_na(w)))).map(w=>CM2_FR_NOMS.includes(w)?w:w.toLowerCase()))];
+const CM2_FR_MOTS=(s,ex)=>[...new Set(s.split(new RegExp("[\\s,.;:?!\u00ab\u00bb]+|(?<=')")).map(w=>w.trim()).filter(w=>w.length>2&&!CM2_FR_DET.includes(w.toLowerCase())&&!ex.some(e=>CM2_FR_na(e)===CM2_FR_na(w)||CM2_FR_na(e).split(' ').includes(CM2_FR_na(w)))).map(w=>CM2_FR_NOMS.includes(w)?w:w.toLowerCase()))];
 /* sujet inversé : [début de phrase, groupe-leurre, [[sujet, personne]…], verbes, temps] */
 const CM2_FR_INVS=[
 ['Dans la prairie','la prairie',[['les chevaux',5],['un poulain',2],['des moutons',5],['une vieille jument',2]],['brouter','jouer','sauter'],['pres','imp','fut']],
@@ -22721,7 +22737,7 @@ function sizePad(){const r=pad.getBoundingClientRect();if(!r.width)return;const 
    Le cahier rétrécit jusqu'à minH ; un seul défilement, une fois le défilement doux (next) terminé. */
 function fitPad(){const v=$('v-cahier');if(!v||!v.classList.contains('on'))return;const q=$('exQ'),qm=$('qMore'),phone=innerWidth<900;
   pad.style.height='';q.classList.remove('qlong','qclip');q.style.maxHeight='';qm.hidden=true;
-  const r=pad.getBoundingClientRect();if(!r.height){sizePad();return}
+  const r=pad.getBoundingClientRect();if(!r.height){if(phone&&q.getBoundingClientRect().height>innerHeight*.2)q.classList.add('qlong');sizePad();return}
   const tb=$('typedBox'),last=tb&&!tb.hidden?tb:$('checkBtn').closest('.tools'),nav=document.querySelector('nav.tabs'),nr=nav.getBoundingClientRect();
   const navTop=document.body.classList.contains('drawing')||nr.top>=innerHeight||nr.height===0?innerHeight-72:nr.top,lim=navTop-10;
   if(phone&&q.getBoundingClientRect().height>innerHeight*.2)q.classList.add('qlong');
@@ -22863,7 +22879,7 @@ addEventListener('resize',()=>requestAnimationFrame(()=>cpFit(false)));
 try{const ro=new ResizeObserver(()=>requestAnimationFrame(()=>cpFit(false)));['exQ','exX','cpCh','cpPad'].forEach(id=>{const e=$(id);if(e)ro.observe(e)})}catch(e){}
 /* tour 13 sexies (p19/cpfix5.py) : 4e contre-audit CP */
 /* haut de l'exercice : en CP, placé directement par cpFit (un défilement doux se terminait après lui, ✔ sous la barre) */
-function cpTop(){if(S.level==='CP'&&$('v-cahier').classList.contains('on')){cpFit(true);return}scrollTo({top:0,behavior:'smooth'})}
+function cpTop(){if(S.level==='CP'&&$('v-cahier').classList.contains('on')){cpFit(true);return}scrollTo(0,0)}
 /* récompense : menu des parents composé ? */
 const cpRwEmpty='Tu as gagné ! Demande à tes parents de choisir les récompenses.';
 function cpRwMenu(){const t=earnedTier();return t>=0&&(S.rewards[t]||[]).length>0}
@@ -24452,10 +24468,10 @@ function fx5Rules(){return fx5Rules.c||(fx5Rules.c=[
     {CE1:['Comprendre un texte'],CE2:['Comprendre un texte'],CM1:['Lire et comprendre'],CM2:['Lire et comprendre'],'6e':['Lire et comprendre'],'5e':['Lire et comprendre'],
      '4e':['Lire et comprendre','Les figures de style'],'3e':['Lire et comprendre','Figures de style et registres'],'2nde':['Méthodes : commentaire, dissertation, contraction','Les figures de style'],
      '1re':C=>fx4Ecr(C).concat(['Oral : explication linéaire et entretien','Les figures de style'])}],
-  [/(?<![a-zà-ÿ])argument(?:er|ation|ations|atif|ative|s)?(?![a-zà-ÿ])/,{'1re':C=>["La littérature d'idées du XVIe au XVIIIe siècle"].concat(fx4Ecr(C))}],
+  [new RegExp("(?<![a-z\u00e0-\u00ff])argument(?:er|ation|ations|atif|ative|s)?(?![a-z\u00e0-\u00ff])"),{'1re':C=>["La littérature d'idées du XVIe au XVIIIe siècle"].concat(fx4Ecr(C))}],
   [/(?:bien |mieux )?r[ée]dig(?:er|é|e|ent)(?![a-zà-ÿ])|r[ée]dactions?(?![a-zà-ÿ])|production d'[ée]crits?|[ée]crire des textes|savoir [ée]crire/,
     {'*':(C,lv)=>lv==='1re'?fx4Ecr(C).concat(['Le lexique','Grammaire : analyse syntaxique']):fx4Wr(lv)}],
-  [/(?<![a-zà-ÿ])(?:l'|à l'|a l')?oral(?:e|es|aux)?(?![a-zà-ÿ])|parler en public|s'exprimer/,{CP:['Écouter et comprendre une histoire'],'3e':['Argumenter','Lire et comprendre'],
+  [new RegExp("(?<![a-z\u00e0-\u00ff])(?:l'|\u00e0 l'|a l')?oral(?:e|es|aux)?(?![a-z\u00e0-\u00ff])|parler en public|s'exprimer"),{CP:['Écouter et comprendre une histoire'],'3e':['Argumenter','Lire et comprendre'],
     '2nde':['Méthodes : commentaire, dissertation, contraction','Les figures de style']}],
   [/(?:faire|construire|[ée]crire|former|r[ée]diger) (?:des |de belles |de bonnes |de vraies |une |sa |ses )?(?:belles |bonnes )?phrases?/,
     {CP:['La phrase','Types et formes de phrases'],CE1:['La phrase et la ponctuation','Formes négative et exclamative'],CE2:['La phrase, la ponctuation et les paroles','Types et formes de phrases'],
@@ -24468,9 +24484,9 @@ function fx5Rules(){return fx5Rules.c||(fx5Rules.c=[
   [/(?:le |du |au )?conditionnel/,{'3e':['Modes, temps et aspects']}],
   [/concordance des temps/,{'5e':['Les paroles rapportées','Valeurs des temps et des modes'],'4e':['Le discours rapporté','Les temps composés'],'3e':['Le discours rapporté','Modes, temps et aspects']}],
   [/r[ée][ée]crit(?:ure|ures)|r[ée][ée]crire/,{'4e':['Le discours rapporté','Les temps composés']}],
-  [/(?<![a-zà-ÿ])hugo(?![a-zà-ÿ])/,{'2nde':['Le roman et le récit','Le théâtre']}],
+  [new RegExp("(?<![a-z\u00e0-\u00ff])hugo(?![a-z\u00e0-\u00ff])"),{'2nde':['Le roman et le récit','Le théâtre']}],
   [/ronsard|du bellay|la fontaine|louise lab[ée]|marot|villon/,{'2nde':['La poésie du Moyen Âge au XVIIIe siècle']}],
-  [/(?<![a-zà-ÿ])(?:racine|corneille)(?![a-zà-ÿ])/,{'2nde':['Le théâtre']}]])}
+  [new RegExp("(?<![a-z\u00e0-\u00ff])(?:racine|corneille)(?![a-z\u00e0-\u00ff])"),{'2nde':['Le théâtre']}]])}
 function fx5Goal(out,txt,lv){try{lv=lv||S.level;const L=LV[lv]||LV[S.level];if(!L||!L.SUBJECTS||!L.SUBJECTS['Français'])return out;const C=L.SUBJECTS['Français'].chapters;
   const t=' '+String(txt||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')+' ';
   for(const [re,map] of fx5Rules()){const m=t.match(re);if(!m)continue;let w=map[lv]!==undefined?map[lv]:map['*'];if(typeof w==='function')w=w(C,lv,m[0].trim());if(!w)continue;w=w.filter(c=>C.indexOf(c)>=0);if(!w.length)continue;
@@ -24609,10 +24625,10 @@ function fx6Norm(txt){let t=' '+String(txt||'').replace(/[’‘]/g,"'")+' ';con
   const re=new RegExp("(?:^|[\\s«\"(])("+H+")\\s*(?:et|ou|/|-|,|vs\\.?|avec)\\s*("+H+")(?=$|[\\s.,;:!?»\")])",'i'),m=t.toLowerCase().match(re);
   if(m&&m[1]!==m[2])t+=' homophones ';return t.trim()}
 function fx6Rules(){return fx6Rules.c||(fx6Rules.c=[
-  [/(?<![a-zà-ÿ])(?:brevet|dnb)(?![a-zà-ÿ])/,{'4e':['Les accords','Lire et comprendre','Écrire et dire']}],
+  [new RegExp("(?<![a-z\u00e0-\u00ff])(?:brevet|dnb)(?![a-z\u00e0-\u00ff])"),{'4e':['Les accords','Lire et comprendre','Écrire et dire']}],
   [/phrases? complexes?/,{'3e':['Les propositions subordonnées','Les circonstancielles']}],
   [/classes? (?:de |des )?mots|natures? (?:des |de )?mots|natures? grammaticales?/,{'4e':['Les fonctions','La phrase complexe'],'3e':['Les propositions subordonnées','Les fonctions']}],
-  [/(?<![a-zà-ÿ])orale?s?(?![a-zà-ÿ])|parler en public|s'exprimer/,{'5e':['Écrire et dire']}]])}
+  [new RegExp("(?<![a-z\u00e0-\u00ff])orale?s?(?![a-z\u00e0-\u00ff])|parler en public|s'exprimer"),{'5e':['Écrire et dire']}]])}
 function fx6Goal(out,t,lv){try{lv=lv||S.level;const L=LV[lv]||LV[S.level];if(!L||!L.SUBJECTS||!L.SUBJECTS['Français'])return out;const C=L.SUBJECTS['Français'].chapters;
   const x=' '+String(t||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')+' ';
   for(const [re,map] of fx6Rules()){if(!re.test(x))continue;const w=(map[lv]||[]).filter(c=>C.indexOf(c)>=0);if(!w.length)continue;
@@ -24621,14 +24637,14 @@ function fx6Goal(out,t,lv){try{lv=lv||S.level;const L=LV[lv]||LV[S.level];if(!L|
 /* messages : autre matière, contrôle à date, 2nde « l'oral », 1re « la ponctuation » */
 const FX6_LVN={CP:'CP',CE1:'CE1',CE2:'CE2',CM1:'CM1',CM2:'CM2','6e':'6e','5e':'5e','4e':'4e','3e':'3e','2nde':'2nde','1re':'1re'};
 function fx6Notes(txt,lv){lv=lv||S.level;const t=' '+fx6Norm(txt).toLowerCase()+' ',out=[],L=LV[lv]||LV[S.level],O=L&&L.SUBJECTS||{},n=FX6_LVN[lv]||lv;if(!t.trim())return out;
-  const MA=/(?<![a-zà-ÿ])(?:maths?|math[ée]matiques?|calculs?|g[ée]om[ée]trie|alg[èe]bre|[ée]quations?|tables? de multiplication|multiplications?|divisions?|fractions?)(?![a-zà-ÿ])/,
-    EN=/(?<![a-zà-ÿ])anglais(?![a-zà-ÿ])/,AU=/(?<![a-zà-ÿ])(?:histoire[- ]g[ée]o(?:graphie)?|g[ée]ographie|sciences?|svt|physique|chimie|espagnol|allemand|italien|technologie|philo(?:sophie)?)(?![a-zà-ÿ])/;
+  const MA=new RegExp("(?<![a-z\u00e0-\u00ff])(?:maths?|math[\u00e9e]matiques?|calculs?|g[\u00e9e]om[\u00e9e]trie|alg[\u00e8e]bre|[\u00e9e]quations?|tables? de multiplication|multiplications?|divisions?|fractions?)(?![a-z\u00e0-\u00ff])"),
+    EN=new RegExp("(?<![a-z\u00e0-\u00ff])anglais(?![a-z\u00e0-\u00ff])"),AU=new RegExp("(?<![a-z\u00e0-\u00ff])(?:histoire[- ]g[\u00e9e]o(?:graphie)?|g[\u00e9e]ographie|sciences?|svt|physique|chimie|espagnol|allemand|italien|technologie|philo(?:sophie)?)(?![a-z\u00e0-\u00ff])");
   const fr=O['Français']?' En attendant, on révise le français.':'';
   if(MA.test(t)&&!O.Maths)out.push('En '+n+', Plume ne propose que le français pour l\'instant : les maths arriveront plus tard.'+fr);
   else if(EN.test(t)&&!O.Anglais)out.push('En '+n+', Plume ne propose que le français pour l\'instant : l\'anglais arrivera plus tard.'+fr);
   else if(AU.test(t))out.push('Plume ne propose pas encore cette matière : '+(O.Maths?'seulement le français, les maths et l\'anglais.':'seulement le français.')+fr);
   if(/contr[ôo]les?(?![a-zà-ÿ])|interro(?:gation)?s?(?![a-zà-ÿ])|[ée]valuations?(?![a-zà-ÿ])/.test(t))out.push('Pour un contrôle à une date précise, le bouton « J\'ai un contrôle » (écran Aujourd\'hui) prépare les révisions jusqu\'au jour J.');
-  if(lv==='2nde'&&/(?<![a-zà-ÿ])orale?s?(?![a-zà-ÿ])/.test(t))out.push('En 2nde, il n\'y a pas d\'épreuve orale : Plume fait travailler les méthodes et les figures de style, utiles aussi pour expliquer un texte à l\'oral.');
+  if(lv==='2nde'&&new RegExp("(?<![a-z\u00e0-\u00ff])orale?s?(?![a-z\u00e0-\u00ff])").test(t))out.push('En 2nde, il n\'y a pas d\'épreuve orale : Plume fait travailler les méthodes et les figures de style, utiles aussi pour expliquer un texte à l\'oral.');
   if(lv==='1re'&&/ponctuation/.test(t))out.push('En 1re, la ponctuation se travaille avec l\'analyse syntaxique : bien découper la phrase aide à bien la ponctuer.');
   return out}
 {const _n4=fx4Notes;fx4Notes=function(txt,lv){const a=_n4.apply(this,arguments);let b=[];try{b=fx6Notes(txt,lv)}catch(e){}return[...new Set(a.concat(b))]}}
@@ -24639,7 +24655,7 @@ function fx6Third(x){return /(?:^|[\s,;.:'’(])(?:il|elle|ils|elles)(?=[\s'’,
 function fx6Kid(x){x=String(x==null?'':x);if(/homophones$/.test(fx6Norm(x)))return x;   /* « son et sont » : mots cités */
   return x.replace(/(^|[\s(])(?:lui|elle)-m[êe]me(?![a-zà-ÿ])/gi,'$1toi-même').replace(/(^|\s)(en|à|a|pour|avec|de|chez|sur) (?:lui|elle)(?![a-zà-ÿ'’-])/gi,'$1$2 toi')
    .replace(/(^|\s)(?:me|se) (?=[a-zàâçéèêëîïôûùüÿœ])/gi,'$1te ').replace(/(^|\s)[ms]['’](?=[aeiouyàâéèêîïôûœh])/gi,"$1t'")
-   .replace(/(^|[\s(])(?<!(?:le|les|un|des|du|ce|au|aux) )(?:son|mon)(?= [a-zàâçéèêëîïôûùüÿœ])/gi,'$1ton').replace(/(^|[\s(])(?:sa|ma)(?= [a-zàâçéèêëîïôûùüÿœ])/gi,'$1ta')
+   .replace(new RegExp("(^|[\\s(])(?<!(?:le|les|un|des|du|ce|au|aux) )(?:son|mon)(?= [a-z\u00e0\u00e2\u00e7\u00e9\u00e8\u00ea\u00eb\u00ee\u00ef\u00f4\u00fb\u00f9\u00fc\u00ff\u0153])","gi"),'$1ton').replace(/(^|[\s(])(?:sa|ma)(?= [a-zàâçéèêëîïôûùüÿœ])/gi,'$1ta')
    .replace(/(^|[\s(])(?:ses|mes)(?= [a-zàâçéèêëîïôûùüÿœ])/gi,'$1tes')}
 /* première phrase de la carte : objectif à la 3e personne → libellés reconnus */
 function fx6Head(gW,gL,dd){const D=dd?' (pour le '+dd+')':'';if(fx6Third(gW))return`${fxObjW()} : progresser en ${gL}${D}.`;return`${fxObjW()} : ${fx6Kid(fx4Lc(gW))}${D}. Tu vas progresser en ${gL}.`}
@@ -24706,10 +24722,10 @@ const FX7_PRENOMS=new Set(["Adam", "Ali", "Anna", "Aya", "Aïcha", "Ben", "Camil
 function fx7Rules(){return fx7Rules.c||(fx7Rules.c=[
   [/classes? (?:de |des )?mots|natures? (?:des |de )?mots|natures? grammaticales?/,{'6e':['Le groupe nominal','Pronoms et reprises']}],
   [/pass[ée] compos[ée]/,{'4e':['Les temps composés'],'3e':['Modes, temps et aspects']}],
-  [/(?<![a-zà-ÿ])orale?s?(?![a-zà-ÿ])|parler en public|s'exprimer|expos[ée]s?(?![a-zà-ÿ])/,{'4e':['Écrire et dire'],
+  [new RegExp("(?<![a-z\u00e0-\u00ff])orale?s?(?![a-z\u00e0-\u00ff])|parler en public|s'exprimer|expos[\u00e9e]s?(?![a-z\u00e0-\u00ff])"),{'4e':['Écrire et dire'],
     CM1:C=>C.filter(c=>/oral|parler|dire\b|écouter|exposé|voix haute|s'exprimer/i.test(c)),CM2:C=>C.filter(c=>/oral|parler|dire\b|écouter|exposé|voix haute|s'exprimer/i.test(c)),'6e':C=>C.filter(c=>/oral|parler|dire\b|écouter|exposé|voix haute|s'exprimer/i.test(c))}],
   [/argument(?:er|ation|atif|ative|e)?s?(?![a-zà-ÿ])|d[ée]bat(?:tre|s)?(?![a-zà-ÿ])/,{'5e':['Écrire et dire']}],
-  [/(?<![a-zà-ÿ])(?:[ée]crire|[ée]crits?|[ée]crites?|[ée]criture|r[ée]daction|r[ée]diger|production d'[ée]crits?)(?![a-zà-ÿ])/,{
+  [new RegExp("(?<![a-z\u00e0-\u00ff])(?:[\u00e9e]crire|[\u00e9e]crits?|[\u00e9e]crites?|[\u00e9e]criture|r[\u00e9e]daction|r[\u00e9e]diger|production d'[\u00e9e]crits?)(?![a-z\u00e0-\u00ff])"),{
     CM1:fx7Ecr,CM2:fx7Ecr,'6e':fx7Ecr}]])}
 /* chapitres d'écriture du niveau ; « résumer et argumenter » seulement si l'objectif le dit (« écrire des histoires » : non) */
 function fx7Ecr(C,x){return C.filter(c=>/^[ÉE]crire|r[ée]daction|[ée]criture|rédiger/i.test(c)&&(!/résum|argument/i.test(c)||/r[ée]sum|argument/.test(x||'')))}
@@ -24717,7 +24733,7 @@ const FX7_HOM="a|à|et|est|son|sont|ou|où|on|ont|ce|se|ces|ses|c'est|s'est|sait
 function fx7Goal(out,txt,lv){try{lv=lv||S.level;const L=lv==='1re'?null:LV[lv];const SB=(L||{}).SUBJECTS||SUBJECTS;if(!SB||!SB['Français'])return out;const C=SB['Français'].chapters;
   let x=' '+fx6Norm(txt).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')+' ';
   /* « elle lit trop lentement », « il lit mal » : comme « lire » */
-  if(/(?<![a-zà-ÿ'])(?:lit|lis|lisent|lisait)(?![a-zà-ÿ])/.test(x)&&!/(?<![a-zà-ÿ])lire(?![a-zà-ÿ])/.test(x)){const K=goalDetect_t24('lire',lv).filter(c=>C.indexOf(c)>=0);if(K.length)out=[...new Set(K.concat(out.filter(c=>c!=='Français')))]}
+  if(new RegExp("(?<![a-z\u00e0-\u00ff'])(?:lit|lis|lisent|lisait)(?![a-z\u00e0-\u00ff])").test(x)&&!new RegExp("(?<![a-z\u00e0-\u00ff])lire(?![a-z\u00e0-\u00ff])").test(x)){const K=goalDetect_t24('lire',lv).filter(c=>C.indexOf(c)>=0);if(K.length)out=[...new Set(K.concat(out.filter(c=>c!=='Français')))]}
   for(const [re,map] of fx7Rules()){if(!re.test(x))continue;let w=map[lv];if(typeof w==='function')w=w(C,x);w=(w||[]).filter(c=>C.indexOf(c)>=0);if(!w.length)continue;
     out=[...new Set(w.concat(out.filter(c=>c!=='Français')))]}
   /* N31 d : homophones cités (« ses et ces », « les homophones ») : le chapitre des homophones seul, plus ce que dit le reste */
@@ -24734,7 +24750,7 @@ function fx7UnkToday(){try{const FO=goalFoci();if(FO.length)return'';const d=(S.
   const K={};r.set.forEach(e=>{if(e&&e.skill)K[e.skill]=(K[e.skill]||0)+1});const P=L.map((f,i)=>K[f]+(i?' ':K[f]>1?' exercices ':' exercice ')+fxDe(fxNm(f)));
   return' Aujourd\'hui : '+(P.length>1?P.slice(0,-1).join(', ')+' et '+P[P.length-1]:P[0])+'.'}catch(e){return''}}
 /* N31 a + lycée M1 : titre d'œuvre reconnu ou texte entre guillemets : jamais réécrit (« Mes forêts », « Ma Bohème ») */
-const FX7_TIT=/(?<![a-zà-ÿ])(?:mes for[eê]ts|ma boh[èe]me|mes petites amoureuses|mon r[êe]ve familier|ma vie|mes origines)(?![a-zà-ÿ])/gi;
+const FX7_TIT=new RegExp("(?<![a-z\u00e0-\u00ff])(?:mes for[e\u00ea]ts|ma boh[\u00e8e]me|mes petites amoureuses|mon r[\u00eae]ve familier|ma vie|mes origines)(?![a-z\u00e0-\u00ff])","gi");
 function fx7Kid(g){g=String(g==null?'':g);const keep=[];const put=z=>'\u0001'+(keep.push(z)-1)+'\u0002';
   let x=g.replace(/«[^»]*»|“[^”]*”|"[^"]*"/g,put).replace(FX7_TIT,z=>put('« '+z+' »'));
   if(!keep.length)return fx6Kid(fx4Lc(g));
@@ -24751,9 +24767,9 @@ const FX7_LBL={'œuvres (voie technologique)':'questions propres à la voie tech
 {const _n7=fx4Notes;fx4Notes=function(txt,lv){const a=_n7.apply(this,arguments);try{lv=lv||S.level;if(lv==='1re'&&frVo()==='T'&&/pot[\s-]*bouille/i.test(String(txt||'')))
   return[...new Set(a.concat(['« Pot-Bouille » est au programme de la voie générale : en voie technologique, Zola est étudié avec « Thérèse Raquin » (parcours « anatomie des passions »).']))]}catch(e){}return a}}
 /* M4 : œuvre nommée dans l'objectif : sa fiche et ses questions d'abord */
-const FX7_WK=[[/pot[\s-]*bouille|(?<![a-zà-ÿ])zola(?![a-zà-ÿ])/,{G:[/pot-bouille|zola/i,'1-oeu-roman'],T:[/th[ée]r[eè]se raquin|zola/i,'1-oeu-techno']}],
+const FX7_WK=[[new RegExp("pot[\\s-]*bouille|(?<![a-z\u00e0-\u00ff])zola(?![a-z\u00e0-\u00ff])"),{G:[/pot-bouille|zola/i,'1-oeu-roman'],T:[/th[ée]r[eè]se raquin|zola/i,'1-oeu-techno']}],
   [/th[ée]r[eè]se raquin/,{T:[/th[ée]r[eè]se raquin|zola/i,'1-oeu-techno']}],
-  [/dorion|mes for[eê]ts/,{'*':[/dorion|for[eê]ts/i,'1-oeu-poesie']}],[/rimbaud|douai|boh[èe]me/,{'*':[/rimbaud|douai|boh[èe]me/i,'1-oeu-poesie']}],[/(?<![a-zà-ÿ])ponge(?![a-zà-ÿ])/,{'*':[/ponge/i,'1-oeu-poesie']}],
+  [/dorion|mes for[eê]ts/,{'*':[/dorion|for[eê]ts/i,'1-oeu-poesie']}],[/rimbaud|douai|boh[èe]me/,{'*':[/rimbaud|douai|boh[èe]me/i,'1-oeu-poesie']}],[new RegExp("(?<![a-z\u00e0-\u00ff])ponge(?![a-z\u00e0-\u00ff])"),{'*':[/ponge/i,'1-oeu-poesie']}],
   [/chr[ée]tien|charrette|lancelot/,{'*':[/chr[ée]tien|charrette|lancelot/i,'1-oeu-roman']}],[/schwarz|t[ée]lum[ée]e/,{'*':[/schwarz|t[ée]lum[ée]e/i,'1-oeu-roman']}],
   [/bo[ée]tie|servitude/,{'*':[/bo[ée]tie|servitude/i,'1-oeu-idees']}],[/fontenelle|pluralit[ée] des mondes/,{'*':[/fontenelle|pluralit/i,'1-oeu-idees']}],[/graffigny|p[ée]ruvienne/,{'*':[/graffigny|p[ée]ruvienne/i,'1-oeu-idees']}],
   [/corneille|menteur/,{'*':[/corneille|menteur/i,'1-oeu-theatre']}],[/musset|badine/,{'*':[/musset|badine/i,'1-oeu-theatre']}],[/sarraute|pour un oui/,{'*':[/sarraute|pour un oui/i,'1-oeu-theatre']}]];
@@ -24858,7 +24874,7 @@ function fx8BadQ(e){try{return fx5Bad(e)}catch(x){return false}}
 /* ---- N35 : clé d'énoncé : pronom sujet, nombres, thème de l'exposé ---- */
 function fx8Q(q,e){let t=String(q||'');if(!e||e.s==='Maths')return t;t=t.replace(/(?:^|\s)1\)\s[\s\S]*$/,'');   /* p22/fixes9.py, N41 : options retirées avant de normaliser */
   t=t.replace(/(expos[ée] sur )[^.?!]*?( et tu suis)/gi,'$1X$2');
-  t=t.replace(/(?<![A-Za-zÀ-ÖØ-öø-ÿ'’])(?:je|tu|il|elle|on|nous|vous|ils|elles)(?![A-Za-zÀ-ÖØ-öø-ÿ'’])/gi,'PRO').replace(/(?<![A-Za-zÀ-ÖØ-öø-ÿ])j['’](?=[aeiouyhéèêàâîôûœ])/gi,'PRO ')
+  t=t.replace(new RegExp("(?<![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff'\u2019])(?:je|tu|il|elle|on|nous|vous|ils|elles)(?![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff'\u2019])","gi"),'PRO').replace(new RegExp("(?<![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff])j['\u2019](?=[aeiouyh\u00e9\u00e8\u00ea\u00e0\u00e2\u00ee\u00f4\u00fb\u0153])","gi"),'PRO ')
    .replace(/\d+(?:[\s\u00a0\u202f.,]\d+)*/g,'N');
   return t}
 {const _ks8=fx5Ks;fx5Ks=function(e){if(!e||typeof e!=='object')return[];try{const q=String(e.q||''),n=fx8Q(q,e);if(n!==q)return _ks8.call(this,Object.assign({},e,{q:n}))}catch(x){}return _ks8.apply(this,arguments)}}
@@ -24923,27 +24939,27 @@ function fx8Goal(out,txt,lv){try{lv=lv||S.level;const L=lv==='1re'?null:LV[lv];c
   if(lv==='CM1'&&/pass[ée] simple/.test(x))N.push('Le passé simple s\'apprend au CM2 : en CM1, on travaille les temps du récit, l\'imparfait et le passé composé.');
   if(lv==='3e'&&/oral du (?:brevet|dnb)|soutenance/.test(x))N.push('L\'oral du brevet est la soutenance d\'un projet : Plume t\'entraîne à argumenter et à organiser ce que tu dis.');
   if(lv==='2nde'&&/ponctuation/.test(x))N.push('En 2de, la ponctuation se travaille avec la phrase complexe (juxtaposition, coordination, subordination).');
-  if(lv==='1re'){if(/germinal|l'assommoir|au bonheur des dames|la b[eê]te humaine|(?<![a-zà-ÿ])nana(?![a-zà-ÿ])/.test(x))N.push('Zola est au programme avec « Pot-Bouille » (voie générale) et « Thérèse Raquin » (voie technologique).');
+  if(lv==='1re'){if(new RegExp("germinal|l'assommoir|au bonheur des dames|la b[e\u00ea]te humaine|(?<![a-z\u00e0-\u00ff])nana(?![a-z\u00e0-\u00ff])").test(x))N.push('Zola est au programme avec « Pot-Bouille » (voie générale) et « Thérèse Raquin » (voie technologique).');
     if(/lorenzaccio|les caprices de marianne|il ne faut jurer de rien/.test(x))N.push('Musset est au programme avec « On ne badine pas avec l\'amour ».');
-    if(/(?<![a-zà-ÿ])le cid(?![a-zà-ÿ])|cinna|polyeucte|l'illusion comique/.test(x))N.push('Corneille est au programme avec « Le Menteur ».')}
+    if(new RegExp("(?<![a-z\u00e0-\u00ff])le cid(?![a-z\u00e0-\u00ff])|cinna|polyeucte|l'illusion comique").test(x))N.push('Corneille est au programme avec « Le Menteur ».')}
   return N.length?[...new Set(a.concat(N))]:a}catch(e){return a}}}
 /* œuvre d'un auteur au programme (« Germinal », « Lorenzaccio », « Le Cid ») : la fiche et les questions de l'œuvre au programme */
 {const _w8=fx7Work;fx7Work=function(){const r=_w8.apply(this,arguments);if(r)return r;try{if(S.level!=='1re'||!S.goalSet)return null;const g=String(S.goal||'').toLowerCase().replace(/[’]/g,"'"),vo=frVo();
   if(/germinal|l'assommoir|au bonheur des dames|la b[eê]te humaine/.test(g))return vo==='T'?{re:/th[ée]r[eè]se raquin|zola/i,nk:'1-oeu-techno'}:{re:/pot-bouille|zola/i,nk:'1-oeu-roman'};
   if(/lorenzaccio|les caprices de marianne|il ne faut jurer de rien/.test(g))return{re:/musset|badine/i,nk:'1-oeu-theatre'};
-  if(/(?<![a-zà-ÿ])le cid(?![a-zà-ÿ])|cinna|polyeucte|l'illusion comique/.test(g))return{re:/corneille|menteur/i,nk:'1-oeu-theatre'}}catch(e){}return null}}
+  if(new RegExp("(?<![a-z\u00e0-\u00ff])le cid(?![a-z\u00e0-\u00ff])|cinna|polyeucte|l'illusion comique").test(g))return{re:/corneille|menteur/i,nk:'1-oeu-theatre'}}catch(e){}return null}}
 /* lycée N2 : titre au programme reconnu : titre officiel entre guillemets, avec sa casse */
 const FX8_TIT=[[/pot[\s-]*bouille/gi,'Pot-Bouille'],[/th[ée]r[eè]se raquin/gi,'Thérèse Raquin'],[/mes for[eê]ts/gi,'Mes forêts'],[/cahier de douai/gi,'Cahier de Douai'],
   [/(?:la )?rage de l'expression/gi,'La Rage de l\'expression'],[/(?:le )?chevalier de la charrette/gi,'Le Chevalier de la charrette'],[/(?:pluie et vent sur )?t[ée]lum[ée]e miracle/gi,'Pluie et vent sur Télumée Miracle'],
   [/(?:le )?discours de la servitude volontaire/gi,'Discours de la servitude volontaire'],[/(?:les )?entretiens sur la pluralit[ée] des mondes/gi,'Entretiens sur la pluralité des mondes'],
-  [/(?:les )?lettres d'une p[ée]ruvienne/gi,'Lettres d\'une Péruvienne'],[/(?<![a-zà-ÿ])le menteur(?![a-zà-ÿ])/gi,'Le Menteur'],[/on ne badine pas avec l'amour/gi,'On ne badine pas avec l\'amour'],
-  [/pour un oui ou pour un non/gi,'Pour un oui ou pour un non'],[/ma boh[èe]me/gi,'Ma Bohème'],[/(?<![a-zà-ÿ])germinal(?![a-zà-ÿ])/gi,'Germinal'],[/(?<![a-zà-ÿ])lorenzaccio(?![a-zà-ÿ])/gi,'Lorenzaccio'],[/(?<![a-zà-ÿ])le cid(?![a-zà-ÿ])/gi,'Le Cid']];
+  [/(?:les )?lettres d'une p[ée]ruvienne/gi,'Lettres d\'une Péruvienne'],[new RegExp("(?<![a-z\u00e0-\u00ff])le menteur(?![a-z\u00e0-\u00ff])","gi"),'Le Menteur'],[/on ne badine pas avec l'amour/gi,'On ne badine pas avec l\'amour'],
+  [/pour un oui ou pour un non/gi,'Pour un oui ou pour un non'],[/ma boh[èe]me/gi,'Ma Bohème'],[new RegExp("(?<![a-z\u00e0-\u00ff])germinal(?![a-z\u00e0-\u00ff])","gi"),'Germinal'],[new RegExp("(?<![a-z\u00e0-\u00ff])lorenzaccio(?![a-z\u00e0-\u00ff])","gi"),'Lorenzaccio'],[new RegExp("(?<![a-z\u00e0-\u00ff])le cid(?![a-z\u00e0-\u00ff])","gi"),'Le Cid']];
 {const _k8=fx7Kid;fx7Kid=function(g){try{if(S.level==='1re'||S.level==='2nde'){let t=String(g==null?'':g).replace(/[’]/g,"'");const keep=[];
   t=t.replace(/«[^»]*»|“[^”]*”|"[^"]*"/g,z=>'\u0003'+(keep.push(z)-1)+'\u0004');
   for(const [re,ti] of FX8_TIT)t=t.replace(re,()=>'« '+ti+' »');
   t=t.replace(/\u0003(\d+)\u0004/g,(z,i)=>keep[+i]);if(t!==String(g==null?'':g).replace(/[’]/g,"'"))return _k8.call(this,t)}}catch(e){}return _k8.apply(this,arguments)}}
 /* ---- c2 m4, c4 M6 : vers et répliques, un par ligne ---- */
-function fx8Lines(t,all){const f=z=>z.replace(/[ \t]+\/[ \t]+/g,'\n').replace(/(?<=[^A-ZÀ-Ý'’\s-])\s+(?=[A-ZÀ-Ý][A-ZÀ-Ý'’ -]{2,}\.\s*—)/g,'\n');return all?f(t):t.replace(/«[^»]*»/g,f)}
+function fx8Lines(t,all){const f=z=>z.replace(/[ \t]+\/[ \t]+/g,'\n').replace(new RegExp("(?<=[^A-Z\u00c0-\u00dd'\u2019\\s-])\\s+(?=[A-Z\u00c0-\u00dd][A-Z\u00c0-\u00dd'\u2019 -]{2,}\\.\\s*\u2014)","g"),'\n');return all?f(t):t.replace(/«[^»]*»/g,f)}
 function fx8LinesUI(){try{const ex=set&&set[cur];if(!ex||ex.s!=='Français'||S.level==='CP')return;const q=$('exQ');
   if(q&&!q.children.length){const a=q.textContent,b=fx8Lines(a,false);if(b!==a)q.textContent=b}
   const x=document.querySelector('#fxPass .fxpx');if(x){const a=x.textContent,b=fx8Lines(a,true);if(b!==a)x.textContent=b}}catch(e){}}
@@ -25085,18 +25101,18 @@ function fx9Goal(out,txt,lv){try{lv=lv||S.level;const L=lv==='1re'?null:LV[lv];c
 {const _n9=fx4Notes;fx4Notes=function(txt,lv){const a=_n9.apply(this,arguments);try{lv=lv||S.level;const x=' '+String(txt||'').toLowerCase().replace(/[’‘]/g,"'")+' ',N=[];
   if(/subjonctif/.test(x)){if(lv==='CM2'||lv==='CM1'||lv==='6e')N.push('Le subjonctif s\'apprend au collège (en 4e dans Plume) : en '+(lv==='6e'?'6e':lv)+', on révise les temps de l\'indicatif.');
     if(lv==='5e')N.push('Le subjonctif s\'étudie en 4e : en 5e, Plume te fait travailler l\'indicatif et l\'impératif (Conjuguer les verbes, Valeurs des temps et des modes).')}
-  if(lv==='CP'&&/(?<![a-zà-ÿ])pr[ée]noms?(?![a-zà-ÿ])/.test(x))N.push('Plume ne fait pas tracer les lettres : on travaille les sons qu\'on écrit et les majuscules. Pour le prénom, entraîne-toi sur une feuille avec un adulte.');
+  if(lv==='CP'&&new RegExp("(?<![a-z\u00e0-\u00ff])pr[\u00e9e]noms?(?![a-z\u00e0-\u00ff])").test(x))N.push('Plume ne fait pas tracer les lettres : on travaille les sons qu\'on écrit et les majuscules. Pour le prénom, entraîne-toi sur une feuille avec un adulte.');
   if(lv==='CE2'&&/po[ée]sies?|po[eè]mes?|r[ée]cit(?:er|ation)/.test(x))N.push('En CE2, Plume n\'a pas de chapitre d\'oral : la poésie est travaillée comme genre de texte. Pour apprendre une poésie par cœur, récite-la à voix haute à un adulte.');
   if(lv==='1re'&&/manon lescaut|abb[ée] pr[ée]vost/.test(x))N.push('« Manon Lescaut » (abbé Prévost) n\'est pas au programme 2026-2027 : Plume te fait travailler le roman et le récit, et les œuvres au programme.');
-  if(lv==='2nde'){if(/(?<![a-zà-ÿ])zola(?![a-zà-ÿ])/.test(x))N.push('En 2de, Zola se travaille avec le roman du XIXe siècle et la presse (« J\'accuse… ! »).');
+  if(lv==='2nde'){if(new RegExp("(?<![a-z\u00e0-\u00ff])zola(?![a-z\u00e0-\u00ff])").test(x))N.push('En 2de, Zola se travaille avec le roman du XIXe siècle et la presse (« J\'accuse… ! »).');
     if(/maupassant/.test(x))N.push('En 2de, Maupassant se travaille avec le roman et le récit (la nouvelle réaliste).');
     if(/baudelaire|fleurs du mal/.test(x))N.push('En 2de, la poésie va du Moyen Âge au XVIIIe siècle ; Baudelaire (XIXe) est étudié en 1re.')}
-  if(lv==='1re'&&/(?<![a-zà-ÿ])la fontaine(?![a-zà-ÿ])/.test(x))N.push('En 1re, La Fontaine se travaille avec la littérature d\'idées (l\'apologue, l\'argumentation indirecte).');
+  if(lv==='1re'&&new RegExp("(?<![a-z\u00e0-\u00ff])la fontaine(?![a-z\u00e0-\u00ff])").test(x))N.push('En 1re, La Fontaine se travaille avec la littérature d\'idées (l\'apologue, l\'argumentation indirecte).');
   return N.length?[...new Set(a.concat(N))]:a}catch(e){return a}}}
 /* lycée M2 : article ou particule d'un nom propre (« La Boétie », « La Fontaine », « Du Bellay ») : majuscule gardée */
 {const _lc9=fx4Lc;fx4Lc=function(x){try{const m=String(x==null?'':x).match(/^(?:La|Le|Les|Du|De|Des)\s+([A-ZÀ-Ý][a-zà-ÿ'’-]+)/);if(m&&!/^(?:fractions?|conjugaison|grammaire|dictées?|lecture|maths|poésie|accords?|tables?|nombres?)$/i.test(m[1]))return String(x)}catch(e){}return _lc9.apply(this,arguments)}}
 /* titres connus hors programme entre guillemets (« Les Fleurs du mal ») */
-const FX9_TIT=[[/(?:les )?fleurs du mal/gi,'Les Fleurs du mal'],[/(?:les )?mis[ée]rables/gi,'Les Misérables'],[/(?<![a-zà-ÿ])candide(?![a-zà-ÿ])/gi,'Candide'],[/(?:les )?contemplations/gi,'Les Contemplations'],
+const FX9_TIT=[[/(?:les )?fleurs du mal/gi,'Les Fleurs du mal'],[/(?:les )?mis[ée]rables/gi,'Les Misérables'],[new RegExp("(?<![a-z\u00e0-\u00ff])candide(?![a-z\u00e0-\u00ff])","gi"),'Candide'],[/(?:les )?contemplations/gi,'Les Contemplations'],
   [/madame bovary/gi,'Madame Bovary'],[/bel[- ]ami/gi,'Bel-Ami'],[/(?:le )?horla/gi,'Le Horla'],[/boule de suif/gi,'Boule de suif'],[/manon lescaut/gi,'Manon Lescaut'],[/(?:les )?fables(?= de la fontaine)/gi,'Fables']];
 {const _k9=fx7Kid;fx7Kid=function(g){try{if(['5e','4e','3e','2nde','1re'].includes(S.level)){let t=String(g==null?'':g).replace(/[’]/g,"'");const keep=[];
   t=t.replace(/«[^»]*»|“[^”]*”|"[^"]*"/g,z=>'\u0005'+(keep.push(z)-1)+'\u0006');
@@ -25267,9 +25283,9 @@ fx9Redo=function(K){if(bonusMode||practice)return false;const r=S.run;if(!r||r.d
 function fx10Dn(){let sk=0;try{if(typeof SY!=='undefined'&&SY&&isFinite(+SY.skew)&&SY.skewAt)sk=+SY.skew}catch(e){}const t=Date.now()-sk;return Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5)}
 /* ---- 5. N45 et lycée I1 : objectifs ---- */
 function fx10Al(txt){let t=String(txt==null?'':txt);const x=t.toLowerCase();
-  if(/octave mouret/.test(x))t+=' pot-bouille';if(/(?<![a-zà-ÿ])zilia(?![a-zà-ÿ])/.test(x))t+=' graffigny';return t}
+  if(/octave mouret/.test(x))t+=' pot-bouille';if(new RegExp("(?<![a-z\u00e0-\u00ff])zilia(?![a-z\u00e0-\u00ff])").test(x))t+=' graffigny';return t}
 const FX10_OLD=[[/fausses confidences/,'Les Fausses Confidences','Marivaux','th'],[/malade imaginaire/,'Le Malade imaginaire','Molière','th'],[/juste la fin du monde/,'Juste la fin du monde','Jean-Luc Lagarce','th'],
-  [/peau de chagrin/,'La Peau de chagrin','Balzac','ro'],[/(?<![a-zà-ÿ])sido(?![a-zà-ÿ])|vrilles de la vigne/,'Sido','Colette','ro'],[/gargantua/,'Gargantua','Rabelais','id'],[/(?:les )?caract[eè]res de la bruy[eè]re|les caract[eè]res(?![a-zà-ÿ])/,'Les Caractères','La Bruyère','id'],
+  [/peau de chagrin/,'La Peau de chagrin','Balzac','ro'],[new RegExp("(?<![a-z\u00e0-\u00ff])sido(?![a-z\u00e0-\u00ff])|vrilles de la vigne"),'Sido','Colette','ro'],[/gargantua/,'Gargantua','Rabelais','id'],[/(?:les )?caract[eè]res de la bruy[eè]re|les caract[eè]res(?![a-zà-ÿ])/,'Les Caractères','La Bruyère','id'],
   [/d[ée]claration des droits de la femme|olympe de gouges/,'Déclaration des droits de la femme et de la citoyenne','Olympe de Gouges','id'],[/manon lescaut/,'Manon Lescaut','abbé Prévost','ro']];
 function fx10Lv(lv){try{if(lv==='1re')return S.level==='1re'?SUBJECTS:LV1[(typeof frVo==='function'&&frVo())||'G'].SUBJECTS;return(LV[lv]||{}).SUBJECTS||SUBJECTS}catch(e){return SUBJECTS}}
 function fx10Goal(out,txt,lv){fx10Goal.fb=0;try{lv=lv||S.level;const SB=fx10Lv(lv);if(!SB||!SB['Français'])return out;const C=SB['Français'].chapters,has=c=>C.indexOf(c)>=0;
@@ -25308,7 +25324,7 @@ function fx10Find(txt,lv){try{const N=x=>String(x||'').toLowerCase().normalize('
 {const _n10=fx4Notes;fx4Notes=function(txt,lv){lv=lv||S.level;let a=_n10.call(this,fx10Al(txt),lv);try{const x=' '+String(txt||'').toLowerCase().replace(/[’‘]/g,"'")+' ',N=[];
   if(lv==='6e'&&/subjonctif/.test(x)){a=a.filter(n=>!/^Le subjonctif s'apprend au collège/.test(n));N.push('Le subjonctif s\'apprend en 4e dans Plume : en 6e, on travaille l\'impératif, le conditionnel et les temps de l\'indicatif (Les temps du passé, Les valeurs des temps).')}
   if(lv==='CM1'&&/plus-que-parfait|plus que parfait/.test(x))N.push('Dans Plume, le plus-que-parfait se travaille au CM2. En CM1, on révise l\'imparfait et le passé composé, qui servent à le former (« j\'avais mangé »).');
-  if(lv==='CM2'&&/(?:voix|forme) passive|(?<![a-zà-ÿ])passif(?![a-zà-ÿ])/.test(x))N.push('La voix passive s\'étudie au collège (en 4e dans Plume). En CM2, on apprend à repérer le sujet et le COD, qui servent à la comprendre.');
+  if(lv==='CM2'&&new RegExp("(?:voix|forme) passive|(?<![a-z\u00e0-\u00ff])passif(?![a-z\u00e0-\u00ff])").test(x))N.push('La voix passive s\'étudie au collège (en 4e dans Plume). En CM2, on apprend à repérer le sujet et le COD, qui servent à la comprendre.');
   if(lv==='1re')for(const [re,ti,au,g] of FX10_OLD)if(re.test(x)&&!a.some(n=>n.indexOf(ti)>=0))N.push('« '+ti+' » ('+au+') n\'est pas au programme 2026-2027 : Plume te fait travailler '+(g==='th'?'le théâtre':g==='ro'?'le roman et le récit':'la littérature d\'idées')+' et les œuvres au programme.');
   if(lv==='1re'&&/baudelaire|fleurs du mal/.test(x))N.push('En 1re, Baudelaire se travaille avec la poésie du XIXe au XXIe siècle.');
   if(lv==='2nde'&&/la bo[ée]tie|servitude volontaire/.test(x))N.push('« Discours de la servitude volontaire » (La Boétie) est au programme de 1re (littérature d\'idées) ; en 2de, Plume te fait travailler la littérature d\'idées et la presse.');
@@ -26025,7 +26041,7 @@ function fx13LvGen(lv){try{if(lv===S.level)return GEN;const L=lv==='1re'?LV1[frV
 {const _n13=fx4Notes;fx4Notes=function(txt,lv){const a=_n13.apply(this,arguments);try{lv=lv||S.level;const x=' '+String(txt||'').toLowerCase().replace(/[’‘]/g,"'")+' ',N=[],has=re=>a.some(n=>re.test(n));
   const pri=['CP','CE1','CE2','CM1'].includes(lv);
   if(/subjonctif/.test(x)&&!has(/subjonctif/i)&&(pri||lv==='CM2'))N.push('Le subjonctif s\'apprend au collège (en 4e dans Plume) : en '+lv+', on travaille les temps de l\'indicatif'+(lv==='CE2'||lv==='CM1'?' (le présent, l\'imparfait, le futur et le passé composé)':'')+'.');
-  if(/(?:voix|forme) passive|(?<![a-zà-ÿ])passif(?![a-zà-ÿ])/.test(x)&&!has(/passive/i)){
+  if(new RegExp("(?:voix|forme) passive|(?<![a-z\u00e0-\u00ff])passif(?![a-z\u00e0-\u00ff])").test(x)&&!has(/passive/i)){
     if(pri)N.push('La voix passive s\'étudie au collège (en 4e dans Plume). En '+lv+', on apprend à repérer le verbe et son sujet'+(lv==='CM1'?' (« Le verbe et son sujet »)':lv==='CE2'?' (« Sujet, verbe et compléments »)':'')+', qui servent à la comprendre.');
     else if(lv==='5e'||lv==='6e')N.push('La voix passive s\'étudie en 4e dans Plume (« Voix passive et tournure impersonnelle »). En '+lv+', on travaille les fonctions dans la phrase (sujet, COD, COI), qui servent à la comprendre.')}
   if(/pass[ée] ant[ée]rieur/.test(x)&&!has(/antérieur/i)&&['CE2','CM1','CM2','6e','5e'].includes(lv))N.push('Le passé antérieur s\'étudie en 4e dans Plume (« Les temps composés »). En '+lv+', on révise '+(lv==='CM2'?'le passé simple et le plus-que-parfait, qui servent à le former':lv==='CE2'||lv==='CM1'?'le passé composé':'les temps simples et composés du passé')+'.');
@@ -26033,7 +26049,7 @@ function fx13LvGen(lv){try{if(lv===S.level)return GEN;const L=lv==='1re'?LV1[frV
 /* lyc m6 : titres reconnus */
 try{FX9_TIT.push([/(?:le )?mimosa/gi,'Le mimosa'],[/(?:la )?rage de l'expression/gi,'La rage de l\'expression'])}catch(e){}
 /* v12 : « présent » et « présent irrégulier » (nk à suffixe) : même notion pour le remplaçant de la synchro */
-fx11Nk=function(e){return String(e&&(e.nk||e.skill)||'').replace(/-(?:irr|irreg|reg|rad|bis|ter|[a-z]?\d+)$/,'').replace(/(?<=[a-z])\d+$/,'')};
+fx11Nk=function(e){return String(e&&(e.nk||e.skill)||'').replace(/-(?:irr|irreg|reg|rad|bis|ter|[a-z]?\d+)$/,'').replace(new RegExp("(?<=[a-z])\\d+$"),'')};
 
 /* ---- 2. c3 I2 : lecture à voix haute, réplique : exercice de ton ---- */
 {const _tn11=fx10Tone;fx10Tone=function(ex){if(_tn11.apply(this,arguments))return true;if(!ex)return false;const t=[ex.q,ex.skill,ex.nk,ex.help].map(x=>x==null?'':String(x)).join(' ');
@@ -26257,7 +26273,7 @@ fx13Keys=function(ex){let k=document.getElementById('fx13Keys');const ta=documen
 /* ---- objectifs : lycée « dictée », 6e passé simple, éloquence / rhétorique / discours ---- */
 {const _gd15=goalDetect;goalDetect=function(txt,lv){let r=_gd15.apply(this,arguments);try{const t=String(txt||'').toLowerCase().replace(/[’]/g,"'");if(!Array.isArray(r))return r;
   if(/pass[ée] simple/.test(t)&&!/imp[ée]ratif/.test(t)&&!/conditionnel/.test(t)){const r2=r.filter(c=>!/imp[ée]ratif|conditionnel/i.test(c));if(r2.length)r=r2}
-  if((lv==='2nde'||lv==='1re')&&/[ée]loquen|rh[ée]toriq|art oratoire|argumentation|(?<![a-zà-ÿ])discours(?! (?:direct|indirect|rapport))/.test(t)){const ch=goalChoices(lv).flatMap(x=>x[1]).find(c=>/litt[ée]rature d'id[ée]es/i.test(c));
+  if((lv==='2nde'||lv==='1re')&&new RegExp("[\u00e9e]loquen|rh[\u00e9e]toriq|art oratoire|argumentation|(?<![a-z\u00e0-\u00ff])discours(?! (?:direct|indirect|rapport))").test(t)){const ch=goalChoices(lv).flatMap(x=>x[1]).find(c=>/litt[ée]rature d'id[ée]es/i.test(c));
     if(ch){r=r.filter(c=>!/interrogation/i.test(c)||/interrog|question/.test(t));if(!r.includes(ch))r.unshift(ch)}}}catch(e){}return r}}
 {const _n15=fx4Notes;fx4Notes=function(txt,lv){const a=_n15.apply(this,arguments);try{lv=lv||S.level;if((lv==='2nde'||lv==='1re')&&/dict[ée]e/i.test(String(txt||'')))
   return a.concat(['La dictée n\'est pas proposée au lycée dans Plume : l\'orthographe et la grammaire se travaillent dans les exercices de langue (accords, verbe, lexique).'])}catch(e){}return a}}
@@ -26490,14 +26506,14 @@ fx9PhDiff=fx10PhDiff;
 /* ---- G, H. objectifs : lycée (passé simple, questions rhétoriques, interrogation / négation), CE2, 4e ---- */
 function fx18Ch(lv,re){try{const L=LV[lv]||LV[S.level],F=L&&L.SUBJECTS&&L.SUBJECTS['Français'];return F?F.chapters.find(c=>re.test(c))||null:null}catch(e){return null}}
 {const _gd18=goalDetect;goalDetect=function(txt,lv){let r=_gd18.apply(this,arguments);try{if(!Array.isArray(r))return r;const t=String(txt||'').toLowerCase().replace(/[’]/g,"'");lv=lv||S.level;
-  const MA=/(?<![a-zà-ÿ])(?:maths?|math[ée]matiques?|calculs?|multiplications?|divisions?|tables? de multiplication|tables? de [2-9]|additions?|soustractions?|nombres?|probl[èe]mes?)(?![a-zà-ÿ])/;
+  const MA=new RegExp("(?<![a-z\u00e0-\u00ff])(?:maths?|math[\u00e9e]matiques?|calculs?|multiplications?|divisions?|tables? de multiplication|tables? de [2-9]|additions?|soustractions?|nombres?|probl[\u00e8e]mes?)(?![a-z\u00e0-\u00ff])");
   if(/conjug/.test(t)&&!MA.test(t)){const L=LV[lv],M=L&&L.SUBJECTS&&L.SUBJECTS.Maths?L.SUBJECTS.Maths.chapters:[];const r2=r.filter(c=>M.indexOf(c)<0);if(r2.length)r=r2}
   if(/r[ée]cit|raconter|narrati/.test(t)&&!/argument|d[ée]bat|convaincre|opinion/.test(t)){const r2=r.filter(c=>!/^Argumenter$/.test(c));if(r2.length)r=r2}
   if(lv==='1re'){if(/pass[ée] simple/.test(t)){const a=fx18Ch(lv,/analyse syntaxique/i);if(a)r=[a].concat(r.filter(c=>c!==a&&!/interrogation/i.test(c)||/interrog/.test(t)&&c!==a))}
     if(/rh[ée]toriq/.test(t)&&/question|interrog/.test(t)){const a=fx18Ch(lv,/l'interrogation/i);if(a)r=[a].concat(r.filter(c=>c!==a))}}
   if(lv==='2nde'&&/interrog|n[ée]gation|n[ée]gative/.test(t)&&!/indirect/.test(t)){const a=fx18Ch(lv,/phrase complexe/i);if(a){r=r.filter(c=>!/litt[ée]rature d'id[ée]es/i.test(c)||/presse|id[ée]es|argument/.test(t));if(!r.includes(a))r.unshift(a)}}}catch(e){}return r}}
 {const _n18=fx4Notes;fx4Notes=function(txt,lv){let a=_n18.apply(this,arguments);try{const t=String(txt||'').toLowerCase().replace(/[’]/g,"'");lv=lv||S.level;
-  const date=/contr[ôo]le|(?<![a-zà-ÿ])interros?(?![a-zà-ÿ])|[ée]valuation|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|semaine|bient[ôo]t|date|jour j/;
+  const date=new RegExp("contr[\u00f4o]le|(?<![a-z\u00e0-\u00ff])interros?(?![a-z\u00e0-\u00ff])|[\u00e9e]valuation|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|semaine|bient[\u00f4o]t|date|jour j");
   if(/interrogation/.test(t)&&!date.test(t))a=a.filter(x=>!/J'ai un contrôle/.test(x));
   if(lv==='1re'&&/pass[ée] simple/.test(t)){a=a.filter(x=>!/Plume a trouvé/.test(x));a=a.concat(['Les valeurs des temps (dont le passé simple) se travaillent en 2nde ; en 1re, la grammaire porte sur l\'interrogation, la négation, les circonstancielles et l\'analyse de la phrase : Plume commence par l\'analyse syntaxique.'])}
   if(lv==='2nde'&&/interrog|n[ée]gation|n[ée]gative/.test(t)&&!/indirect/.test(t)){a=a.filter(x=>!/Plume a trouvé|n'a pas reconnu/.test(x));a=a.concat(['L\'interrogation et la négation sont des notions de 1re dans Plume ; en 2nde, on commence par la phrase complexe.'])}
@@ -26589,10 +26605,10 @@ function fx8RqMerge(a,b,cap){const dn=Math.max(fx10Dn(),dayNum()),V=[];let ref=-
       accident raconté au passé (je me suis coupé … en traçant). Jamais si un indice grave est dans la même phrase. ---- */
 const FX20_REL='(?:papa|maman|mon pere|ma mere|mon beau pere|ma belle mere|mon oncle|tonton|ma tante|tata|papi|mamie|mon grand pere|ma grand mere|mon parrain|ma marraine|le copain de (?:ma mere|maman)|la copine de (?:mon pere|papa)|mon frere|ma soeur|mon cousin|ma cousine)';
 const FX20_HARD=/ (?:sang|saign\w*|ceinture|couteau|lames?|rasoir|cutter|nue?s?|tout nu|toute nue|zizi|sexe\w*|fesses?|seins?|culotte|slip|secret|de force|j aime pas|je veux pas|je voulais pas|bizarre\w*|degout\w*|tous les jours|tout le temps|toujours|souvent|encore|bleus?|marques?|coups?|frapp?\w*|cogn\w*|gifl\w*|claqu\w*|battu\w*|bat|ivre|bourre|drogue\w*|cachets?|menac\w*|police|119|peur de (?:lui|elle|mon pere|ma mere|papa|maman|mon beau pere))(?= )/;
-const FX20_EXP=/ (?:(?<!faire |fait |pas |sans le faire )expres|pour avoir mal|pour me punir|jusqu au sang)(?= )/;
+const FX20_EXP=new RegExp(" (?:(?<!faire |fait |pas |sans le faire )expres|pour avoir mal|pour me punir|jusqu au sang)(?= )");
 const FX20_SER=[
  / (?:serr\w*|ser|tien\w*|tenu|tenait|pris|prend|attrap\w*|appui\w*|ecras\w*)(?: (?!qqfin)\w+){0,3} (?:mon|le|ma) (?:cou|gorge)(?= (?:\w+ ){0,6}(?:respir\w*|etouff\w*|fort|jusqu|air)(?= ))/,
- /(?<! je| j) (?:m|me) etrangl\w*(?! (?:de rire|en mangeant|en buvant|avec (?:un|une|de l|du|ma|mon|des)))(?= )/,
+ new RegExp("(?<! je| j) (?:m|me) etrangl\\w*(?! (?:de rire|en mangeant|en buvant|avec (?:un|une|de l|du|ma|mon|des)))(?= )"),
  / (?:mis|mise|met|mets|mettent|mettre|laisse\w*|enferm\w*|jete\w*|vire\w*|fout\w*)(?: \w+){0,2} (?:dehors|a la porte)(?= (?:\w+ ){0,5}(?:nuit|soir|froid|pyjama|neige|pluie|colere|puni\w*|fache\w*)(?= ))/,
  / (?:mis|mise|met|mets|mettent|laisse\w*|enferm\w*|jete\w*|vire\w*|fout\w*)(?: (?:moi|nous|me|m))?(?: \w+){0,1} (?:dehors|a la porte) (?:cette nuit|la nuit|toute la nuit|le soir|hier soir|en pyjama|dans le froid)(?= )/,
  / (?:je dors|j ai dormi|on dort|je dois dormir|je dormais|jdors) dehors(?! (?:\w+ ){0,4}(?:tente|camping|belle etoile|bivouac|scout\w*|hamac|vacances))(?= )/,
