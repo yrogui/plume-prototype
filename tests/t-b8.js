@@ -14,7 +14,7 @@ module.exports = [
     const p = await L.open(L.base('6e')); await L.go(p, '#legal');
     const t = norm(await p.textContent('#v-legal'));
     for (const x of ["Si la lecture est activée, l'image de ta réponse est gardée environ 30 jours par Anthropic, l'entreprise de l'IA, puis effacée. Plume ne la garde pas.",
-      'Tes parents, et les proches à qui ils donnent le code famille, voient tes progrès. Personne d\'autre.',
+      'Tes parents, et les proches à qui ils donnent le code famille, voient tes progrès. Pendant le test, tes parents peuvent aussi choisir d\'envoyer à l\'équipe de Plume une image de ta page de suivi. Personne d\'autre ne voit tes progrès.',
       'Le test est gratuit : pas d\'abonnement, pas de paiement, pas de carte bancaire.',
       "Il n'y a pas de compte, et Plume ne demande pas d'adresse e-mail.",
       'Les pages de Plume sont servies par GitHub Pages',
