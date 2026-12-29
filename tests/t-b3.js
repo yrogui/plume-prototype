@@ -4,7 +4,7 @@ const norm = s => s.replace(/[  ]/g, ' ').replace(/’/g, "'").replace(/\s+/g
 const H = `const g=e=>{const o=fxOpts(e,1);if(o){for(let i=1;i<=o.opts.length;i++)if(verify(e,String(i)))return String(i);return null}for(const c of [e.show,String(e.ans),...(e.cands||[])])if(c!=null&&verify(e,String(c)))return String(c);return null};
   const cpg=e=>{if(!Array.isArray(e.choix))return null;for(let i=0;i<e.choix.length;i++){const r=e.type==='num'?String(i+1):(e.cands||[])[i];if(r!=null&&verify(e,r))return i}return null};
   const win=e=>cpg(e)!=null&&S.level==='CP'?cpChoose(cpg(e)):judge(e,g(e),true);const cpb=e=>{for(let i=0;i<e.choix.length;i++){const r=e.type==='num'?String(i+1):(e.cands||[])[i];if(r!=null&&!verify(e,r))return i}return null};
-  const lose=e=>{for(let k=0;k<3&&!done;k++){if(S.level==='CP'&&Array.isArray(e.choix))cpChoose(cpb(e));else judge(e,e.type==='num'&&!isNaN(+e.ans)?String(+e.ans+1):'zzz',true)}};
+  const lose=e=>{for(let k=0;k<3&&!done;k++){if(S.level==='CP'&&Array.isArray(e.choix))cpChoose(cpb(e));else{const n=tries;for(const x of [e.type==='num'&&!isNaN(+e.ans)?String(+e.ans+1):'zzz',...(e.faux||[]),...(e.opts||[]).map((_,i)=>String(i+1))]){if(tries>n||done)break;if(!verify(e,x))judge(e,x,true)}}}};
   const pick=()=>{for(let k=0;k<300;k++){const x=newSet();if(x.every(e=>cpg(e)!=null||g(e)))return x}throw new Error('pas de mission')};
   const start=()=>{set=pick();S.run={d:today(),set,cur:0,ok:0};cur=0;renderEx()};S.doneToday={};bonusMode=false;practice=false;start();
   const play=w=>{for(let i=0;i<3;i++){cur=i;S.run.cur=i;renderEx();w[i]?win(set[i]):lose(set[i])}};`;
@@ -34,7 +34,7 @@ module.exports = [
     const r = await L.run(p, `return {cur,di:S.run.doneIdx,same:set===window.__old,c:$('exCount').textContent}`);
     assert.deepStrictEqual([r.cur, r.di, r.same], [0, undefined, false]); assert.ok(/Exercice 1 sur 3/.test(r.c), r.c);
     // une nouvelle série commencée : « Continuer », le bilan reste
-    await L.run(p, H.split('let s=null')[0] + `judge(set[0],'zzz',true);judge(set[0],'zzz',true);judge(set[0],'zzz',true);cur=1;S.run.cur=1;save();return 1`);
+    await L.run(p, H.split('let s=null')[0] + `lose(set[0]);cur=1;S.run.cur=1;save();return 1`);
     const b = await acc(p); assert.ok(b.line); assert.ok(/Continuer : exercice 2 sur 3/.test(b.cta), b.cta); } },
   { name: 'Mission validée ensuite : le bilan disparaît ; CP : bilan lu à voix haute', fn: async L => { L_ = L;
     const p = await L.open(L.base('6e')); await L.go(p, '#cahier');

@@ -26,7 +26,7 @@ module.exports = [
       const p = await L.open(L.base('6e')); await L.go(p, '#cahier');
       const t = await L.run(p, `const g=e=>{const o=fxOpts(e,1);if(o){for(let i=1;i<=o.opts.length;i++)if(verify(e,String(i)))return String(i);return null}for(const c of [e.show,String(e.ans)])if(c!=null&&verify(e,String(c)))return String(c);return null};
         let s=null;for(let k=0;k<300&&!s;k++){const x=newSet();if(g(x[2]))s=x}
-        fx20Adopt({d:today(),set:s,cur:2,ok:${ok},di:1,sg:''});const e=set[2];if(${win})judge(e,g(e),true);else for(let k=0;k<3&&!done;k++)judge(e,'zzz',true);
+        fx20Adopt({d:today(),set:s,cur:2,ok:${ok},di:1,sg:''});const e=set[2];if(${win})judge(e,g(e),true);else for(let k=0;k<3&&!done;k++){const n=tries;for(const x of ['zzz',...(e.faux||[]),...(e.opts||[]).map((_,i)=>String(i+1))]){if(tries>n||done)break;if(!verify(e,x))judge(e,x,true)}}
         return $('fb').textContent`);
       assert.ok(/comptée/.test(t) && !/bonnes? réponses?/.test(t), t); } } },
   { name: 'La saisie « EFFACER » est vidée quand l\'espace parent se verrouille', fn: async L => {
@@ -37,7 +37,7 @@ module.exports = [
     assert.strictEqual(await p.inputValue('#dataDelWord'), ''); } },
   { name: 'Réponse tapée égale au texte d\'un choix (un nombre) : jugée, pas redemandée', fn: async L => {
     const p = await L.open(L.base('5e')); await L.go(p, '#cahier');
-    const r = await L.run(p, `let e=null,t=null;for(let k=0;k<4000&&!e;k++)for(const x of newSet()){const o=fxOpts(x,1);if(!o)continue;const n=o.opts.length;
+    const r = await L.run(p, `let e=null,t=null;for(let k=0;k<40000&&!e;k++)for(const x of [PICK(GEN)()]){const o=fxOpts(x,1);if(!o)continue;const n=o.opts.length;
         const hit=o.opts.map(v=>String(v).replace(/\\s/g,'')).find(v=>/^\\d+$/.test(v)&&+v>n&&verify(x,v));if(hit){e=x;t=hit;break}}
       if(!e)return null;S.doneToday={};bonusMode=false;practice=false;set=[e,...newSet().slice(1)];S.run={d:today(),set,cur:0,ok:0};cur=0;renderEx();
       judge(e,t,true);return {t,tries,ok:S.log[0]&&S.log[0].ok}`);
