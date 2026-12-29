@@ -324,6 +324,7 @@ body.lv-cp.cp-choix #nb,body.lv-cp.cp-choix .tools>.row:first-child,body.lv-cp.c
 .qcb:focus-visible{outline:3px solid var(--blue,#3355cc);outline-offset:2px}.qcb.ok{border-color:var(--ok,#1f9d55);background:var(--okBg,#e3f7ec)}.qcb.no{border-color:#c0392b;opacity:.55}.qcb:disabled{cursor:default}
 @media (min-width:700px){.qcb{font-size:18px;min-height:52px}}
 body.qc-on #nb,body.qc-on .tools>.row:first-child{display:none!important}
+body.noai:not(.lv-cp) #checkBtn,body.noai:not(.lv-cp) #typedSum{display:none!important}#nbLab{display:none;margin:0 0 6px}body.noai:not(.lv-cp):not(.qc-on) #nbLab{display:block}
 /* QCM : la barre d'outils ne reste pas collée en bas (elle cacherait les choix sous un long texte à lire) */
 body.qc-on .ex .tools,body.qc-on .tools{position:static!important}
 .qcb{scroll-margin-bottom:96px}
@@ -467,6 +468,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
       <h1 id="h-cahier" class="sr" tabindex="-1">Cahier</h1>
       <p class="q" id="exQ" tabindex="-1"></p><button type="button" class="qmore" id="qMore" hidden aria-controls="exQ" aria-expanded="false">Voir tout l'énoncé</button>
       <div id="exX" class="exx" hidden></div><p class="muted" id="exHelp" style="margin-bottom:10px"></p><div id="cpCh" class="cpch" role="group" aria-label="Choisis ta réponse" hidden></div><div id="cpPad" class="cppad" hidden><output id="cpOut" aria-live="polite" aria-label="Ta réponse"></output><div class="keys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="del" class="kdel" aria-label="Effacer">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="ok" class="kok" aria-label="Valider ma réponse">✔</button></div></div><button type="button" class="btn alt" id="cpDraft" aria-expanded="false" aria-controls="nb" hidden>✏️ Mon brouillon</button>
+      <p class="muted" id="nbLab"><b>Brouillon</b> · Cherche ici si tu veux, puis tape ta réponse.</p>
       <div class="notebook" id="nb"><canvas id="pad" role="img" aria-label="Zone d'écriture : écris ta réponse au stylet, au doigt ou à la souris"></canvas></div>
       <div class="tools">
         <div class="row">
@@ -34613,7 +34615,7 @@ function renderToday(){fxHdr();
   if(noGoal||!S.date){const wn=inWeek(0),wg=pw(0);$('goalBar').style.width=Math.min(100,wn/wg*100)+'%';$('goalCount').textContent=`${S.days.length} mission${S.days.length>1?'s':''} réussie${S.days.length>1?'s':''} · cette semaine : ${Math.min(wn,wg)}/${wg}`}
   const d=S.doneToday[today()]||{};
   const fm=Math.max(2,Math.round(+S.minutes/5)),cm=+S.minutes-fm;
-  const st=[['fiche','Rappel éclair',fm+' min · la fiche du jour','#cours'],['cahier',fxLyc()?'3 exercices':'3 exercices au cahier',cm+(S.level==='CP'?' min · j\'écoute et je touche la réponse':fxLyc()?' min · tu touches la bonne réponse, ou tu l\'écris au clavier':' min · au stylet, au doigt, à la souris ou au clavier'),'#cahier'],['bonus','Défi bonus',d.cahier?'Facultatif · une question piège par jour':'Après tes 3 exercices',d.cahier?'#defi':'#cahier']];
+  const st=[['fiche','Rappel éclair',fm+' min · la fiche du jour','#cours'],['cahier',fxLyc()||!aiOn()?'3 exercices':'3 exercices au cahier',cm+(S.level==='CP'?' min · j\'écoute et je touche la réponse':fxLyc()?' min · tu touches la bonne réponse, ou tu l\'écris au clavier':' min · au stylet, au doigt, à la souris ou au clavier'),'#cahier'],['bonus','Défi bonus',d.cahier?'Facultatif · une question piège par jour':'Après tes 3 exercices',d.cahier?'#defi':'#cahier']];
   $('steps').innerHTML=st.map((s,i)=>`<a class="step ${d[s[0]]?'done':''}" href="${s[3]}" style="text-decoration:none"><span class="n">${d[s[0]]?'✓':i+1}</span><span><b>${s[1]}</b><span${d[s[0]]?' style="color:var(--ok);font-weight:600"':''}>${d[s[0]]?'Fait':s[2]}</span></span><svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`).join('');
   const who=['En solo',...(people().length?people():[fxSec()?'Avec quelqu\'un':'Avec un parent'])];
   $('who').innerHTML=who.map(w=>`<button type="button" class="chip" aria-pressed="${S.with===w}" data-w="${esc(w)}">${esc(w)}</button>`).join('');
@@ -34649,7 +34651,11 @@ $('ficheDone').addEventListener('click',e=>{const sh=ficheShown;if(sh&&sh.nk)mar
 /* ---------- IA (capacité sample) ---------- */
 let sample=null,canImg=false,demoMode=true;
 window.claude&&typeof window.claude.use==='function'&&window.claude.use('sample').then(async s=>{sample=s;if(s){try{canImg=!!((await s.limits())||{}).images}catch(e){}}aiStatus()}).catch(()=>aiStatus());
-function aiStatus(){const demo=!S.aiConsent||!((sample&&canImg)||S.aiToken);demoMode=demo;$('checkBtn').textContent=demo?'J\'ai fini d\'écrire':'Vérifier';$('corr1').innerHTML=demo?'1. Tu écris au cahier (au stylet, au doigt ou à la souris), puis tu tapes ta réponse au clavier. Tu peux aussi la taper directement.':'1. L\'IA <b>lit</b> ta copie et te montre ce qu\'elle a lu.';if(demo){$('typedBox').open=true;$('typedSum').textContent='Ta réponse au clavier'}else $('typedSum').textContent='Ou tape directement ta réponse au clavier';$('reExplain').hidden=!sample;$('reExample').hidden=!sample;$('aiSoon').hidden=!!sample;$('aiState').textContent=!demo?'Lecture de l\'écriture active : Plume lit ta copie.':S.aiLost?'La lecture de l\'écriture est coupée : écris sur le cahier, touche « J\'ai fini d\'écrire », puis tape ce que tu as écrit.':'Écris sur le cahier au stylet, au doigt ou à la souris, touche « J\'ai fini d\'écrire », puis tape ce que tu as écrit. Tu peux aussi taper directement ta réponse dans la case. La correction marche pareil.'}
+/* A3 : sans lecture par l'IA, le cahier sert de brouillon et la réponse se tape ; un seul bouton de validation */
+function aiOn(){try{return!!S.aiConsent&&!!((sample&&canImg)||S.aiToken)}catch(e){return!!S.aiConsent&&!!S.aiToken}}
+function aiStatus(){const demo=!aiOn();demoMode=demo;document.body.classList.toggle('noai',demo);$('checkBtn').textContent='Vérifier';$('corr1').innerHTML=demo?'1. Tu peux chercher au brouillon (au stylet, au doigt ou à la souris), puis tu tapes ta réponse au clavier.':'1. L\'IA <b>lit</b> ta copie et te montre ce qu\'elle a lu.';if(demo){$('typedBox').open=true;$('typedSum').textContent='Ta réponse au clavier'}else $('typedSum').textContent='Ou tape directement ta réponse au clavier';$('reExplain').hidden=!sample;$('reExample').hidden=!sample;$('aiSoon').hidden=!!sample;$('typed').placeholder=demo?'Ta réponse':'';$('aiState').textContent=S.level==='CP'?'':!demo?'Lecture de l\'écriture active : Plume lit ta copie.':S.aiLost?'La lecture de l\'écriture est coupée : tape ta réponse dans la case.':'Cherche au brouillon si tu veux, puis tape ta réponse dans la case. La correction marche pareil.';try{if(typeof renderToday==='function'&&$('v-aujourdhui').classList.contains('on'))renderToday()}catch(e){}}
+{const _r3=renderEx;renderEx=function(){const r=_r3.apply(this,arguments);try{aiStatus()}catch(e){}return r}}
+$('typedBox').addEventListener('toggle',()=>{if(demoMode&&!$('typedBox').open)$('typedBox').open=true});
 aiStatus();
 async function explain(kind){
   const box=$('aiExplain');box.classList.add('show');
@@ -35087,7 +35093,7 @@ async function readCopy(ex){
     if(v&&/refus/i.test(v.error||''))return{kind:'concern'};   /* relais v1.3 : refus du modèle = confidence possible */
     if(v&&/illisible/i.test(v.error||''))return{err:'Je n\'ai pas réussi à lire. Tape ta réponse.'};
     if(v&&(v.status===403||/consentement|jeton/.test(v.error||''))&&!/limite/.test(v.error||'')){S.aiToken='';S.aiConsent=false;S.noAI=true;S.aiLost=true;save();aiStatus();return{demo:true,lost:true}}
-    return{err:v&&v.error==='limite du jour atteinte'?'Plume a assez lu pour aujourd\'hui : tape ta réponse au clavier.':'Impossible de lire la copie pour le moment : tape ta réponse au clavier.'}}
+    return{err:v&&v.error==='limite du jour atteinte'?'Plume a assez lu pour aujourd\'hui : tape ta réponse au clavier.':'Je n\'arrive pas à lire ta copie pour le moment. Tape ta réponse dans la case.'}}
   const prompt=`Tu lis la copie manuscrite d'un élève de ${({CP:'CP (6 ou 7 ans)',CE1:'CE1 (7 ou 8 ans)',CE2:'CE2 (8 ou 9 ans)',CM1:'CM1 (9 ou 10 ans)',CM2:'CM2 (10 ou 11 ans)','5e':'5e (12 ou 13 ans, collège)','4e':'4e (13 ou 14 ans, collège)','3e':'3e (14 ou 15 ans, collège)','2nde':'seconde (15 ou 16 ans, lycée)','1re':'première (16 ou 17 ans, lycée)'}[S.level]||'6e (11 ans)')} sur une image : encre noire sur fond blanc.
 Exercice : ${mxAiQ(ex)}
 Tâches :
@@ -35164,7 +35170,7 @@ function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMo
   const valid=(S.doneToday[d]||{}).cahier;set=newSet();cur=0;S.run={d,set,cur:0,ok:0};renderEx();if(valid)location.hash='#aujourdhui';else{cpTop();$('exQ').focus({preventScroll:true})}}
 $('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('checkBtn');b.disabled=true;fb('wait','Je lis ta copie…');
   const r=await readCopy(ex);b.disabled=false;if(r.err){fb('wait',esc(r.err));const d=$('typed').closest('details');if(d)d.open=true;return}
-  if(r.demo){const d=$('typed').closest('details');d.open=true;if($('fb').classList.contains('ko')){requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true});$('typed').select()});return}fb('wait',r.lost?`<b>Qu'as-tu écrit ?</b><span>${esc(ex.q)}</span><span>Tape ta réponse dans la case juste au-dessus, puis touche Valider.</span>`:`<b>Démo : qu'as-tu écrit ?</b><span>${esc(ex.q)}</span><span>Tape ta réponse dans la case juste au-dessus, puis touche Valider. Dans l'app, Plume la lira pour toi.</span>`);requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true})});return}
+  if(r.demo){const d=$('typed').closest('details');d.open=true;fb('wait','Je n\'arrive pas à lire ta copie pour le moment. Tape ta réponse dans la case.');requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true})});return}
   if(r.kind==='concern'){cfConcern(r.level);return}   /* tour 14 : rien de lu n'est affiché ni gardé */
   if(r.kind==='off_topic'){fb('wait','<b>Je n\'ai pas vu de réponse.</b><span>Écris seulement ta réponse.</span>');return}
   {const w=cfWords((r.lu||'')+' '+(r.reponse_finale||''),ex);if(w){cfConcern(w);return}}   /* tour 14 ter : filet local */
