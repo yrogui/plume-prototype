@@ -40,8 +40,8 @@ module.exports = [
     const p = await L.open(L.base('6e')); await L.go(p, '#cahier');
     const g = await L.run(p, `${H} const s=find(x=>!!fxOpts(x,1)&&good(x)>=0&&bad(x)>=0);mission(s);return [good(s[0])+1,bad(s[0])+1]`);
     const d = await p.$('#typed'); await p.evaluate(() => { const x = document.getElementById('typed').closest('details'); if (x) x.open = true; });
-    await p.fill('#typed', String(g[1])); await p.click('#typedBtn', { force: true }); await p.waitForTimeout(100);
-    await p.fill('#typed', String(g[0])); await p.click('#typedBtn', { force: true }); await p.waitForTimeout(100);
+    await p.fill('#typed', String(g[1])); await p.press('#typed', 'Enter'); await p.waitForTimeout(150);
+    await p.fill('#typed', String(g[0])); await p.press('#typed', 'Enter'); await p.waitForTimeout(150);
     const r = await L.run(p, `return {ok:S.run.ok,l:[S.log[0].ok,S.log[0].tries,S.log[0].nc],pts:S.lastPts,fb:$('fb').textContent.replace(/[\u202f\u00a0]/g,' ').replace(/’/g,"'")}`);
     assert.deepStrictEqual(r.l, [true, 2, 1], JSON.stringify(r)); assert.strictEqual(r.ok, 0); assert.strictEqual(r.pts, false);
     assert.ok(/Pour ta mission, une question à choix compte quand tu la réussis du premier coup\./.test(r.fb), r.fb); } },
