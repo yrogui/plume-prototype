@@ -39,3 +39,10 @@ module.exports.push(
     await L.parent(p); const t = norm(await p.textContent('#parentOpen'));
     assert.ok(/Fractions[^]{0,80}à retravailler/.test(t), t.slice(t.indexOf('Fractions') - 50, t.indexOf('Fractions') + 200)); } }
 );
+module.exports.push(
+  { name: 'Journal du parent : réussite qui ne compte pas au 1er essai affichée « après une erreur »', fn: async L => {
+    const p = await L.open(L.base('6e', { log: [ent(0, { tries: 1 }), ent(1, { tries: 1, h: 1 })] })); await L.parent(p);
+    const li = (await p.$$eval('#sessionLog li', e => e.map(x => x.textContent))).map(norm);
+    assert.strictEqual(li.length, 2, li.join(' | '));
+    for (const t of li) { assert.ok(t.includes('réussi après une erreur (question à choix : ne compte pas)'), t); assert.ok(!/premier coup|indice/.test(t), t); } } }
+);
