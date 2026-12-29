@@ -396,6 +396,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
       </div>
       <div class="ctlb" id="ctlBox" role="region" aria-label="Mon contrôle" tabindex="-1" hidden></div>
       <a class="btn hi" id="heroReward" href="#moi" hidden>Ta récompense t'attend : choisis-la</a>
+      <p id="effLine" hidden></p>
       <a class="btn cta" id="cta" href="#cours">Commencer ma mission <small>3 exercices</small></a>
       <div id="ctlAddRow"><button class="btn alt" type="button" id="ctlAdd">J'ai un contrôle</button></div>
       <div>
@@ -34631,7 +34632,8 @@ function renderToday(){fxHdr();
   $('who').innerHTML=who.map(w=>`<button type="button" class="chip" aria-pressed="${S.with===w}" data-w="${esc(w)}">${esc(w)}</button>`).join('');
   fxCarteFr();setTimeout(fxMethLab,0);$('skillsMini').innerHTML=SKILLS.map(s=>`<div class="skill ${S.mastered.includes(s)?'m':(S.log.some(l=>l.ex===s&&(l.lv||'6e')===S.level)?'c':'')}">${esc(s)}</div>`).join('');
   $('weekKid').innerHTML=weekHTML();
-  const nxt=!d.fiche&&!d.cahier&&!(S.run&&S.run.d===today()&&S.run.cur>0)?['#cours',`Commencer ma mission <small>3 exercices</small>`]:!d.cahier?['#cahier',S.run&&S.run.d===today()&&S.run.cur>0?`Continuer : exercice ${S.run.cur+1} sur 3`:'Continuer : le cahier']:!d.fiche?['#cours','Dernière étape : la fiche']:!d.bonus?['#defi','Défi bonus : on y va !']:['#moi','Bravo, mission du jour terminée'];$('cta').href=nxt[0];$('cta').innerHTML=nxt[1];cpToday();
+  const ef=fxEffort();$('effLine').hidden=!ef;$('effLine').textContent=ef?fxEffortTxt(ef):'';
+  const nxt=ef&&ef.fin?['#cahier','Faire 3 nouveaux exercices']:!d.fiche&&!d.cahier&&!(S.run&&S.run.d===today()&&S.run.cur>0)?['#cours',`Commencer ma mission <small>3 exercices</small>`]:!d.cahier?['#cahier',S.run&&S.run.d===today()&&S.run.cur>0?`Continuer : exercice ${S.run.cur+1} sur 3`:'Continuer : le cahier']:!d.fiche?['#cours','Dernière étape : la fiche']:!d.bonus?['#defi','Défi bonus : on y va !']:['#moi','Bravo, mission du jour terminée'];$('cta').href=nxt[0];$('cta').innerHTML=nxt[1];cpToday();
   $('sharedLine').textContent=S.with&&S.with!=='En solo'?`Aujourd'hui avec ${S.with} : chaque mission finie compte pour votre semaine.`:(fxSec()?'Révise avec quelqu\'un si tu veux : chaque mission finie compte pour ta semaine.':'Révise avec un proche : chaque mission finie compte pour votre semaine.');
   renderCtl();showStreak();
 }
@@ -34937,12 +34939,19 @@ function cpShape(){const Q=$('exQ');if(!Q||!Q.textContent.includes('▬'))return
 function cpColorName(el){try{const[r,g,b]=getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<40)return'';
   let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;return h<12||h>=340?'rouge':h<42?'orange':h<70?'jaune':h<165?'vert':h<255?'bleu':'violet'}catch(e){return''}}
 /* écran « Aujourd'hui » lu simplement (CP) */
+/* B3 : série de 3 finie sans validation, aujourd'hui ; fin : aucune nouvelle série commencée */
+function fxEffort(){const d=S.doneToday[today()]||{},r=S.run,t=today();if(d.cahier)return null;
+  const live=r&&r.d===t&&Array.isArray(r.set),over=live&&r.doneIdx===r.set.length-1&&r.cur===r.doneIdx;
+  if(over)return{ok:+r.ok||0,fin:true};const e=S.mEffort;if(!e||e.d!==t)return null;
+  return{ok:+e.ok||0,fin:!(live&&(r.cur>0||r.doneIdx!==undefined))}}
+function fxEffortTxt(e){return'Dans ta dernière série, '+(e.ok?e.ok+' réponse sur 3 a compté':'aucune réponse sur 3 n\'a compté')+'. Il en faut 2 pour valider ta mission.'}
 function cpTodayText(){const d=S.doneToday[today()]||{},kid=S.kid?', '+S.kid:'',cta=$('cta'),m=$('ctlMore'),
   ctl=!!(m&&m.getClientRects().length&&cta.classList.contains('ctlsec')),btn=`le bouton « ${cpBtnText(cta)} »`,mb=ctl?`le bouton « ${cpBtnText(m)} »`:'',   /* tour 13 sexies : le bouton principal visible */
   R=cpRwLine(),Q=cpCtlQ();
   if(d.cahier&&d.fiche)return`Bravo${kid} ! Ta mission du jour est réussie.`+Q+R+(ctl?` Pour ton contrôle, touche ${mb}.`:d.bonus?' À demain !':` Si tu veux, touche ${btn} pour le défi bonus.`);
   if(d.cahier)return`Bravo${kid} ! Tes exercices sont finis.`+Q+` Touche ${btn} pour la dernière étape : la fiche.`+(ctl?` Pour ton contrôle, tu peux aussi toucher ${mb}.`:'')+R;
-  return`Salut${kid} !`+Q+` Touche ${btn} pour ${(S.run&&S.run.d===today()&&S.run.cur>0)||d.fiche?'continuer':'commencer'} ta mission.`+R}
+  const ef=fxEffort();
+  return`Salut${kid} !`+(ef?' '+fxEffortTxt(ef):'')+Q+` Touche ${btn} pour ${(S.run&&S.run.d===today()&&S.run.cur>0)||d.fiche?'continuer':'commencer'} ta mission.`+R}
 function cpScrBtn(id,lab,after,txt){let b=$(id);if(S.level!=='CP'||!cpFrOk()){if(b)b.remove();return}
   if(!b){b=document.createElement('button');b.type='button';b.id=id;b.className='cpscr';b.textContent='🔊 Écouter';b.setAttribute('aria-label',lab);after.insertAdjacentElement('afterend',b);b.addEventListener('click',()=>{cpVoices();cpSpeak([['fr-FR',txt()]])})}}
 function cpToday(){cpScrBtn('cpTodaySay','Écouter ce qu\'il faut faire',$('h-auj'),cpTodayText)}
@@ -35153,7 +35162,7 @@ function judge(ex,read,typed){
     S.lastPts=compte&&(kind==='mission'||firstBonus);S.lastKind=kind;
     if(!bonusMode){S.run={...S.run,d:day,set,cur,ok:(S.run&&S.run.ok||0)+(compte?1:0),doneIdx:cur};if(ok&&!compte)S.run.nc=(+S.run.nc||0)+1}
     $('typedBox').hidden=true;
-    let valid=false;if(last&&!freeRun)fxRotDone();if(last&&!freeRun){valid=S.run.ok>=2;if(valid){S.doneToday[day]={...(S.doneToday[day]||{}),cahier:true};if(!S.days.includes(day))S.days.push(day)}}
+    let valid=false;if(last&&!freeRun)fxRotDone();if(last&&!freeRun){valid=S.run.ok>=2;if(valid){S.doneToday[day]={...(S.doneToday[day]||{}),cahier:true};if(!S.days.includes(day))S.days.push(day)}else{const e=S.mEffort;S.mEffort={d:day,n:(e&&e.d===day?+e.n||0:0)+set.length,ok:S.run.ok}}}   /* B3 : bilan d'une série ratée */
     if(isDefi)S.doneToday[day]={...(S.doneToday[day]||{}),bonus:true};
     S.newBadges=checkBadges();save();showStreak();if(last||isDefi){setTimeout(syLvDone,0);syLater(1500,1)}return valid};
   const echo=typed==='cp'||typed==='qc'?cpEcho(ex,read):`<div class="muted" style="font-size:14px">${esc(ex.q)}</div><div><span class="muted">${typed?'Ta réponse :':'J\'ai lu :'}</span> <span class="read">${esc(typed?cfShow(ex,read):read)}</span></div>`;
@@ -35594,7 +35603,7 @@ const SYNC_OLD='plume-sync-v1',SYNC_MAX=262144,SYNC_ITER=300000,SYNC_MIN_GAP=120
    état de la synchro (S.sy), derniers numéros de paquet vus (S.sySeen), cumuls connus (S.syC), alertes vues ici seulement (S.cfLoc),
    anciens identifiants à supprimer du serveur (S.syOld), date du dernier « Code oublié ? » (S.syRs), heure serveur la plus récente vue (S.sySrv),
    marqueurs de réinitialisation posés par cet appareil (S.syRstMine) */
-const SY_LOCAL=new Set(['mSecours','mSecoursVu','mRelire','device','aiConsent','aiToken','aiAt','aiLost','noAI','revokePending','aiMine','gateF','gateLk','gateLv','run','with','withDay','withT','fday','ctlFd','fromEx','pvPrev','pvLast','pin','pinSet','pinAt','pinHist','lastKind','lastPts','newBadges','bonusQ','bonusDay','plan','planKey','nkLu','filter','erasing','sy','sySeen','syC','cfLoc','cfOld','syOld','syRs','sySrv','syRstMine']);
+const SY_LOCAL=new Set(['mSecours','mSecoursVu','mRelire','mEffort','device','aiConsent','aiToken','aiAt','aiLost','noAI','revokePending','aiMine','gateF','gateLk','gateLv','run','with','withDay','withT','fday','ctlFd','fromEx','pvPrev','pvLast','pin','pinSet','pinAt','pinHist','lastKind','lastPts','newBadges','bonusQ','bonusDay','plan','planKey','nkLu','filter','erasing','sy','sySeen','syC','cfLoc','cfOld','syOld','syRs','sySrv','syRstMine']);
 const syLocal=k=>SY_LOCAL.has(k)||/^m[A-Z0-9]/.test(k);
 const SY_LV=['agg','mastered','bonusSeen','lvData'];
 const SY_SPECIAL=new Set(['av','log','concerns','cfz','ctlHist','claims','pwLog','days','badges','doneToday','tot','start','L','C','aiFam','syDel','syRst','seq','_mt','_tr']);
