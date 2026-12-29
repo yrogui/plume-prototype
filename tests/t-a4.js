@@ -58,8 +58,8 @@ module.exports = [
     const sent = []; const p = await L.open(rich(L, {}), { relay: b => { sent.push(b); return { ok: true }; } });
     await L.run(p, `SY.on=true;SY.id='fam-test';SY.k='k';save()`); await L.parent(p); await eraseUI(p); await p.waitForTimeout(2500);
     assert.ok(!sent.some(b => b.action === 'delete'), 'suppression envoyée : ' + JSON.stringify(sent.map(b => b.action))); } },
-  { name: 'Page Légal : les passages sans valeur restent surlignés (32 + la légende)', fn: async L => {
+  { name: 'Page Légal : les passages sans valeur restent surlignés (25 + la légende, texte du test gratuit B8)', fn: async L => {
     const p = await L.open(L.base('6e')); await L.go(p, '#legal');
     const r = await p.evaluate(() => { const m = [...document.querySelectorAll('#v-legal mark')]; return { n: m.length, b: m.filter(x => /^\[.*\]$/.test(x.textContent.trim())).length }; });
-    assert.deepStrictEqual(r, { n: 33, b: 32 }); } },
+    assert.deepStrictEqual(r, { n: 26, b: 25 }); } },
 ];

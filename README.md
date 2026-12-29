@@ -6,6 +6,6 @@ Version de test (janvier 2027) d'une app web de révision pour les élèves du C
 - `videos/` : les deux vidéos de présentation (parents et élèves).
 - `tests/` : tests automatiques avec Playwright (`npm install`, `npx playwright install chromium webkit`, puis `node tests/run.js`).
 
-Les données des exemples sont fictives (élève « Léa »). La page « CGV et confidentialité » est un brouillon à faire valider par un juriste.
+Les données des exemples sont fictives (élève « Léa »). La page « Conditions du test et confidentialité » est un brouillon à faire valider par un juriste.
 
 En ligne : https://yrogui.github.io/plume-prototype/
