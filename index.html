@@ -34568,7 +34568,7 @@ const VIEWS=['aujourdhui','cours','cahier','moi','parent','legal'];
 let lastView='';
 function route(){let h=location.hash.slice(1);const fx=fromEx&&fromEx.set===set&&fromEx.cur===cur;if(h!=='cours')dropFromEx();if(h==='defi'&&!(S.doneToday[today()]||{}).cahier){h='cahier';history.replaceState(null,'','#cahier')}if(h==='defi'&&(S.doneToday[today()]||{}).bonus&&!bonusMode){h='aujourdhui';history.replaceState(null,'','#aujourdhui');setTimeout(()=>{$('sharedLine').textContent='Défi du jour déjà relevé : reviens demain pour un nouveau !'},0)}if(h==='defi'){h='cahier';if(!bonusMode){bonusMode=true;set=S.bonusDay===today()&&S.bonusQ?[S.bonusQ]:newSet(true);S.bonusDay=today();S.bonusQ=set[0];save();cur=0;renderEx()}}else if(h==='cahier'&&bonusMode&&!practice&&!fx){bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx()}else if(h==='cahier'&&!fx)advanceIfDone()
   const v=VIEWS.includes(h)?h:'aujourdhui';
-  if(v!=='parent'&&v!=='legal'){$('parentLocked').hidden=false;$('parentOpen').hidden=true;$('vidParentCard').hidden=false}
+  if(v!=='parent'){if(!$('parentOpen').hidden){cfAuth=false;try{secHide()}catch(e){}}$('parentLocked').hidden=false;$('parentOpen').hidden=true;$('vidParentCard').hidden=false}   /* A2 : la page Légal verrouille aussi */
   const changed=v!==lastView;
   VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
   if(changed){scrollTo(0,0);const first=!lastView;lastView=v;const hh=document.querySelector('#v-'+v+' h1');if(hh&&!first)hh.focus({preventScroll:true})}
