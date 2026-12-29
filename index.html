@@ -36888,7 +36888,7 @@ function fx8Hint(ex){if(!ex||S.level!=='CP'||!Array.isArray(ex.h)||ex._h8)return
 /* ---- 2. N39 : notion « à retravailler » ---- */
 function fx8Weak(k,v){try{if(!v)return false;if((S.mastered||[]).includes(k))return false;try{if(fxLab(k,v)==='maîtrisée'||fxLab(k,v)==='repères acquis')return false}catch(e){}
   const L=(S.log||[]).filter(l=>l&&l.ex===k&&(l.lv||'6e')===S.level&&l.k!=='défi').slice(0,10);
-  if(L.length>=5)return L.filter(l=>l.ok).length<0.7*L.length;
+  if(L.length>=5)return L.filter(l=>l.ok&&!l.nc).length<0.7*L.length;
   return(+v.k||0)>=2&&(+v.k||0)>(+v.f||0)+(+v.a||0)}catch(e){return false}}
 /* ---- 3. m3 : étiquettes possibles d'un générateur (CE1 GEN 26, CE2 GEN 38 : selon le temps tiré) ---- */
 function fx8Sk(g){if(!fx8Sk.c||fx8Sk.G!==GEN){fx8Sk.c=new Map();fx8Sk.G=GEN}let s=fx8Sk.c.get(g);

@@ -31,3 +31,11 @@ module.exports.push(
     const t = norm(await p.textContent('#cheer'));
     assert.ok(!/Tout juste/.test(t), t); } }
 );
+module.exports.push(
+  { name: 'Suivi du parent : 6 réussites qui ne comptent pas sont « à retravailler »', fn: async L => {
+    const p = await L.open(L.base('6e', { log: [0, 1, 2, 3, 4, 5].map(i => ent(i)), agg: { Fractions: { n: 6, f: 0, a: 0, k: 6 } } }));
+    const r = await L.run(p, `return {w:fx8Weak('Fractions',S.agg['Fractions']),k:(S.agg['Fractions']||{}).k}`);
+    assert.strictEqual(r.k, 6, 'agg'); assert.strictEqual(r.w, true, 'fx8Weak');
+    await L.parent(p); const t = norm(await p.textContent('#parentOpen'));
+    assert.ok(/Fractions[^]{0,80}à retravailler/.test(t), t.slice(t.indexOf('Fractions') - 50, t.indexOf('Fractions') + 200)); } }
+);
