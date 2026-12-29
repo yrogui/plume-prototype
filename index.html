@@ -586,7 +586,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
           <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" id="aiKid" style="margin-top:2px;width:22px;height:22px;flex:none"> <span>Enfant, avec votre aide : « Plume peut envoyer une image de ce que j'écris à un programme qui sait lire, pour m'aider. Je sais que je peux dire non. »</span></label>
           <p class="note" id="aiConsentHelp" style="margin:6px 0 0">Les deux cases sont nécessaires. Seule l'image de la réponse est envoyée, sans prénom, via notre serveur relais qui ne la garde pas. Anthropic ne s'en sert pas pour entraîner ses modèles et la supprime sous 30 jours (plus longtemps seulement en cas d'abus signalé). Si l'IA lit autre chose qu'une réponse (par exemple une confidence), le texte lu n'est ni gardé ni affiché : vous êtes seulement prévenu dans l'espace parent, sans ce qui était écrit ; l'image envoyée suit la même règle que les autres (supprimée par Anthropic sous 30 jours environ). Les réponses tapées au clavier sont aussi vérifiées sur l'appareil, sans IA et sans rien envoyer : si un message inquiétant est repéré, vous êtes prévenu de la même façon, sans voir le texte. Sans accord, votre enfant tape ses réponses au clavier : l'app marche de la même façon. Décocher une case retire l'accord tout de suite. <a href="#legal" data-lg="lg-rgpd">Détails dans Confidentialité</a>.</p>
           <p class="note" id="aiConsentState" aria-live="polite" style="margin:4px 0 0"></p></fieldset>
-        <p class="err" id="goalErr" aria-live="polite"></p><div class="row" id="goalSaveRow"><button class="btn" type="submit">Enregistrer</button><span class="muted" id="saved" aria-live="polite"></span></div>
+        <p class="err" id="goalErr" aria-live="polite"></p><div class="row" id="goalSaveRow"><button class="btn" type="submit">Enregistrer</button><span class="muted" id="saved" aria-live="polite"></span></div><p class="pdnote" id="goalPend" hidden role="status"><b>Modifications non enregistrées.</b> <button type="button" class="linkish" id="goalUndo" style="min-height:44px">Annuler mes modifications</button></p>
         <p class="note">Les accompagnants (l'autre parent, les grands-parents) sont proposés à votre enfant dans « Avec qui révises-tu ? » et pour les récompenses. Pour qu'ils voient aussi les progrès sur leur appareil, utilisez la synchro entre appareils (code famille, plus bas).</p>
       </form>
       <div class="grid" style="align-content:start">
@@ -606,7 +606,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
           <div><label for="rw0">Petite : 1 semaine réussie</label><textarea id="rw0" rows="4" aria-describedby="rwErr" placeholder="Ex. : choisir le film en famille"></textarea></div>
           <div><label for="rw1">Moyenne : 2 semaines réussies de suite</label><textarea id="rw1" rows="4" aria-describedby="rwErr" placeholder="Ex. : inviter un ami à la maison"></textarea></div>
           <div><label for="rw2">Grande : toutes les 4 semaines réussies de suite</label><textarea id="rw2" rows="4" aria-describedby="rwErr" placeholder="Ex. : une sortie de son choix"></textarea></div>
-          <p class="err" id="rwErr" aria-live="polite"></p><div class="row"><button class="btn" type="submit">Enregistrer le menu</button><span class="muted" id="rwSaved" aria-live="polite"></span></div>
+          <p class="err" id="rwErr" aria-live="polite"></p><div class="row"><button class="btn" type="submit">Enregistrer le menu</button><span class="muted" id="rwSaved" aria-live="polite"></span></div><p class="pdnote" id="rwPend" hidden role="status"><b>Modifications non enregistrées.</b> <button type="button" class="linkish" id="rwUndo" style="min-height:44px">Annuler mes modifications</button></p>
         </form>
         <form class="card grid" id="pinForm" novalidate style="gap:10px">
           <h2>Code parent</h2>
@@ -34582,7 +34582,7 @@ const VIEWS=['aujourdhui','cours','cahier','moi','parent','legal'];
 let lastView='';
 function route(){let h=location.hash.slice(1);const fx=fromEx&&fromEx.set===set&&fromEx.cur===cur;if(h!=='cours')dropFromEx();if(h==='defi'&&!(S.doneToday[today()]||{}).cahier){h='cahier';history.replaceState(null,'','#cahier')}if(h==='defi'&&(S.doneToday[today()]||{}).bonus&&!bonusMode){h='aujourdhui';history.replaceState(null,'','#aujourdhui');setTimeout(()=>{$('sharedLine').textContent='Défi du jour déjà relevé : reviens demain pour un nouveau !'},0)}if(h==='defi'){h='cahier';if(!bonusMode){bonusMode=true;set=S.bonusDay===today()&&S.bonusQ?[S.bonusQ]:newSet(true);S.bonusDay=today();S.bonusQ=set[0];save();cur=0;renderEx()}}else if(h==='cahier'&&bonusMode&&!practice&&!fx){bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx()}else if(h==='cahier'&&!fx)advanceIfDone()
   const v=VIEWS.includes(h)?h:'aujourdhui';
-  if(v!=='parent'){if(!$('parentOpen').hidden){cfAuth=false;try{secHide()}catch(e){}}$('parentLocked').hidden=false;$('parentOpen').hidden=true;$('vidParentCard').hidden=false}   /* A2 : la page Légal verrouille aussi */
+  if(v!=='parent'){const wo=!$('parentOpen').hidden;if(wo){cfAuth=false;try{secHide()}catch(e){}}$('parentLocked').hidden=false;$('parentOpen').hidden=true;$('vidParentCard').hidden=false;if(wo)try{pdLockReset()}catch(e){}}   /* A2 : la page Légal verrouille aussi */
   const changed=v!==lastView;
   VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
   if(changed){scrollTo(0,0);const first=!lastView;lastView=v;const hh=document.querySelector('#v-'+v+' h1');if(hh&&!first)hh.focus({preventScroll:true})}
@@ -35344,7 +35344,7 @@ $('goalForm').addEventListener('submit',e=>{e.preventDefault();const kn=$('kidNa
   S.subj=[...document.querySelectorAll('#subjChecks input:checked,#subjChecks input[data-on="1"]')].map(i=>i.value);const voCh=frSetVoie($('level').value==='1re'?$('voie').value:null,true),lvCh=switchLevel($('level').value)||voCh;S.lvChosen=true;if(lvCh){note='Enregistré. Exercices et fiches passés '+(S.level==='1re'?'en '+frLvName():'au niveau '+S.level)+'.';if(S.level!=='6e'&&S.goal&&!goalFoci().length)note+=' Pensez à adapter l\'objectif.'}if(lvCh&&!bonusMode&&!(S.doneToday[today()]||{}).cahier){set=newSet();cur=0;tries=0;hintsUsed=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}else if(!bonusMode&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries&&!runRated()){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}if(voCh&&S.run&&Array.isArray(S.run.set)){try{const bad=e=>!!(e&&e.voie&&e.voie!==frVo());if(S.run.set.some(bad)){let pool=newSet().filter(e=>!bad(e)),k=0;   /* p22/fixes19.py : voie changée */
     S.run.set.forEach((e,i)=>{if(!bad(e))return;let r=pool[k++];for(let j=0;j<20&&!r;j++){pool=newSet().filter(x=>!bad(x));k=0;r=pool[k++]}if(r)S.run.set[i]=r});
     if(Array.isArray(set)&&set!==S.run.set&&!bonusMode)set.forEach((e,i)=>{if(bad(e)&&S.run.set[i]&&!bad(S.run.set[i]))set[i]=S.run.set[i]});if(!bonusMode)renderEx()}}catch(e){}}
-  save();renderParent();$('saved').textContent=note;clearTimeout(window.savedT);window.savedT=setTimeout(()=>$('saved').textContent='',5000)});
+  save();pdClear('goalForm');renderParent();$('saved').textContent=note;clearTimeout(window.savedT);window.savedT=setTimeout(()=>$('saved').textContent='',5000)});
 
 
 ['pinOld','pinNew','pinNew2'].forEach(i=>$(i).addEventListener('input',()=>{$(i).value=$(i).value.replace(/\D/g,'').slice(0,4)}));$('pinAns').addEventListener('input',()=>{$('pinAns').value=$('pinAns').value.replace(/\D/g,'').slice(0,5)});
@@ -35365,7 +35365,7 @@ $('dataDelWord').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDef
 /* retire l'accord IA sur le serveur pour chaque jeton (aiFam, partagé avec la famille, n'est pas touché) ; vrai si tout a marché */
 async function dataRevoke(){const T=[S.aiToken,S.revokePending].filter((t,i,a)=>t&&a.indexOf(t)===i);let ok=true;
   for(const t of T){let r=null;try{r=await relay({action:'revoke',token:t},12000)}catch(e){}if(!(r&&r.ok))ok=false}return ok}
-function dataWipe(){plumeStop=true;try{clearTimeout(syTm);SY.on=false}catch(e){}   /* plus aucune écriture ni synchro avant le rechargement */
+function dataWipe(){plumeStop=true;pdNoWarn=true;try{clearTimeout(syTm);SY.on=false}catch(e){}   /* plus aucune écriture ni synchro avant le rechargement */
   const rm=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(SYNC_OLD)}catch(e){}try{sessionStorage.removeItem('plume-reload-av')}catch(e){}};
   rm();setTimeout(()=>{rm();try{location.reload()}catch(e){}},400)}   /* second passage : un autre onglet a pu réécrire avant d'être prévenu */
 async function dataGo(force){if(plumeStop)return;if(!force&&$('dataDelWord').value.trim().toUpperCase()!=='EFFACER'){dataErr('Tapez EFFACER pour confirmer.');$('dataDelWord').focus();return}
@@ -35461,7 +35461,38 @@ document.addEventListener('click',e=>{if(!e.target.closest('#goalCfg a'))return;
 function renderRewards(){S.rewards.forEach((l,i)=>$('rw'+i).value=l.join('\n'));
   $('claims').innerHTML=S.claims.length?S.claims.slice(0,6).map((c,i)=>`<li><span><b>${esc(c.reward)}</b><br><span class="muted">Semaine du ${new Date(c.week+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} · ${TIERS[c.tier]}</span></span>${c.status==='accordée'?'<span class="tag good">accordée</span>':`<button type="button" class="btn" data-g="${i}" style="min-height:44px;padding:8px 16px">Accorder</button>`}</li>`).join(''):'<li class="muted">Aucune demande pour l\'instant.</li>'}
 $('claims').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.claims[+b.dataset.g].status='accordée';save();renderRewards();tabDot();$('claimsCard').querySelector('h2').setAttribute('tabindex','-1');$('claimsCard').querySelector('h2').focus()});
-$('rewardForm').addEventListener('submit',e=>{e.preventDefault();const nr=[0,1,2].map(i=>$('rw'+i).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8));const em=nr.findIndex(l=>!l.length);[0,1,2].forEach(i=>$('rw'+i).removeAttribute('aria-invalid'));$('rwErr').textContent='';if(em>=0){$('rwErr').textContent='Ajoutez au moins une idée par palier.';$('rw'+em).setAttribute('aria-invalid','true');$('rw'+em).focus();return}S.rewards=nr;S.rwSet=true;save();renderRewards();$('rwSaved').textContent='Menu enregistré.';setTimeout(()=>$('rwSaved').textContent='',2000)});
+$('rewardForm').addEventListener('submit',e=>{e.preventDefault();const nr=[0,1,2].map(i=>$('rw'+i).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8));const em=nr.findIndex(l=>!l.length);[0,1,2].forEach(i=>$('rw'+i).removeAttribute('aria-invalid'));$('rwErr').textContent='';if(em>=0){$('rwErr').textContent='Ajoutez au moins une idée par palier.';$('rw'+em).setAttribute('aria-invalid','true');$('rw'+em).focus();return}S.rewards=nr;S.rwSet=true;save();pdClear('rewardForm');renderRewards();$('rwSaved').textContent='Menu enregistré.';setTimeout(()=>$('rwSaved').textContent='',2000)});
+
+/* B4 : saisie non enregistrée des formulaires « Objectif » et « Récompenses ». Gardée en mémoire seulement (jamais dans
+   localStorage), remise à la prochaine ouverture de l'espace parent ; un nouveau rendu ne l'écrase pas. */
+let pdDraft={},pdBusy=false,pdNoWarn=false,pdAct=Date.now();
+const PD_MSG={goalForm:'goalPend',rewardForm:'rwPend'};
+const pdAny=()=>Object.keys(pdDraft).length>0;
+const pdCtl=f=>[...$(f).querySelectorAll('input,select,textarea')].filter(e=>e.id!=='aiConsent'&&e.id!=='aiKid'&&e.dataset.ch===undefined&&e.type!=='submit'&&e.type!=='button');
+const pdKey=e=>e.closest('#subjChecks')?'sj:'+e.value:e.id;
+function pdSnap(f){const v={};pdCtl(f).forEach(e=>{const k=pdKey(e);if(k)v[k]=e.type==='checkbox'?[e.checked,e.dataset.on||'']:e.value});return{v,ch:f==='goalForm'&&Array.isArray(goalChDraft)?goalChDraft.slice():null}}
+function pdShow(){Object.keys(PD_MSG).forEach(f=>{const p=$(PD_MSG[f]);if(p)p.hidden=!pdDraft[f]})}
+function pdApply(){if($('parentOpen').hidden||!pdAny()){pdShow();return}pdBusy=true;try{
+  const g=pdDraft.goalForm;if(g){const v=g.v;if(v.level!==undefined&&($('level').value!==v.level||$('voie').value!==v.voie)){$('level').value=v.level;if(v.voie!==undefined)$('voie').value=v.voie;$('voie').dispatchEvent(new Event('change',{bubbles:true}))}
+    pdCtl('goalForm').forEach(e=>{const x=v[pdKey(e)];if(x===undefined)return;if(e.type==='checkbox'){e.checked=x[0];if(x[1])e.dataset.on=x[1];else delete e.dataset.on}else e.value=x});
+    goalChDraft=g.ch?g.ch.slice():null;goalUndRender(true)}
+  const r=pdDraft.rewardForm;if(r)pdCtl('rewardForm').forEach(e=>{const x=r.v[pdKey(e)];if(x!==undefined)e.value=x})}
+  finally{pdBusy=false}pdShow()}
+function pdClear(f){delete pdDraft[f];pdShow()}
+/* au verrouillage : les champs reprennent les valeurs enregistrées, la saisie reste en mémoire */
+function pdLockReset(){if(pdAny()&&$('parentOpen').hidden){renderParent();renderRewards()}}
+['input','change'].forEach(t=>document.addEventListener(t,e=>{const el=e.target,f=el&&el.closest&&el.closest('#goalForm,#rewardForm');
+  if(!f||pdBusy||el.id==='aiConsent'||el.id==='aiKid'||$('parentOpen').hidden)return;pdDraft[f.id]=pdSnap(f.id);pdShow()}));
+$('goalUndo').addEventListener('click',()=>{pdClear('goalForm');renderParent();$('kidName').focus()});
+$('rwUndo').addEventListener('click',()=>{pdClear('rewardForm');renderRewards();$('rw0').focus()});
+{const _rp=renderParent;renderParent=function(){const r=_rp.apply(this,arguments);try{pdApply()}catch(e){}return r}}
+{const _rr=renderRewards;renderRewards=function(){const r=_rr.apply(this,arguments);try{pdApply()}catch(e){}return r}}
+$('lockBtn').addEventListener('click',pdLockReset);
+/* avertissement à la fermeture : peu fiable sur iPhone, seulement un filet */
+addEventListener('beforeunload',e=>{if(!pdAny()||pdNoWarn||plumeStop)return;e.preventDefault();e.returnValue='';return''});
+/* verrouillage après 5 minutes sans toucher, taper ni défiler */
+['pointerdown','touchstart','keydown','input','wheel','scroll'].forEach(t=>addEventListener(t,()=>{pdAct=Date.now()},{capture:true,passive:true}));
+setInterval(()=>{if(!$('parentOpen').hidden&&Date.now()-pdAct>3e5)$('lockBtn').click()},5000);
 
 /* ---------- Contrôle demain : écrans (tour 9) ---------- */
 let ctlMsg=null,ctlWho='kid',ctlBack=null,ctlReplOk=false;var ctlMis=false;
@@ -35927,8 +35958,8 @@ async function syRun(why){if(navigator.onLine===false){SY.err='off';sySave();ret
    (rechargée seule hors mission, une fois par version). */
 function syNewer(X,quiet){const v=syObj(X)?Math.floor(+X.av||0):0;if(!(v>SY_APPV))return false;if(!quiet){SY.newer=v;SY.err='new';sySave();syReload()}return true}
 function syReload(){if(!SY.newer||!(SY.newer>SY_APPV))return;let k='';try{k=sessionStorage.getItem('plume-reload-av')||''}catch(e){}if(k===String(SY.newer))return;
-  let busy=true;try{busy=syMidRun()||lastView==='cahier'&&!done&&!(S.doneToday[today()]||{}).cahier}catch(e){busy=false}if(busy)return;
-  try{sessionStorage.setItem('plume-reload-av',String(SY.newer))}catch(e){}setTimeout(()=>{try{location.reload()}catch(e){}},400)}
+  let busy=true;try{busy=pdAny()||syMidRun()||lastView==='cahier'&&!done&&!(S.doneToday[today()]||{}).cahier}catch(e){busy=false}if(busy)return;
+  try{sessionStorage.setItem('plume-reload-av',String(SY.newer))}catch(e){}pdNoWarn=true;setTimeout(()=>{try{location.reload()}catch(e){}},400)}
 function syGone(){clearTimeout(syTm);syReset({gone:1});sySave()}
 /* « Code oublié ? » : dernier paquet envoyé avec l'état d'avant la réinitialisation et un marqueur (date, appareil anonyme),
    puis la synchro s'arrête ici. Rien n'est effacé ailleurs ; les autres appareils affichent la date dans l'espace parent. */
