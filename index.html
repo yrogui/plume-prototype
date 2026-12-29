@@ -35200,7 +35200,7 @@ function aiAsk(ex,r,gen){const v=String(r.reponse_finale||r.lu||'');aiPend={ex,g
 addEventListener('hashchange',()=>{if(location.hash==='#cahier')return;aiGen++;if(aiPend||aiBusy){aiPend=null;$('fb').className='feedback';$('fb').innerHTML=''}});
 $('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('checkBtn');b.disabled=true;fb('wait','Je lis ta copie…');const gen=++aiGen;aiBusy=true;
   let r;try{r=await readCopy(ex)}finally{aiBusy=false;b.disabled=false}
-  if(gen!==aiGen||set[cur]!==ex){if(r&&!r.err&&!r.demo){if(r.kind==='concern')cfNote(r.level);else{const w=cfWords((r.lu||'')+' '+(r.reponse_finale||''),ex);if(w)cfNote(w)}}return}
+  if(gen!==aiGen||set[cur]!==ex||done){if(r&&!r.err&&!r.demo){if(r.kind==='concern')cfNote(r.level);else{const w=cfWords((r.lu||'')+' '+(r.reponse_finale||''),ex);if(w)cfNote(w)}}return}
   if(r.err){fb('wait',esc(r.err));const d=$('typed').closest('details');if(d)d.open=true;return}
   if(r.demo){const d=$('typed').closest('details');d.open=true;fb('wait','Je n\'arrive pas à lire ta copie pour le moment. Tape ta réponse dans la case.');requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true})});return}
   if(r.kind==='concern'){cfConcern(r.level);return}   /* tour 14 : rien de lu n'est affiché ni gardé */

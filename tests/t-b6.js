@@ -46,4 +46,9 @@ module.exports = [
     await draw(p);
     await L.run(p, `$('checkBtn').click();cur=2;S.run.cur=2;renderEx();return 1`); await p.waitForTimeout(600);
     s = await st(p); assert.strictEqual(s.cf, 1, 'confidence tardive non enregistrée'); assert.ok(!/119|tracasse/.test(s.fb), 'message affiché sur un autre exercice'); } },
+  { name: 'Réponse tapée pendant la lecture : la lecture arrivée ensuite n\'efface pas la fin de l\'exercice', fn: async L => {
+    const { p, box, ans } = await setup(L); box.r = { ok: true, kind: 'answer', lu: ans, reponse_finale: ans, confiance: 0.9 };
+    await draw(p); await L.run(p, `$('checkBtn').click();judge(set[0],String(set[0].ans),true);return 1`); await p.waitForTimeout(600);
+    const s = await st(p); assert.strictEqual(s.yes, false, 'question affichée après la fin de l\'exercice'); assert.strictEqual(s.log, 1);
+    assert.ok(await p.evaluate(() => !!document.getElementById('nextBtn')), 'plus de bouton pour continuer'); } },
 ];
