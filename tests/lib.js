@@ -14,6 +14,7 @@ exports.start = async (moteur = 'chromium') => {
   // relay(corps, url) renvoie la réponse simulée ; sans relay, tout appel réseau est coupé.
   L.open = async (state, { size = [390, 664], day = '2027-01-11', relay } = {}) => {
     const c = await br.newContext({ viewport: { width: size[0], height: size[1] }, hasTouch: true });
+    c.setDefaultTimeout(60000); c.setDefaultNavigationTimeout(120000);
     const p = await c.newPage(); p.on('pageerror', e => L.errs.push(e.message));
     await c.route(/^https?:/, async r => { if (!relay) return r.abort();
       let b = {}; try { b = JSON.parse(r.request().postData() || '{}'); } catch (e) {}
