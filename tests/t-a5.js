@@ -23,3 +23,11 @@ module.exports = [
     }
     assert.ok(n >= 3, 'trop peu de classes avec un défi à choix : ' + n); } },
 ];
+// Ligne du journal : réussite qui ne compte pas (question à choix réussie après une erreur).
+const ent = (i, o = {}) => ({ id: 'l' + i, ts: Date.parse('2027-01-11T16:00:00') - i * 60000, d: '2027-01-11', t: '16:00', lv: '6e', ex: 'Fractions', ok: true, tries: 2, h: 0, with: 'En solo', k: 'mission', nc: 1, ...o });
+module.exports.push(
+  { name: 'Page « Moi » : pas de « Tout juste du premier coup » après une erreur', fn: async L => {
+    const p = await L.open(L.base('6e', { log: [ent(0), ent(1, { tries: 1, nc: undefined })] })); await L.go(p, '#moi');
+    const t = norm(await p.textContent('#cheer'));
+    assert.ok(!/Tout juste/.test(t), t); } }
+);

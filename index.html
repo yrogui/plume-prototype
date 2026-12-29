@@ -36102,7 +36102,7 @@ function fxCarteFr(){const h=$('carteH'),mc=h&&h.closest('.card');if(!mc)return;
   $('skillsFr').innerHTML=F.chapters.map(x=>`<div class="skill ${S.mastered.includes(x)?'m':(S.log.some(l=>l.ex===x&&(l.lv||'6e')===S.level)?'c':'')}">${esc(x)}</div>`).join('')}
 function fxMoiStats_t20(){const K=['Maths','Français'].filter(k=>SUBJECTS[k]),on=K.filter(k=>(S.subj||[]).indexOf(k)>=0),L=on.length?on:K.slice(0,1);
   return L.map(k=>{const C=SUBJECTS[k].chapters;return[S.mastered.filter(x=>C.includes(x)).length+' / '+C.length,k==='Maths'?'notions de maths maîtrisées':'notions de français maîtrisées']})}
-function fxCheer(){const T=S.tot||{},all=(+T.first||0)>=(+T.ok||0)&&!(S.log||[]).some(l=>l&&l.ok===false&&l.k!=='défi');
+function fxCheer(){const T=S.tot||{},all=(+T.first||0)>=(+T.ok||0)&&!(S.log||[]).some(l=>l&&(l.ok===false||l.nc)&&l.k!=='défi');
   return all?'Tout juste du premier coup : bravo, continue comme ça !':'Une réponse écrite juste compte, même après une erreur ou un indice. Une question à choix compte quand tu la réussis du premier coup.'}
 function fxWk(n,g){return n>g?g+'/'+g+' +'+(n-g):n+'/'+g}
 /* objectif : chapitres en plus (brevet, épreuve anticipée, futur, présent) */
