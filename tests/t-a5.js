@@ -1,0 +1,25 @@
+// A5 : retouches du lot A (défi rechargé, page « Moi », suivi et journal du parent).
+const assert = require('assert');
+const H = `
+  const ch=e=>{const o=fxOpts(e,1);return o?{n:o.opts.length,read:i=>String(i+1)}:null};
+  const good=e=>{const c=ch(e);for(let i=0;i<c.n;i++)if(verify(e,c.read(i)))return i;return -1};
+  const bad=e=>{const c=ch(e);for(let i=0;i<c.n;i++)if(!verify(e,c.read(i)))return i;return -1};
+  const tap=(e,i)=>judge(e,ch(e).read(i),'qc');
+  const okQ=e=>!!ch(e)&&good(e)>=0&&bad(e)>=0;`;
+const norm = s => s.replace(/[  ]/g, ' ').replace(/’/g, "'");
+module.exports = [
+  { name: 'Défi de la 5e à la 1re : une erreur reste une erreur après rechargement', fn: async L => {
+    let n = 0;
+    for (const lv of ['5e', '4e', '3e', '2nde', '1re']) {
+      const p = await L.open(L.base(lv, { doneToday: { '2027-01-11': { cahier: true, fiche: true } } }));
+      const found = await L.run(p, `${H} for(let k=0;k<400;k++){const e=newSet(true)[0];if(e&&e.s==='Défi'&&okQ(e)){S.bonusDay=today();S.bonusQ=e;save();return true}}return false`);
+      if (!found) continue; n++;
+      await p.reload(); await p.waitForTimeout(250); await L.go(p, '#defi');
+      const a = await L.run(p, `${H} const e=set[0];if(!bonusMode||e.s!=='Défi')return 'pas de défi';tap(e,bad(e));return tries`);
+      assert.strictEqual(a, 1, lv + ' : ' + a);
+      await p.reload(); await p.waitForTimeout(250); await L.go(p, '#defi');
+      const r = await L.run(p, `${H} const e=set[0];tap(e,good(e));return {ok:S.log[0].ok,nc:S.log[0].nc,k:S.log[0].k,pts:S.lastPts}`);
+      assert.deepStrictEqual([r.ok, r.nc, r.k, !!r.pts], [true, 1, 'défi', false], lv + ' : ' + JSON.stringify(r));
+    }
+    assert.ok(n >= 3, 'trop peu de classes avec un défi à choix : ' + n); } },
+];
