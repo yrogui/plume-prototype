@@ -1,0 +1,418 @@
+{
+ "CE1": {
+  "kid": "Léa",
+  "goal": "les fractions",
+  "date": "",
+  "perWeek": "3",
+  "minutes": "15",
+  "subj": [
+   "Maths",
+   "Français",
+   "Anglais"
+  ],
+  "helpers": "",
+  "with": "",
+  "days": [],
+  "log": [
+   {
+    "id": "lmyn6l9w08oztuc",
+    "ts": 1799424001872,
+    "d": "2027-01-08",
+    "t": "17:00",
+    "lv": "CE1",
+    "ex": "Nombres jusqu'à 1 000",
+    "nk": "ce1-num-lire",
+    "ok": true,
+    "tries": 1,
+    "h": 0,
+    "with": "En solo",
+    "a": "30",
+    "x": "30",
+    "k": "mission",
+    "p": 0,
+    "q": "b42vjn.1sk3o2p.69"
+   }
+  ],
+  "claims": [],
+  "rewards": [
+   [
+    "Une histoire de plus"
+   ],
+   [],
+   []
+  ],
+  "mastered": [],
+  "doneToday": {},
+  "me": "",
+  "noAI": true,
+  "level": "CE1",
+  "lvChosen": true,
+  "goalSet": true,
+  "agg": {
+   "Nombres jusqu'à 1 000": {
+    "f": 1,
+    "a": 0,
+    "k": 0,
+    "n": 1
+   }
+  },
+  "vMa": 1,
+  "start": "2027-01-04",
+  "pinSet": true,
+  "aiConsent": false,
+  "device": "p-129d89e6-36e5-4e0f-a575-6e3aaad40650",
+  "mRw2": 1,
+  "mR3": 1,
+  "mPapa": 1,
+  "mR10b": 1,
+  "mR10": 1,
+  "tot": {
+   "ok": 1,
+   "first": 1,
+   "persev": 0,
+   "nohint": 1,
+   "en": false,
+   "ia": false,
+   "fam": false,
+   "free": 0
+  },
+  "badges": [],
+  "mR9": 1,
+  "pwLog": [
+   {
+    "from": "2000-01-01",
+    "n": 3
+   }
+  ],
+  "bonusSeen": [],
+  "ctl": {},
+  "ctlHist": [],
+  "ctlBoost": {},
+  "ctlDel": {},
+  "mFr": 1,
+  "lvData": {},
+  "withDay": "2027-01-08",
+  "withT": 0,
+  "mRecQ": [
+   [
+    "q10m37yh",
+    20826,
+    0
+   ]
+  ],
+  "recQ": [
+   [
+    "q10m37yh",
+    20826,
+    0
+   ]
+  ],
+  "mFdL": {
+   "CE1": {
+    "d": "2027-01-08",
+    "nk": "ce1-num-lire",
+    "p": ""
+   }
+  },
+  "run": {
+   "d": "2027-01-08",
+   "set": [
+    {
+     "s": "Maths",
+     "nk": "ce1-num-lire",
+     "skill": "Nombres jusqu'à 1 000",
+     "q": "Complète : 500 + … + 7 = 537",
+     "help": "Écris le nombre qui manque.",
+     "type": "num",
+     "ans": 30,
+     "show": "30",
+     "h": [
+      "Chaque nombre donne la valeur d'un chiffre.",
+      "Regarde le chiffre des dizaines dans 537."
+     ],
+     "sol": "537 = 500 + 30 + 7. Il manque 30."
+    },
+    {
+     "s": "Français",
+     "nk": "ce1fr-acc-gn",
+     "skill": "Les accords dans le groupe nominal",
+     "q": "Écoute et écris la phrase.",
+     "help": "Écris toute la phrase, avec les accents. Tu peux la réécouter.",
+     "type": "word",
+     "cmp": "phrase",
+     "a": "Mes cousins regardent la télévision.",
+     "alt": [],
+     "ans": "Mes cousins regardent la télévision.",
+     "show": "Mes cousins regardent la télévision.",
+     "ecoute": "Mes cousins regardent la télévision.",
+     "h": [
+      "Cherche le nom du groupe sujet : est-il au singulier ou au pluriel ?",
+      "Au pluriel, le nom et l'adjectif prennent un s (ou un x), et le verbe se termine par -nt. Vérifie aussi les accents."
+     ],
+     "sol": "On écrit : « Mes cousins regardent la télévision. » Le groupe sujet est au pluriel : le nom et l'adjectif prennent la marque du pluriel (s ou x), et le verbe se termine par -nt."
+    },
+    {
+     "s": "Anglais",
+     "skill": "Noël et les fêtes",
+     "q": "Ta sœur souffle ses bougies. Que dis-tu ? Écoute et choisis. 1) Merry Christmas! 2) Happy birthday! 3) Happy Halloween!",
+     "help": "Écris le numéro de la bonne réponse : 1, 2 ou 3.",
+     "type": "num",
+     "ans": 2,
+     "show": "2",
+     "h": [
+      "Quelle fête est-ce ?",
+      "Relis la fiche « Noël et les fêtes »."
+     ],
+     "sol": "Ta sœur souffle ses bougies : « Happy birthday! » (réponse 2)",
+     "say": "One: Merry Christmas. Two: Happy birthday. Three: Happy Halloween."
+    }
+   ],
+   "cur": 0,
+   "ok": 1,
+   "sg": "8d67s3.bu9ywz.74",
+   "tries": 0,
+   "hints": 0,
+   "doneIdx": 0
+  },
+  "sy": {
+   "mt": {}
+  },
+  "sySeen": {},
+  "cfz": {},
+  "fday": {
+   "d": "2027-01-08",
+   "by": {
+    "CE1": "ce1-num-lire"
+   }
+  },
+  "pin": "1379",
+  "pinAt": 1799424001434,
+  "pinHist": [
+   {
+    "t": 1799424001434,
+    "k": "choisi"
+   }
+  ],
+  "concerns": [
+   {
+    "t": 1799337601653,
+    "seen": true,
+    "seenAt": 1799420401653,
+    "lv": "léger",
+    "id": "c1"
+   }
+  ],
+  "lastPts": true,
+  "lastKind": "mission",
+  "newBadges": []
+ },
+ "6e": {
+  "kid": "Léa",
+  "goal": "les fractions",
+  "date": "",
+  "perWeek": "3",
+  "minutes": "15",
+  "subj": [
+   "Maths",
+   "Français",
+   "Anglais"
+  ],
+  "helpers": "",
+  "with": "",
+  "days": [],
+  "log": [
+   {
+    "id": "lmyn6l9wq7mj1lj",
+    "ts": 1799424001898,
+    "d": "2027-01-08",
+    "t": "17:00",
+    "lv": "6e",
+    "ex": "Triangles",
+    "nk": "six-tri-particuliers",
+    "ok": true,
+    "tries": 1,
+    "h": 0,
+    "with": "En solo",
+    "a": "60°",
+    "x": "60°",
+    "k": "mission",
+    "p": 0,
+    "q": "z1ie2g.gd1um0.114"
+   }
+  ],
+  "claims": [],
+  "rewards": [
+   [
+    "Une histoire de plus"
+   ],
+   [],
+   []
+  ],
+  "mastered": [],
+  "doneToday": {},
+  "me": "",
+  "noAI": true,
+  "level": "6e",
+  "lvChosen": true,
+  "goalSet": true,
+  "agg": {
+   "Triangles": {
+    "f": 1,
+    "a": 0,
+    "k": 0,
+    "n": 1
+   }
+  },
+  "vMa": 1,
+  "start": "2027-01-04",
+  "pinSet": true,
+  "aiConsent": false,
+  "device": "p-41224ec5-f31d-49c2-b7be-e1e1f40f8705",
+  "mRw2": 1,
+  "mR3": 1,
+  "mPapa": 1,
+  "mR10b": 1,
+  "mR10": 1,
+  "tot": {
+   "ok": 1,
+   "first": 1,
+   "persev": 0,
+   "nohint": 1,
+   "en": false,
+   "ia": false,
+   "fam": false,
+   "free": 0
+  },
+  "badges": [],
+  "mR9": 1,
+  "pwLog": [
+   {
+    "from": "2000-01-01",
+    "n": 3
+   }
+  ],
+  "bonusSeen": [],
+  "ctl": {},
+  "ctlHist": [],
+  "ctlBoost": {},
+  "ctlDel": {},
+  "mFr": 1,
+  "lvData": {},
+  "withDay": "2027-01-08",
+  "withT": 0,
+  "mRecQ": [
+   [
+    "q1uwem1x",
+    20826,
+    0
+   ]
+  ],
+  "recQ": [
+   [
+    "q1uwem1x",
+    20826,
+    0
+   ]
+  ],
+  "mFdL": {
+   "6e": {
+    "d": "2027-01-08",
+    "nk": "six-tri-particuliers",
+    "p": ""
+   }
+  },
+  "run": {
+   "d": "2027-01-08",
+   "set": [
+    {
+     "s": "Maths",
+     "nk": "six-tri-particuliers",
+     "skill": "Triangles",
+     "q": "Un triangle a ses trois côtés de même longueur. Combien mesure chacun de ses angles ?",
+     "help": "Réponds en degrés.",
+     "type": "num",
+     "ans": 60,
+     "show": "60°",
+     "h": [
+      "Ce triangle est équilatéral : ses trois angles sont égaux.",
+      "La somme des trois angles est 180°."
+     ],
+     "sol": "180° ÷ 3 = 60°."
+    },
+    {
+     "s": "Français",
+     "nk": "6e-fr-accord-verbe",
+     "skill": "Les accords",
+     "q": "Écoute et écris la phrase.",
+     "help": "Écris toute la phrase, avec les accents. Tu peux la réécouter.",
+     "type": "word",
+     "cmp": "phrase",
+     "a": "Les Grecs fabriquèrent un immense cheval de bois.",
+     "alt": [],
+     "ans": "Les Grecs fabriquèrent un immense cheval de bois.",
+     "show": "Les Grecs fabriquèrent un immense cheval de bois.",
+     "ecoute": "Les Grecs fabriquèrent un immense cheval de bois.",
+     "h": [
+      "Au passé simple : -a / -èrent (verbes en -er), -it / -irent, -ut / -urent.",
+      "Les noms propres (personnes, lieux, peuples) prennent une majuscule."
+     ],
+     "sol": "« fabriquèrent » : passé simple du 1er groupe, accordé avec le sujet « les Grecs » (nom de peuple : majuscule)."
+    },
+    {
+     "s": "Anglais",
+     "skill": "Le caractère",
+     "q": "Écris en anglais l'adjectif de caractère : paresseux.",
+     "help": "Un seul mot, en anglais.",
+     "type": "word",
+     "ans": "lazy",
+     "loose": [
+      "lazy"
+     ],
+     "show": "lazy",
+     "h": [
+      "Relis la fiche « Décrire le caractère ».",
+      "Le mot commence par « l » et a 4 lettres."
+     ],
+     "sol": "Paresseux se dit lazy."
+    }
+   ],
+   "cur": 0,
+   "ok": 1,
+   "sg": "kpyd9h.1rosxev.72",
+   "tries": 0,
+   "hints": 0,
+   "doneIdx": 0
+  },
+  "sy": {
+   "mt": {}
+  },
+  "sySeen": {},
+  "cfz": {},
+  "fday": {
+   "d": "2027-01-08",
+   "by": {
+    "6e": "six-tri-particuliers"
+   }
+  },
+  "pin": "1379",
+  "pinAt": 1799424001467,
+  "pinHist": [
+   {
+    "t": 1799424001467,
+    "k": "choisi"
+   }
+  ],
+  "concerns": [
+   {
+    "t": 1799337601680,
+    "seen": true,
+    "seenAt": 1799420401680,
+    "lv": "léger",
+    "id": "c1"
+   }
+  ],
+  "lastPts": true,
+  "lastKind": "mission",
+  "newBadges": []
+ }
+}
