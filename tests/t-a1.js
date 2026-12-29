@@ -71,6 +71,20 @@ module.exports = [
     const r = await L.run(p, choiceMission + `go(0);const e=set[0];tap(e,bad(e));tap(e,good(e));const d=document.createElement('div');d.innerHTML=$('fb').innerHTML;
       d.querySelectorAll('.cpecho,button,.row,svg,script,style').forEach(n=>n.remove());return cpFbParts(cpPunct(d),e).map(x=>x[1]).join(' ')`);
     assert.ok(/La prochaine fois, essaie du premier coup/.test(r), r); } },
+  { name: 'Second onglet ouvert : une erreur reste une erreur', fn: async L => {
+    const p = await L.open(L.base('4e')); await L.go(p, '#cahier');
+    const g = await L.run(p, `${choiceMission} go(0);return [good(set[0]),bad(set[0])]`);
+    const p2 = await p.context().newPage(); await p2.goto(p.url()); await p2.waitForTimeout(500);
+    await L.run(p, `${H} tap(set[0],${g[1]})`); await p.waitForTimeout(300);
+    await L.go(p2, '#cahier');
+    const r = await L.run(p2, `${H} tap(set[cur],${g[0]});return {ok:S.run.ok,pts:S.lastPts,nc:S.log[0].nc}`);
+    assert.deepStrictEqual(r, { ok: 0, pts: false, nc: 1 }); } },
+  { name: 'Après une erreur, la mission n\'est pas retirée (contrôle, réglages, synchro)', fn: async L => {
+    const p = await L.open(L.base('CE1')); await L.go(p, '#cahier');
+    const r = await L.run(p, `${choiceMission} go(0);const e=set[0];tap(e,bad(e));
+      bonusMode=true;practice=true;set=[find(x=>!ch(x),1)[0]];cur=0;renderEx();next();
+      ctlRefreshRun();const a=set[0].q===e.q;fxRunRedo();const b=set[0].q===e.q;fx9Redo();const c=set[0].q===e.q;return [a,b,c,fx20St(S.run)]`);
+    assert.deepStrictEqual(r, [true, true, true, true]); } },
   { name: 'Simulation : 300 missions au hasard par classe : validation sous 15 %', fn: async L => {
     const out = {};
     for (const lv of ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re']) {

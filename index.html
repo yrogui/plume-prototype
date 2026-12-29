@@ -867,7 +867,7 @@ if(typeof S.date!=='string'||S.date&&!/^\d{4}-\d\d-\d\d$/.test(S.date))S.date=''
 if(!S.mR10){if(!S.goalSet){if(/^\s*(Papa, )?Papa, Maman, Mamie, Papi\s*$/.test(S.helpers||''))S.helpers='';if(/^Être à l'aise avec les fractions avant le prochain contrôle$/.test(S.goal||''))S.goal=''}if(!S.rwSet&&Array.isArray(S.rewards)&&/Choisir l'activité du dimanche/.test(JSON.stringify(S.rewards))&&/Grasse matinée d'une heure le week-end/.test(JSON.stringify(S.rewards))&&!S.goalSet)S.rewards=[[],[],[]];S.mR10=1}
 if(!Array.isArray(S.rewards)||S.rewards.length!==3)S.rewards=[[],[],[]];S.rewards=S.rewards.map(l=>Array.isArray(l)?l:[]);if(typeof S.helpers!=='string')S.helpers='';if(typeof S.goal!=='string')S.goal='';
 if(!S.start||!/^\d{4}-\d\d-\d\d$/.test(S.start))S.start=(Array.isArray(S.days)&&S.days.length?[...S.days].sort()[0]:today());
-if(!S.tot){const ok=S.log.filter(l=>l.ok&&!l.nc);S.tot={ok:ok.length,first:ok.filter(l=>l.tries===1).length,persev:ok.filter(l=>l.tries>1).length,nohint:ok.filter(l=>l.tries===1&&!l.h).length,en:S.log.some(l=>l.ok&&l.ex==='Be (présent)'),ia:S.log.some(l=>l.ok&&l.ex==='Comprendre l\'IA'),fam:S.log.some(l=>l.ok&&l.with&&l.with!=='En solo')}}
+if(!S.tot){const ok=S.log.filter(l=>l.ok&&!l.nc);S.tot={ok:ok.length,first:ok.filter(l=>l.tries===1).length,persev:ok.filter(l=>l.tries>1).length,nohint:ok.filter(l=>l.tries===1&&!l.h).length,en:S.log.some(l=>l.ok&&!l.nc&&l.ex==='Be (présent)'),ia:S.log.some(l=>l.ok&&!l.nc&&l.ex==='Comprendre l\'IA'),fam:S.log.some(l=>l.ok&&!l.nc&&l.with&&l.with!=='En solo')}}
 if(!S.agg){S.agg={};S.log.forEach(l=>{if(l.ex==='Question piège')return;const b=S.agg[l.ex]=S.agg[l.ex]||{f:0,a:0,k:0,n:0};b.n++;!l.ok||l.nc?b.k++:l.tries===1&&!l.h?b.f++:b.a++})}
 if(!S.badges)S.badges=[];if(!S.mR9){S.mastered=Object.keys(S.agg).filter(k=>{const v=S.agg[k];return k!=='Question piège'&&v.f>=3&&v.k<=1&&v.f>=0.7*(v.f+v.a+v.k)});S.tot.free=S.tot.free||0;S.mR9=1}
 if(!S.pwLog)S.pwLog=[{from:'2000-01-01',n:+S.perWeek}];
@@ -35136,6 +35136,8 @@ function reAsk(ex,read){if(ex&&ex.type==='mx')return mxAsk(ex,read);const r=Stri
 /* A1 : réponses proposées à l'écran (boutons, ou numéro à taper) : elles se trouvent en essayant */
 function estChoix(ex){try{return!!ex&&(!!fxOpts(ex,1)||S.level==='CP'&&Array.isArray(ex.choix)&&ex.choix.length>=2)}catch(e){return false}}
 let rateBy=null;
+/* mission marquée par une erreur à une question à choix : elle compte comme commencée (pas retirée) */
+function runRated(r){r=r||S.run;return!!r&&Array.isArray(r.set)&&r.set.some(e=>e&&e._rate)}
 function judge(ex,read,typed){
   if(done)return;const _mx=!!ex&&ex.type==='mx',_mk=_mx&&(verify(ex,read)||(ex.s==='Anglais'||!!ex.en)&&!DUNNO.test(String(read)));   /* tour 23 : « I think », « Where … ? » sont des réponses */
   if(!_mk&&!fx9Ph(ex)&&DUNNO.test(String(read))){fb('wait',hintsUsed<2&&!done?'<b>Pas grave !</b><span>Touche « Un indice » juste en dessous : on cherche ensemble.</span>':'<b>Pas grave !</b><span>Relis tes indices et tente quelque chose : se tromper, ça compte aussi pour apprendre.</span>');if(typed===true)$('typed').select();return}
@@ -35144,7 +35146,7 @@ function judge(ex,read,typed){
   if(!verify(ex,read)&&fxQcType(ex,read)==='acc'){if(typed===true)$('typed').select();fb('wait','<b>Presque : vérifie les accents.</b><span>Recopie la réponse avec ses accents, ou touche-la (ou tape son numéro).</span>');return}   /* tour 20 */
   if(!hasAnswer(ex,read)){if(typed===true)$('typed').focus();fb('wait',ex.type==='word'?`<b>Je ne trouve pas de réponse.</b><span>${ex.skill==='Present simple'?'Écris le verbe conjugué.':ex.cands&&candsShown(ex).some(x=>x!==ex.ans&&!(ex.alts||[]).includes(x))?'Écris un de ces mots : '+esc(candsShown(ex).map(x=>(ex.aff&&ex.aff[x])||x).join(', '))+'.':'Écris un mot.'}</span>`:fxNoAns(ex));return}
   if(!verify(ex,read)){const ra=reAsk(ex,read);if(ra){fb('wait',ra);if(typed===true)$('typed').select();return}}
-  tries++;const ok=verify(ex,read);const day=today();const ch=estChoix(ex);rateBy=null;if(!ok&&ch&&!ex._rate){ex._rate=1;rateBy=ex}const compte=ok&&(!ch||tries===1&&!ex._rate);const stamp=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  tries++;const ok=verify(ex,read);const day=today();const ch=estChoix(ex);rateBy=null;if(!ok&&ch&&!ex._rate){ex._rate=1;rateBy=ex}const tw=!bonusMode&&S.run&&Array.isArray(S.run.set)&&S.run.set[cur]&&S.run.set[cur]!==ex&&S.run.set[cur].q===ex.q?S.run.set[cur]:null;if(!ok&&ch&&tw)tw._rate=1;const compte=ok&&(!ch||tries===1&&!ex._rate&&!(tw&&tw._rate));   /* tw : copie gardée de la mission (autre onglet) */const stamp=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   const last=!bonusMode&&cur===set.length-1;freeRun=!bonusMode&&!!(S.doneToday[day]||{}).cahier;
   const finish=()=>{done=true;$('typed').disabled=true;$('typedBtn').disabled=true;$('checkBtn').hidden=true;$('hintBtn').hidden=true;
     const isDefi=bonusMode&&ex.s==='Défi',firstBonus=isDefi&&!(S.doneToday[day]||{}).bonus;
@@ -35335,7 +35337,7 @@ let logAll=false;$('sessionLog').addEventListener('click',e=>{if(e.target.closes
 $('goalForm').addEventListener('submit',e=>{e.preventDefault();const kn=$('kidName').value.trim();const gt=$('goalText').value.trim(),gd=$('goalDate').value,subs=[...document.querySelectorAll('#subjChecks input:checked:not(:disabled)')];const bad=!kn?['kidName','Écrivez le prénom de l\'élève.']:!$('level').value?['level','Choisissez la classe (du CP à la 1re).']:gd&&gd<today()?['goalDate','Choisissez une date à venir, ou laissez la date vide.']:!subs.length?['subjChecks','Choisissez au moins une matière.']:null;
   ['kidName','level','goalText','goalDate'].forEach(i=>$(i).removeAttribute('aria-invalid'));if(bad){const el=bad[0]==='subjChecks'?document.querySelector('#subjChecks input'):$(bad[0]);const box=bad[0]==='subjChecks'?$('subjChecks').closest('fieldset'):el.closest('div')||el;box.after($('goalErr'));$('goalErr').textContent=bad[1];if(bad[0]!=='subjChecks')el.setAttribute('aria-invalid','true');el.focus({preventScroll:true});requestAnimationFrame(()=>{(box.getBoundingClientRect().height<innerHeight*.6?box:el).scrollIntoView({block:'center'});$('goalErr').scrollIntoView({block:'nearest'})});return}$('goalErr').textContent='';$('goalSaveRow').before($('goalErr'));$('kidName').removeAttribute('aria-invalid');S.kid=kn;const g0=S.goal,set0=S.goalSet;const lvG=$('level').value,gc0=JSON.stringify(S.goalCh&&S.goalCh[lvG]);goalChSave(lvG);const gcN=(S.goalCh[lvG]||[]).length;S.goal=gt;S.date=(gt||gcN)&&gd?gd:'';if(g0!==S.goal||!set0||gc0!==JSON.stringify(S.goalCh[lvG])){S.fday=null;S.ctlFd=null}if(S.rwSet===undefined&&S.rewards.some(l=>l.length))S.rwSet=true;S.perWeek=$('perWeek').value;S.minutes=$('minutes').value;S.helpers=$('helpers').value;S.me=$('me').value.trim();const wasSet=S.goalSet;S.goalSet=true;
   const npw=+S.perWeek;let note='Enregistré.';if(npw!==pw(-1)||npw!==pw(0)){const nm=ymd(monday(!wasSet||inWeek(0)===0?0:-1));S.pwLog=S.pwLog.filter(x=>x.from<nm);S.pwLog.push({from:nm,n:npw});if(npw!==pw(0))note='Enregistré. Missions par semaine : effet lundi prochain.'}
-  S.subj=[...document.querySelectorAll('#subjChecks input:checked,#subjChecks input[data-on="1"]')].map(i=>i.value);const voCh=frSetVoie($('level').value==='1re'?$('voie').value:null,true),lvCh=switchLevel($('level').value)||voCh;S.lvChosen=true;if(lvCh){note='Enregistré. Exercices et fiches passés '+(S.level==='1re'?'en '+frLvName():'au niveau '+S.level)+'.';if(S.level!=='6e'&&S.goal&&!goalFoci().length)note+=' Pensez à adapter l\'objectif.'}if(lvCh&&!bonusMode&&!(S.doneToday[today()]||{}).cahier){set=newSet();cur=0;tries=0;hintsUsed=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}else if(!bonusMode&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}if(voCh&&S.run&&Array.isArray(S.run.set)){try{const bad=e=>!!(e&&e.voie&&e.voie!==frVo());if(S.run.set.some(bad)){let pool=newSet().filter(e=>!bad(e)),k=0;   /* p22/fixes19.py : voie changée */
+  S.subj=[...document.querySelectorAll('#subjChecks input:checked,#subjChecks input[data-on="1"]')].map(i=>i.value);const voCh=frSetVoie($('level').value==='1re'?$('voie').value:null,true),lvCh=switchLevel($('level').value)||voCh;S.lvChosen=true;if(lvCh){note='Enregistré. Exercices et fiches passés '+(S.level==='1re'?'en '+frLvName():'au niveau '+S.level)+'.';if(S.level!=='6e'&&S.goal&&!goalFoci().length)note+=' Pensez à adapter l\'objectif.'}if(lvCh&&!bonusMode&&!(S.doneToday[today()]||{}).cahier){set=newSet();cur=0;tries=0;hintsUsed=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}else if(!bonusMode&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries&&!runRated()){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}if(voCh&&S.run&&Array.isArray(S.run.set)){try{const bad=e=>!!(e&&e.voie&&e.voie!==frVo());if(S.run.set.some(bad)){let pool=newSet().filter(e=>!bad(e)),k=0;   /* p22/fixes19.py : voie changée */
     S.run.set.forEach((e,i)=>{if(!bad(e))return;let r=pool[k++];for(let j=0;j<20&&!r;j++){pool=newSet().filter(x=>!bad(x));k=0;r=pool[k++]}if(r)S.run.set[i]=r});
     if(Array.isArray(set)&&set!==S.run.set&&!bonusMode)set.forEach((e,i)=>{if(bad(e)&&S.run.set[i]&&!bad(S.run.set[i]))set[i]=S.run.set[i]});if(!bonusMode)renderEx()}}catch(e){}}
   save();renderParent();$('saved').textContent=note;clearTimeout(window.savedT);window.savedT=setTimeout(()=>$('saved').textContent='',5000)});
@@ -35505,7 +35507,7 @@ function ctlRate(r){const c=ctlOf();if(!c)return;const x=ctlX(c);S.ctlHist=[{lv:
   save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus());cpCtlSay()}
 function ctlBoostAns(yes){const m=ctlMsg;if(!m)return;if(yes){S.ctlBoost[S.level]={...m.b,days:[],from:today()};S.fday=null;S.ctlFd=null;ctlRefreshRun()}
   ctlMsg={lv:S.level,t:yes?'D\'accord : tes 2 prochaines missions reprennent ces chapitres, en douceur. Tu vas y arriver !':'D\'accord. Les fiches restent dans Cours si tu veux les relire.'};save();renderToday();requestAnimationFrame(()=>$('ctlMsgP')&&$('ctlMsgP').focus());cpCtlSay()}
-function ctlRefreshRun(){if(!bonusMode&&!(S.doneToday[today()]||{}).cahier&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}}
+function ctlRefreshRun(){if(!bonusMode&&!(S.doneToday[today()]||{}).cahier&&S.run&&S.run.d===today()&&!S.run.cur&&S.run.doneIdx===undefined&&!tries&&!runRated()){set=newSet();cur=0;S.run={d:today(),set,cur:0,ok:0};renderEx()}}
 function ctlMore(){const x=ctlLive();if(!x)return;const pk=ctlPick(x,3);if(!pk)return;practice=true;bonusMode=true;set=pk;set._ctl=1;cur=0;renderEx();location.hash='#cahier'}
 /* suppression : message avec « Annuler » ; la même matière remise dans les 24 h reprend le suivi */
 function ctlDelete(who){const c=ctlOf();if(!c)return;if(who==='kid'&&ctlLocked(c))return;S.ctlHist=[{lv:S.level,s:c.s,ch:c.ch,d:c.d,r:'supprimé',by:who,at:today(),del:1},...(S.ctlHist||[])].slice(0,30);S.fday=null;if(!S.ctlDel||typeof S.ctlDel!=='object'||Array.isArray(S.ctlDel))S.ctlDel={};S.ctlDel[S.level]={c,at:Date.now()};delete S.ctl[S.level];S.ctlFd=null;ctlRefreshRun();
@@ -36239,7 +36241,7 @@ function fxCpIa(){const cp=S.level==='CP',fs=document.querySelector('#goalForm f
 /* B1 : une synchro qui change le contrôle, l'objectif, les matières, la classe ou la voie refait la mission pas commencée */
 function fxSySig(){try{const c=S.ctl&&S.ctl[S.level],g=S.goalCh&&typeof S.goalCh==='object'?S.goalCh[S.level]:null;return JSON.stringify([c||null,S.goalSet?String(S.goal||''):'',g||null,(S.subj||[]).slice().sort(),S.level,maSg()])}catch(e){return''}}
 let fxSyCh=false;
-function fxRunRedo(){if(bonusMode||practice||tries||(S.doneToday[today()]||{}).cahier)return false;const r=S.run;
+function fxRunRedo(){if(bonusMode||practice||tries||runRated()||(S.doneToday[today()]||{}).cahier)return false;const r=S.run;
   if(r&&r.d===today()&&((r.cur||0)>0||r.doneIdx!==undefined||(r.ok||0)>0))return false;
   set=newSet();cur=0;tries=0;hintsUsed=0;S.run={d:today(),set,cur:0,ok:0};renderEx();return true}
 {const _in=syIn;syIn=function(){const a=fxSySig();const r=_in.apply(this,arguments);fxSyCh=fxSySig()!==a;return r}}
@@ -37164,7 +37166,7 @@ function fx9VerseFit(){try{const b=$('fxPass');if(!b||!b.classList.contains('fxs
 /* ---- 7. synchro : la mission pas commencée est refaite si la synchro apporte la clé d'un de ses exercices ---- */
 let fx9RqCh=false;
 /* comme fxRunRedo, aussi quand la mission du jour a été validée sur l'autre appareil (série d'entraînement pas commencée) */
-function fx9Redo(){if(bonusMode||practice||tries)return false;const r=S.run;if(!r||r.d!==today()||(r.cur||0)>0||r.doneIdx!==undefined||(r.ok||0)>0||cur>0)return false;
+function fx9Redo(){if(bonusMode||practice||tries||runRated())return false;const r=S.run;if(!r||r.d!==today()||(r.cur||0)>0||r.doneIdx!==undefined||(r.ok||0)>0||cur>0)return false;
   set=newSet();cur=0;tries=0;hintsUsed=0;S.run={d:today(),set,cur:0,ok:0};renderEx();return true}
 {const _in9=syIn;syIn=function(){const a=JSON.stringify(S.recQ||[]);const r=_in9.apply(this,arguments);try{const b=S.recQ;if(JSON.stringify(b||[])!==a&&Array.isArray(b)&&S.run&&S.run.d===today()&&Array.isArray(S.run.set)){
   const old=new Set((JSON.parse(a)||[]).map(x=>Array.isArray(x)?x[0]:'')),K=new Set(b.filter(x=>Array.isArray(x)&&!old.has(x[0])).map(x=>x[0]));
@@ -38306,7 +38308,7 @@ fx13Keys=function(ex){let k=document.getElementById('fx13Keys');const ta=documen
 {const _fd15=fx10Find;fx10Find=function(txt,lv){const R=Math.random;let sd=20261225;Math.random=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};try{return _fd15.apply(this,arguments)}finally{Math.random=R}};fx10Find.c={}}
 /* ---- A. composition du chargement refaite après la dernière enveloppe (N44), puis règle de la dictée ---- */
 try{fx10Boot()}catch(e){}
-try{if(!bonusMode&&S.run&&S.run.set===set&&S.run.d===today()&&!cur&&!(S.run.cur||0)&&S.run.doneIdx===undefined&&!(S.run.ok||0)&&!(S.run.tries||0)&&!(set||[]).some(e=>e&&e._cm)){
+try{if(!bonusMode&&S.run&&S.run.set===set&&S.run.d===today()&&!cur&&!(S.run.cur||0)&&S.run.doneIdx===undefined&&!(S.run.ok||0)&&!(S.run.tries||0)&&!runRated()&&!(set||[]).some(e=>e&&e._cm)){
   const N=fx15Mis(set,goalFoci());if(N!==set){set=N;S.run.set=set;save()}}}catch(e){}
 /* ---------- p22/fixes16.py : dictée en mission déterministe, notion annoncée gardée (t-fix4 [6]) ---------- */
 /* déclarations de fonctions seulement (hissées) : newSet et le démarrage de fixes15, plus haut, les utilisent déjà */
@@ -38551,7 +38553,7 @@ function fx20Sig(){try{const lv=S.level;let h=[];try{h=fx18Frz(()=>(Array.isArra
   return syHash(JSON.stringify([fx18Key(),h,c,b,lv,maSg(),...(MA_NEW.includes(lv)?['ma']:[])]))}catch(e){return''}}
 {const _mk20=fx18Mk;fx18Mk=function(fn){const top=!fx18Mk.on;const r=_mk20.apply(this,arguments);if(top&&Array.isArray(r)){try{fx20Last={r,sig:fx20Sig()}}catch(e){}}return r}}
 function fx20Stamp(){try{const r=S.run;if(!r||!Array.isArray(r.set))return;if(fx20Last&&r.set===fx20Last.r&&r.sg!==fx20Last.sig)r.sg=fx20Last.sig;if(r.set===set&&set._ctl)r.ct=1}catch(e){}}
-function fx20St(r){return!!r&&((+r.cur||0)>0||r.doneIdx!==undefined||(+r.ok||0)>0)}
+function fx20St(r){return!!r&&((+r.cur||0)>0||r.doneIdx!==undefined||(+r.ok||0)>0||runRated(r))}
 function fx20Busy(){try{return bonusMode||practice||(S.run&&S.run.set===set&&tries>0)}catch(e){return true}}
 function fx20Ok(x){return!!x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&SY_LVS.includes(x.lv)&&Array.isArray(x.set)&&x.set.length===3&&x.set.every(e=>e&&typeof e==='object'&&!Array.isArray(e)&&typeof e.q==='string')&&Number.isInteger(x.cur)&&x.cur>=0&&x.cur<=2}
 function fx20P(x){if(!x)return-1;return 3*(+x.cur||0)+(x.di!==undefined&&+x.di===+x.cur?2:0)+(x.st?1:0)}
