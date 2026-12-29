@@ -90,7 +90,7 @@ repeating-linear-gradient(90deg,transparent 0 31px,light-dark(#ece9f8,#262b45) 3
 .feedback.ok{background:var(--okBg)}
 .feedback.ko{background:light-dark(#fff1e6,#3a2a1c)}
 .feedback.wait{background:var(--blueBg)}
-.read{font-family:Caveat,cursive;font-size:26px;color:var(--blue);line-height:1.1}
+.read{overflow-wrap:anywhere;font-family:Caveat,cursive;font-size:26px;color:var(--blue);line-height:1.1}
 .hints{display:flex;gap:6px}.hints i{width:28px;height:8px;border-radius:9px;background:var(--line)}.hints i.on{background:var(--heroFill)}
 label{font-weight:500;display:block;margin-bottom:6px}
 input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--paper);font-size:16px;min-height:48px}
@@ -550,6 +550,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--blue)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     <h1 id="h-parent" tabindex="-1" style="margin-top:8px">Espace parent</h1>
     <p class="muted" style="margin:8px 0 16px">Protégé par un code : seuls les parents modifient l'objectif et les récompenses.</p>
+    <p id="lockFirst" hidden style="margin:0 0 16px"><b>Parent, première visite ?</b> Touchez le bouton : le code de départ est écrit dans la fenêtre. Vous choisirez ensuite le vôtre.</p>
     <button class="btn" type="button" id="openGate">Entrer dans l'espace parent</button>
   </div>
   <div class="card vcard" id="vidParentCard" style="margin-top:16px;max-width:720px">
@@ -561,6 +562,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
   </div>
 <div id="parentOpen" hidden>
     <div class="row" style="justify-content:space-between;margin:16px 0"><h2 id="parentH" tabindex="-1">Votre espace parent</h2><button class="btn alt" type="button" id="lockBtn">Verrouiller</button></div>
+    <div class="card cfalert" id="pinFirst" role="region" aria-labelledby="pinFirstH" hidden><h2 id="pinFirstH">Commencez par choisir votre code parent</h2><p>Le code de départ est le même pour tous. Choisissez le vôtre : Plume vous donnera ensuite un code de secours à noter.</p><div class="row"><button class="btn" type="button" id="pinFirstGo">Choisir mon code</button></div></div>
     <div class="card cfalert" id="secCard" role="region" aria-labelledby="secH" hidden><h2 id="secH" tabindex="-1">Votre code de secours : <b id="secCode" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;white-space:nowrap"></b></h2><p>Notez-le ou photographiez-le, loin de votre enfant. C'est le seul moyen de retrouver l'accès si vous oubliez votre code.</p><div class="row"><button class="btn" type="button" id="secOk">Je l'ai noté</button></div></div>
     <div class="card cfalert" id="relCard" role="region" aria-labelledby="relH" hidden><p id="relH" tabindex="-1" style="font-weight:700"></p><div class="row"><button class="btn alt" type="button" id="relGo">Voir les messages déjà vus</button><button class="btn" type="button" id="relOk">J'ai relu</button></div></div>
     <p id="syncJumpP" style="margin:-6px 0 12px"><button type="button" class="linkish" id="syncJump" style="min-height:44px">Synchro entre appareils</button> <span class="muted" id="syncJumpSt"></span></p>
@@ -35191,10 +35193,12 @@ function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMo
   const valid=(S.doneToday[d]||{}).cahier;set=newSet();cur=0;S.run={d,set,cur:0,ok:0};renderEx();if(valid)location.hash='#aujourdhui';else{cpTop();$('exQ').focus({preventScroll:true})}}
 /* B6 : chaque lecture de l'IA est confirmée par l'enfant avant la correction. aiGen change avec l'exercice et l'onglet :
    une lecture ou une question devenue ancienne ne compte rien (une confidence est quand même enregistrée comme alerte). */
-let aiGen=0,aiPend=null,aiBusy=false;
+let aiGen=0,aiPend=null,aiBusy=false,aiYesT=0;
+/* double appui sur « Oui, corrige » : le 2e appui ne doit pas toucher les boutons du résultat qui viennent d'apparaître */
+$('fb').addEventListener('click',e=>{if(Math.abs(Date.now()-aiYesT)<600){e.preventDefault();e.stopPropagation()}},true);
 function aiAsk(ex,r,gen){const v=String(r.reponse_finale||r.lu||'');aiPend={ex,gen};
   fb('wait',`<div><span class="tag">IA</span> J'ai lu : <span class="read">${esc(v)}</span>. C'est bien ça ?</div><div class="row" style="margin-top:8px"><button class="btn" type="button" id="aiYes">Oui, corrige</button><button class="btn alt" type="button" id="aiNo">Non, je la tape</button></div>`);
-  $('aiYes').addEventListener('click',()=>{if(!aiPend||aiPend.gen!==aiGen||set[cur]!==ex||done)return;aiPend=null;if(r.indice1)lastHints[0]=r.indice1;if(r.indice2)lastHints[1]=r.indice2;judge(ex,v,false)});
+  $('aiYes').addEventListener('click',()=>{if(!aiPend||aiPend.gen!==aiGen||set[cur]!==ex||done)return;aiPend=null;if(r.indice1)lastHints[0]=r.indice1;if(r.indice2)lastHints[1]=r.indice2;judge(ex,v,false);aiYesT=Date.now()});
   $('aiNo').addEventListener('click',()=>{aiPend=null;const d=$('typed').closest('details');if(d)d.open=true;fb('wait','<b>Tape ta réponse dans la case.</b>');requestAnimationFrame(()=>$('typed').focus())})}
 {const _reB6=renderEx;renderEx=function(){aiGen++;aiPend=null;return _reB6.apply(this,arguments)}}
 addEventListener('hashchange',()=>{if(location.hash==='#cahier')return;aiGen++;if(aiPend||aiBusy){aiPend=null;$('fb').className='feedback';$('fb').innerHTML=''}});
@@ -35206,7 +35210,7 @@ $('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('ch
   if(r.kind==='concern'){cfConcern(r.level);return}   /* tour 14 : rien de lu n'est affiché ni gardé */
   if(r.kind==='off_topic'){fb('wait','<b>Je n\'ai pas vu de réponse.</b><span>Écris seulement ta réponse.</span>');return}
   {const w=cfWords((r.lu||'')+' '+(r.reponse_finale||''),ex);if(w){cfConcern(w);return}}   /* tour 14 ter : filet local */
-  if((+r.confiance||0)<.5){fb('wait',`<div><span class="muted">J'ai lu :</span> <span class="read">${esc(r.lu||'?')}</span></div>Je n\'arrive pas à bien lire. Réécris un peu plus gros, ou tape ta réponse.`);return}
+  if((+r.confiance||0)<.5||!String(r.reponse_finale||r.lu||'').trim()){fb('wait',`<div><span class="muted">J'ai lu :</span> <span class="read">${esc(r.lu||'?')}</span></div>Je n\'arrive pas à bien lire. Réécris un peu plus gros, ou tape ta réponse.`);return}
   aiAsk(ex,r,gen)});
 $('typedBtn').addEventListener('click',()=>{const v=$('typed').value.trim();if(!v){fb('wait','<b>Tape ta réponse dans la case.</b>');$('typed').focus();return}if(!done){const w=cfWords(v,set[cur]);if(w){cfConcern(w);return}}judge(set[cur],v,true)});
 $('typed').addEventListener('focus',()=>setTimeout(()=>{const b=$('typedBtn').getBoundingClientRect(),n=document.querySelector('nav.tabs').getBoundingClientRect(),lim=Math.min(innerHeight,n.top>0?n.top:innerHeight)-8;if(b.bottom>lim)scrollBy({top:b.bottom-lim+8,behavior:'auto'})},60));
@@ -35309,7 +35313,8 @@ let pinQv=null,resetQv=null;
 const adultQ=()=>{const a=12+Math.floor(Math.random()*18),b=13+Math.floor(Math.random()*17);return{a,b,r:a*b}};
 function pinQNew(){pinQv=adultQ();$('pinQ').textContent='Question pour adulte : combien font '+pinQv.a+' × '+pinQv.b+' ?';$('pinAns').value=''}
 function pinHistAdd(k){S.pinHist=(Array.isArray(S.pinHist)?S.pinHist:[]).concat([{t:Date.now(),k}]).slice(-1000)}
-function renderPin(){const el=$('pinState'),H=(Array.isArray(S.pinHist)?S.pinHist:[]).filter(x=>x&&(x.k==='choisi'||x.k==='changé')),c=H[H.length-1];
+$('pinFirstGo').addEventListener('click',()=>{$('pinForm').scrollIntoView({block:'start'});$('pinNew').focus({preventScroll:true})});
+function renderPin(){$('lockFirst').hidden=$('pinFirst').hidden=!!S.pinSet;const el=$('pinState'),H=(Array.isArray(S.pinHist)?S.pinHist:[]).filter(x=>x&&(x.k==='choisi'||x.k==='changé')),c=H[H.length-1];
   if(el)el.textContent=S.pinSet?'Vous avez choisi votre propre code'+(c?' ('+(c.k==='changé'?'changé':'choisi')+' le '+cfDate(c.t)+')':'')+'. Gardez-le pour vous : il protège l\'objectif, les récompenses, le contrôle et les messages importants.':'Code actuel : code de départ, 2580, que votre enfant peut voir. Choisissez le vôtre.';
   $('pinOldRow').hidden=!S.pinSet;$('pinGo').textContent=S.pinSet?'Changer le code':'Choisir ce code';if(!pinQv)pinQNew()}
 function renderParent(){renderPin();renderCf();syRender();
@@ -35480,25 +35485,30 @@ const PD_MSG={goalForm:'goalPend',rewardForm:'rwPend'};
 const pdAny=()=>Object.keys(pdDraft).length>0;
 const pdCtl=f=>[...$(f).querySelectorAll('input,select,textarea')].filter(e=>e.id!=='aiConsent'&&e.id!=='aiKid'&&e.dataset.ch===undefined&&e.type!=='submit'&&e.type!=='button');
 const pdKey=e=>e.closest('#subjChecks')?'sj:'+e.value:e.id;
-function pdSnap(f){const v={};pdCtl(f).forEach(e=>{const k=pdKey(e);if(k)v[k]=e.type==='checkbox'?[e.checked,e.dataset.on||'']:e.value});return{v,ch:f==='goalForm'&&Array.isArray(goalChDraft)?goalChDraft.slice():null}}
+function pdSnap(f){const v={};pdCtl(f).forEach(e=>{const k=pdKey(e);if(k)v[k]=e.type==='checkbox'?[e.checked,e.dataset.on||'']:e.value});return{v,ch:f==='goalForm'&&Array.isArray(goalChDraft)?goalChDraft.slice():null,lv:$('level').value}}
+/* seuls les champs changés par le parent restent en attente : le reste suit les valeurs enregistrées */
+let pdBase={};
+function pdKeep(f){const n=pdSnap(f),b=pdBase[f];if(b){Object.keys(n.v).forEach(k=>{if(JSON.stringify(n.v[k])===JSON.stringify(b.v[k]))delete n.v[k]});n.chOn=n.lv!==b.lv||JSON.stringify(n.ch)!==JSON.stringify(b.ch);if(!Object.keys(n.v).length&&!n.chOn){delete pdDraft[f];return}}else n.chOn=true;pdDraft[f]=n}
 function pdShow(){Object.keys(PD_MSG).forEach(f=>{const p=$(PD_MSG[f]);if(p)p.hidden=!pdDraft[f]})}
 function pdApply(){if($('parentOpen').hidden||!pdAny()){pdShow();return}pdBusy=true;try{
-  const g=pdDraft.goalForm;if(g){const v=g.v;if(v.level!==undefined&&($('level').value!==v.level||$('voie').value!==v.voie)){$('level').value=v.level;if(v.voie!==undefined)$('voie').value=v.voie;$('voie').dispatchEvent(new Event('change',{bubbles:true}))}
+  const g=pdDraft.goalForm;if(g){const v=g.v;if((v.level!==undefined&&$('level').value!==v.level)||(v.voie!==undefined&&$('voie').value!==v.voie)){if(v.level!==undefined)$('level').value=v.level;if(v.voie!==undefined)$('voie').value=v.voie;$('voie').dispatchEvent(new Event('change',{bubbles:true}))}
     pdCtl('goalForm').forEach(e=>{const x=v[pdKey(e)];if(x===undefined)return;if(e.type==='checkbox'){e.checked=x[0];if(x[1])e.dataset.on=x[1];else delete e.dataset.on}else e.value=x});
-    goalChDraft=g.ch?g.ch.slice():null;goalUndRender(true)}
+    if(g.chOn&&g.lv===$('level').value)goalChDraft=g.ch?g.ch.slice():null;goalUndRender(true)}
   const r=pdDraft.rewardForm;if(r)pdCtl('rewardForm').forEach(e=>{const x=r.v[pdKey(e)];if(x!==undefined)e.value=x})}
   finally{pdBusy=false}pdShow()}
 function pdClear(f){delete pdDraft[f];pdShow()}
 /* au verrouillage : les champs reprennent les valeurs enregistrées, la saisie reste en mémoire */
 function pdLockReset(){try{kidHide()}catch(e){}$('dataDelWord').value='';if(pdAny()&&$('parentOpen').hidden){renderParent();renderRewards()}}
 ['input','change'].forEach(t=>document.addEventListener(t,e=>{const el=e.target,f=el&&el.closest&&el.closest('#goalForm,#rewardForm');
-  if(!f||pdBusy||el.id==='aiConsent'||el.id==='aiKid'||$('parentOpen').hidden)return;pdDraft[f.id]=pdSnap(f.id);pdShow()}));
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='goalChAuto'&&!$('parentOpen').hidden){pdDraft.goalForm=pdSnap('goalForm');pdShow()}});   /* « Revenir au choix automatique » : sans événement input */
-$('goalUndo').addEventListener('click',()=>{pdClear('goalForm');renderParent();$('kidName').focus()});
+  if(!f||pdBusy||el.id==='aiConsent'||el.id==='aiKid'||$('parentOpen').hidden)return;pdKeep(f.id);pdShow()}));
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='goalChAuto'&&!$('parentOpen').hidden){pdKeep('goalForm');pdShow()}});   /* « Revenir au choix automatique » : sans événement input */
+$('goalUndo').addEventListener('click',()=>{kidHide();pdClear('goalForm');renderParent();$('kidName').focus()});
 $('rwUndo').addEventListener('click',()=>{pdClear('rewardForm');renderRewards();$('rw0').focus()});
-{const _rp=renderParent;renderParent=function(){const r=_rp.apply(this,arguments);try{pdApply()}catch(e){}return r}}
-{const _rr=renderRewards;renderRewards=function(){const r=_rr.apply(this,arguments);try{pdApply()}catch(e){}return r}}
+{const _rp=renderParent;renderParent=function(){const r=_rp.apply(this,arguments);try{pdBase.goalForm=pdSnap('goalForm');pdApply()}catch(e){}return r}}
+{const _rr=renderRewards;renderRewards=function(){const r=_rr.apply(this,arguments);try{pdBase.rewardForm=pdSnap('rewardForm');pdApply()}catch(e){}return r}}
 $('lockBtn').addEventListener('click',pdLockReset);
+/* avant l'enregistrement : les champs non modifiés reprennent les dernières valeurs reçues (autre appareil, autre onglet) */
+document.addEventListener('submit',e=>{const i=e.target&&e.target.id;if($('parentOpen').hidden)return;if(i==='goalForm')renderParent();else if(i==='rewardForm')renderRewards()},true);
 
 /* B5 : un autre prénom alors que des progrès existent : même enfant ou autre enfant ? */
 let kidOk=null;
@@ -35507,12 +35517,12 @@ function kidHide(){$('kidAsk').hidden=true;$('kidOne').hidden=true}
 function kidAsk(kn){if(!S.kid||kidNorm(S.kid)===kidNorm(kn)||kidOk===kn||!((S.log||[]).length||(S.days||[]).length))return false;
   $('kidOne').hidden=true;$('kidAsk').hidden=false;$('kidSame').focus();return true}
 $('kidSame').addEventListener('click',()=>{kidOk=$('kidName').value.trim();kidHide();const f=$('goalForm');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))});
-$('kidOther').addEventListener('click',()=>{$('kidName').value=S.kid;$('kidAsk').hidden=true;$('kidOne').hidden=false;if(pdDraft.goalForm)pdDraft.goalForm=pdSnap('goalForm');$('kidName').focus()});
+$('kidOther').addEventListener('click',()=>{$('kidName').value=S.kid;$('kidAsk').hidden=true;$('kidOne').hidden=false;if(pdDraft.goalForm)pdKeep('goalForm');pdShow();$('kidName').focus()});
 $('kidName').addEventListener('input',kidHide);$('lockBtn').addEventListener('click',kidHide);
 /* avertissement à la fermeture : peu fiable sur iPhone, seulement un filet */
 addEventListener('beforeunload',e=>{if(!pdAny()||pdNoWarn||plumeStop)return;e.preventDefault();e.returnValue='';return''});
 /* verrouillage après 5 minutes sans toucher, taper ni défiler */
-['pointerdown','touchstart','keydown','input','wheel','scroll'].forEach(t=>addEventListener(t,()=>{pdAct=Date.now()},{capture:true,passive:true}));
+['pointerdown','touchstart','touchmove','keydown','input','wheel'].forEach(t=>addEventListener(t,()=>{pdAct=Date.now()},{capture:true,passive:true}));
 setInterval(()=>{if(!$('parentOpen').hidden&&Date.now()-pdAct>3e5)$('lockBtn').click()},5000);
 
 /* ---------- Contrôle demain : écrans (tour 9) ---------- */
