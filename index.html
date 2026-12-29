@@ -35141,7 +35141,6 @@ function reAsk(ex,read){if(ex&&ex.type==='mx')return mxAsk(ex,read);const r=Stri
   return''}
 /* A1 : réponses proposées à l'écran (boutons, ou numéro à taper) : elles se trouvent en essayant */
 function estChoix(ex){try{return!!ex&&(!!fxOpts(ex,1)||S.level==='CP'&&Array.isArray(ex.choix)&&ex.choix.length>=2)}catch(e){return false}}
-let rateBy=null;
 /* mission marquée par une erreur à une question à choix : elle compte comme commencée (pas retirée) */
 function runRated(r){r=r||S.run;return!!r&&Array.isArray(r.set)&&r.set.some(e=>e&&e._rate)}
 function judge(ex,read,typed){
@@ -35152,7 +35151,7 @@ function judge(ex,read,typed){
   if(!verify(ex,read)&&fxQcType(ex,read)==='acc'){if(typed===true)$('typed').select();fb('wait','<b>Presque : vérifie les accents.</b><span>Recopie la réponse avec ses accents, ou touche-la (ou tape son numéro).</span>');return}   /* tour 20 */
   if(!hasAnswer(ex,read)){if(typed===true)$('typed').focus();fb('wait',ex.type==='word'?`<b>Je ne trouve pas de réponse.</b><span>${ex.skill==='Present simple'?'Écris le verbe conjugué.':ex.cands&&candsShown(ex).some(x=>x!==ex.ans&&!(ex.alts||[]).includes(x))?'Écris un de ces mots : '+esc(candsShown(ex).map(x=>(ex.aff&&ex.aff[x])||x).join(', '))+'.':'Écris un mot.'}</span>`:fxNoAns(ex));return}
   if(!verify(ex,read)){const ra=reAsk(ex,read);if(ra){fb('wait',ra);if(typed===true)$('typed').select();return}}
-  tries++;const ok=verify(ex,read);const day=today();const ch=estChoix(ex);rateBy=null;if(!ok&&ch&&!ex._rate){ex._rate=1;rateBy=ex;if(bonusMode)save()}const tw=!bonusMode&&S.run&&Array.isArray(S.run.set)&&S.run.set[cur]&&S.run.set[cur]!==ex&&S.run.set[cur].q===ex.q?S.run.set[cur]:null;if(!ok&&ch&&tw)tw._rate=1;const compte=ok&&(!ch||tries===1&&!ex._rate&&!(tw&&tw._rate));   /* tw : copie gardée de la mission (autre onglet) */const stamp=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  tries++;const ok=verify(ex,read);const day=today();const ch=estChoix(ex);if(!ok&&ch&&!ex._rate){ex._rate=1;if(bonusMode)save()}const tw=!bonusMode&&S.run&&Array.isArray(S.run.set)&&S.run.set[cur]&&S.run.set[cur]!==ex&&S.run.set[cur].q===ex.q?S.run.set[cur]:null;if(!ok&&ch&&tw)tw._rate=1;const compte=ok&&(!ch||tries===1&&!ex._rate&&!(tw&&tw._rate));   /* tw : copie gardée de la mission (autre onglet) */const stamp=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   const last=!bonusMode&&cur===set.length-1;freeRun=!bonusMode&&!!(S.doneToday[day]||{}).cahier;
   const finish=()=>{done=true;$('typed').disabled=true;$('typedBtn').disabled=true;$('checkBtn').hidden=true;$('hintBtn').hidden=true;
     const isDefi=bonusMode&&ex.s==='Défi',firstBonus=isDefi&&!(S.doneToday[day]||{}).bonus;
@@ -35186,20 +35185,30 @@ function judge(ex,read,typed){
   if(fx9Ph(ex))hint=fx9PhMsg(ex,read)+' '+(tries>=3?fx10Cor(ex,hint):hint);   /* p22/fixes9.py : mots fautifs */
   renderHints();
   if(tries<3&&ex.type==='fracIrr'){const m=String(read).match(/(\d+)\s*\/\s*(\d+)/g);if(m){const f=m[m.length-1].split('/').map(Number);if(f[1]&&f[0]*ex.ans[1]===f[1]*ex.ans[0])hint='Ta fraction est bien égale, mais on peut encore la simplifier. '+hint}}
-  fb('ko',`${typed?echo:`<div class="muted" style="font-size:14px">${esc(ex.q)}</div><div><span class="muted">J'ai lu :</span> <span class="read">${esc(read)}</span> <button class="btn alt" type="button" id="misread" style="min-height:36px;padding:6px 12px;font-size:14px">Ce n'est pas ce que j'ai écrit</button></div>`}<b>${tries>=3?'On regarde ensemble.':'Pas encore.'}</b><div>${esc(hint)}</div>${tries>=3&&last?doneCard(valid):''}${tries>=3?`<div class="row"><button class="btn" type="button" id="nextBtn">${bonusMode?(ex.s==='Défi'?'Retour à ma journée':'Continuer'):!last?'Exercice suivant':valid||freeRun?'Voir ma journée':'3 nouveaux exercices'}</button>${!bonusMode&&GEN.some(g=>g().skill===ex.skill)?'<button class="btn alt" type="button" id="againBtn">Un exercice du même type</button>':''}</div>`:''}`);
-  ($('nextBtn')||{addEventListener(){}}).addEventListener('click',next);($('againBtn')||{addEventListener(){}}).addEventListener('click',()=>{const l=GEN.filter(g=>fx8Has(g,ex.skill));bonusMode=true;set=[fx8Again(l,ex)];cur=0;renderEx();$('exCount').textContent='Pour vérifier · même type';cpTop()});($('misread')||{addEventListener(){}}).addEventListener('click',()=>{tries--;if(rateBy===ex){delete ex._rate;rateBy=null;if(bonusMode)save()}if(autoHint){hintsUsed=Math.max(0,hintsUsed-1);autoHint=0;renderHints()}$('typed').closest('details').open=true;$('typed').focus()});}
+  fb('ko',`${typed?echo:`<div class="muted" style="font-size:14px">${esc(ex.q)}</div><div><span class="muted">J'ai lu :</span> <span class="read">${esc(read)}</span></div>`}<b>${tries>=3?'On regarde ensemble.':'Pas encore.'}</b><div>${esc(hint)}</div>${tries>=3&&last?doneCard(valid):''}${tries>=3?`<div class="row"><button class="btn" type="button" id="nextBtn">${bonusMode?(ex.s==='Défi'?'Retour à ma journée':'Continuer'):!last?'Exercice suivant':valid||freeRun?'Voir ma journée':'3 nouveaux exercices'}</button>${!bonusMode&&GEN.some(g=>g().skill===ex.skill)?'<button class="btn alt" type="button" id="againBtn">Un exercice du même type</button>':''}</div>`:''}`);
+  ($('nextBtn')||{addEventListener(){}}).addEventListener('click',next);($('againBtn')||{addEventListener(){}}).addEventListener('click',()=>{const l=GEN.filter(g=>fx8Has(g,ex.skill));bonusMode=true;set=[fx8Again(l,ex)];cur=0;renderEx();$('exCount').textContent='Pour vérifier · même type';cpTop()});}
 function next(){const d=today();if(S.run){S.run.tries=0;S.run.hints=0}if(bonusMode&&set[0].s!=='Défi'){if(cur<set.length-1){cur++;renderEx();cpTop();return}const wasPr=practice;practice=false;bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(S.run.doneIdx===cur){if(cur<2){cur++;S.run.cur=cur}else{set=newSet();cur=0;S.run={d,set,cur:0,ok:0}}}renderEx();if(wasPr||(S.doneToday[d]||{}).cahier&&cur===0&&S.run.ok===0)location.hash='#aujourdhui';else cpTop();return}if(bonusMode){S.doneToday[d]={...(S.doneToday[d]||{}),bonus:true};save();bonusMode=false;set=S.run.set;cur=S.run.cur||0;if(!advanceIfDone())renderEx();location.hash='#aujourdhui';return}
   if(cur<set.length-1){cur++;renderEx();cpTop();$('exQ').focus({preventScroll:true});return}
   const valid=(S.doneToday[d]||{}).cahier;set=newSet();cur=0;S.run={d,set,cur:0,ok:0};renderEx();if(valid)location.hash='#aujourdhui';else{cpTop();$('exQ').focus({preventScroll:true})}}
-$('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('checkBtn');b.disabled=true;fb('wait','Je lis ta copie…');
-  const r=await readCopy(ex);b.disabled=false;if(r.err){fb('wait',esc(r.err));const d=$('typed').closest('details');if(d)d.open=true;return}
+/* B6 : chaque lecture de l'IA est confirmée par l'enfant avant la correction. aiGen change avec l'exercice et l'onglet :
+   une lecture ou une question devenue ancienne ne compte rien (une confidence est quand même enregistrée comme alerte). */
+let aiGen=0,aiPend=null,aiBusy=false;
+function aiAsk(ex,r,gen){const v=String(r.reponse_finale||r.lu||'');aiPend={ex,gen};
+  fb('wait',`<div><span class="tag">IA</span> J'ai lu : <span class="read">${esc(v)}</span>. C'est bien ça ?</div><div class="row" style="margin-top:8px"><button class="btn" type="button" id="aiYes">Oui, corrige</button><button class="btn alt" type="button" id="aiNo">Non, je la tape</button></div>`);
+  $('aiYes').addEventListener('click',()=>{if(!aiPend||aiPend.gen!==aiGen||set[cur]!==ex||done)return;aiPend=null;if(r.indice1)lastHints[0]=r.indice1;if(r.indice2)lastHints[1]=r.indice2;judge(ex,v,false)});
+  $('aiNo').addEventListener('click',()=>{aiPend=null;const d=$('typed').closest('details');if(d)d.open=true;fb('wait','<b>Tape ta réponse dans la case.</b>');requestAnimationFrame(()=>$('typed').focus())})}
+{const _reB6=renderEx;renderEx=function(){aiGen++;aiPend=null;return _reB6.apply(this,arguments)}}
+addEventListener('hashchange',()=>{if(location.hash==='#cahier')return;aiGen++;if(aiPend||aiBusy){aiPend=null;$('fb').className='feedback';$('fb').innerHTML=''}});
+$('checkBtn').addEventListener('click',async()=>{const ex=set[cur];const b=$('checkBtn');b.disabled=true;fb('wait','Je lis ta copie…');const gen=++aiGen;aiBusy=true;
+  let r;try{r=await readCopy(ex)}finally{aiBusy=false;b.disabled=false}
+  if(gen!==aiGen||set[cur]!==ex){if(r&&!r.err&&!r.demo){if(r.kind==='concern')cfNote(r.level);else{const w=cfWords((r.lu||'')+' '+(r.reponse_finale||''),ex);if(w)cfNote(w)}}return}
+  if(r.err){fb('wait',esc(r.err));const d=$('typed').closest('details');if(d)d.open=true;return}
   if(r.demo){const d=$('typed').closest('details');d.open=true;fb('wait','Je n\'arrive pas à lire ta copie pour le moment. Tape ta réponse dans la case.');requestAnimationFrame(()=>{$('typed').scrollIntoView({block:'nearest',behavior:'smooth'});$('typed').focus({preventScroll:true})});return}
   if(r.kind==='concern'){cfConcern(r.level);return}   /* tour 14 : rien de lu n'est affiché ni gardé */
   if(r.kind==='off_topic'){fb('wait','<b>Je n\'ai pas vu de réponse.</b><span>Écris seulement ta réponse.</span>');return}
   {const w=cfWords((r.lu||'')+' '+(r.reponse_finale||''),ex);if(w){cfConcern(w);return}}   /* tour 14 ter : filet local */
-  if(r.indice1)lastHints[0]=r.indice1;if(r.indice2)lastHints[1]=r.indice2;
   if((+r.confiance||0)<.5){fb('wait',`<div><span class="muted">J'ai lu :</span> <span class="read">${esc(r.lu||'?')}</span></div>Je n\'arrive pas à bien lire. Réécris un peu plus gros, ou tape ta réponse.`);return}
-  judge(ex,r.reponse_finale||r.lu,false)});
+  aiAsk(ex,r,gen)});
 $('typedBtn').addEventListener('click',()=>{const v=$('typed').value.trim();if(!v){fb('wait','<b>Tape ta réponse dans la case.</b>');$('typed').focus();return}if(!done){const w=cfWords(v,set[cur]);if(w){cfConcern(w);return}}judge(set[cur],v,true)});
 $('typed').addEventListener('focus',()=>setTimeout(()=>{const b=$('typedBtn').getBoundingClientRect(),n=document.querySelector('nav.tabs').getBoundingClientRect(),lim=Math.min(innerHeight,n.top>0?n.top:innerHeight)-8;if(b.bottom>lim)scrollBy({top:b.bottom-lim+8,behavior:'auto'})},60));
 $('typed').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();$('typedBtn').click()}});
