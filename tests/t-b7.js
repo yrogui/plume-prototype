@@ -35,4 +35,12 @@ module.exports = [
     assert.strictEqual(await p.inputValue('#dataDelWord'), '');
     await L.parent(p); if (!(await vis(p, 'dataDelWord'))) await p.click('#dataDel'); await p.fill('#dataDelWord', 'EFFACER'); await L.go(p, '#moi');
     assert.strictEqual(await p.inputValue('#dataDelWord'), ''); } },
+  { name: 'Réponse tapée égale au texte d\'un choix (un nombre) : jugée, pas redemandée', fn: async L => {
+    const p = await L.open(L.base('5e')); await L.go(p, '#cahier');
+    const r = await L.run(p, `let e=null,t=null;for(let k=0;k<4000&&!e;k++)for(const x of newSet()){const o=fxOpts(x,1);if(!o)continue;const n=o.opts.length;
+        const hit=o.opts.map(v=>String(v).replace(/\\s/g,'')).find(v=>/^\\d+$/.test(v)&&+v>n&&verify(x,v));if(hit){e=x;t=hit;break}}
+      if(!e)return null;S.doneToday={};bonusMode=false;practice=false;set=[e,...newSet().slice(1)];S.run={d:today(),set,cur:0,ok:0};cur=0;renderEx();
+      judge(e,t,true);return {t,tries,ok:S.log[0]&&S.log[0].ok}`);
+    assert.ok(r, 'aucune question à choix avec un nombre comme réponse');
+    assert.deepStrictEqual([r.tries, r.ok], [1, true], JSON.stringify(r)); } },
 ];
