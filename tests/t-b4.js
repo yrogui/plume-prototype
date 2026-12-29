@@ -55,4 +55,14 @@ module.exports = [
     await p.mouse.move(200, 300); await p.mouse.wheel(0, 200); await p.waitForTimeout(150); await p.clock.runFor(200000); assert.strictEqual(await isOpen(p), true, 'verrouillé malgré le défilement');
     await p.clock.runFor(130000); assert.strictEqual(await isOpen(p), false, 'pas verrouillé après 5 min');
     await L.parent(p); assert.strictEqual(await val(p, 'goalText'), 'les aires'); } },
+  { name: 'Chapitres choisis puis « Revenir au choix automatique » : gardés dans la saisie', fn: async L => {
+    const p = await L.open(st(L)); await L.parent(p);
+    await p.evaluate(() => { document.getElementById('goalChBox').open = true; document.querySelectorAll('#goalChList details').forEach(d => d.open = true); });
+    const ch = await p.$eval('#goalChList input[data-ch]:not(:checked)', e => e.dataset.ch);
+    await p.check(`#goalChList input[data-ch="${ch}"]`);
+    await p.click('#lockBtn'); await L.parent(p);
+    assert.ok(await L.run(p, `return Array.isArray(goalChDraft)&&goalChDraft.includes(${JSON.stringify(ch)})`), 'chapitre choisi perdu');
+    await p.evaluate(() => { document.getElementById('goalChBox').open = true; }); await p.click('#goalChAuto');
+    await p.click('#lockBtn'); await L.parent(p);
+    assert.strictEqual(await L.run(p, `return goalChDraft`), null, '« Revenir au choix automatique » perdu'); } },
 ];

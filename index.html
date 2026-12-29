@@ -35493,6 +35493,7 @@ function pdClear(f){delete pdDraft[f];pdShow()}
 function pdLockReset(){try{kidHide()}catch(e){}$('dataDelWord').value='';if(pdAny()&&$('parentOpen').hidden){renderParent();renderRewards()}}
 ['input','change'].forEach(t=>document.addEventListener(t,e=>{const el=e.target,f=el&&el.closest&&el.closest('#goalForm,#rewardForm');
   if(!f||pdBusy||el.id==='aiConsent'||el.id==='aiKid'||$('parentOpen').hidden)return;pdDraft[f.id]=pdSnap(f.id);pdShow()}));
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='goalChAuto'&&!$('parentOpen').hidden){pdDraft.goalForm=pdSnap('goalForm');pdShow()}});   /* « Revenir au choix automatique » : sans événement input */
 $('goalUndo').addEventListener('click',()=>{pdClear('goalForm');renderParent();$('kidName').focus()});
 $('rwUndo').addEventListener('click',()=>{pdClear('rewardForm');renderRewards();$('rw0').focus()});
 {const _rp=renderParent;renderParent=function(){const r=_rp.apply(this,arguments);try{pdApply()}catch(e){}return r}}
