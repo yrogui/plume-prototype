@@ -662,6 +662,20 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
           <h2>Journal des missions</h2>
           <ul class="log" id="sessionLog" style="margin-top:8px"></ul>
         </div>
+        <div class="card grid" id="dataCard" style="gap:10px">
+          <h2>Données de cet appareil</h2>
+          <div class="row"><button class="btn alt" type="button" id="dataGet">Télécharger une copie</button></div>
+          <p class="note">Les codes et les messages importants n'y sont pas. Plume ne sait pas recharger ce fichier : il sert à garder une trace.</p>
+          <div class="row"><button type="button" class="linkish" id="dataDel" style="color:var(--red);min-height:44px">Effacer toutes les données de cet appareil</button></div>
+          <div id="dataDelBox" class="choice" hidden>
+            <p>Les progrès, les réglages et les messages importants seront perdus sur cet appareil. La copie téléchargée ne permet pas de les remettre.</p>
+            <p>La copie de synchro sur le serveur et les autres appareils de la famille ne sont pas touchés. Pour les effacer aussi, utilisez d'abord « Supprimer les données de la famille sur le serveur ».</p>
+            <div><label for="dataDelWord">Pour confirmer, tapez EFFACER</label><input type="text" id="dataDelWord" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="dataDelErr"></div>
+            <p class="err" id="dataDelErr" aria-live="polite"></p>
+            <div class="row" id="dataDelBtns"><button class="btn" type="button" id="dataDelGo" style="background:var(--red);border-color:var(--red)">Effacer</button><button class="btn alt" type="button" id="dataDelNo">Annuler</button></div>
+            <div class="row" id="dataFail" hidden><button class="btn" type="button" id="dataRetry">Réessayer</button><button class="btn alt" type="button" id="dataForce">Effacer quand même</button></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -685,7 +699,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
       <li>Pas de publicité, et tes données ne sont jamais vendues.</li>
       <li>Tu peux demander à tes parents d'effacer tes données quand tu veux, ou nous écrire toi-même à <mark>[adresse e-mail]</mark>.</li>
     </ul>
-    <p class="note" id="lgEnfNote">Dans cette démo, tout reste sur ton appareil : rien n'est envoyé.</p>
+    <p class="note" id="lgEnfNote">Tes progrès restent sur ton appareil : rien n'est envoyé.</p>
 
     <h2 id="lg-mentions">Mentions légales</h2>
     <p>Éditeur : <mark>[raison sociale]</mark>, <mark>[forme juridique]</mark> au capital de <mark>[montant]</mark>, <mark>[RCS et SIREN]</mark>, siège : <mark>[adresse]</mark>. Directeur de la publication : <mark>[nom]</mark>. Téléphone : <mark>[téléphone]</mark>. TVA intracommunautaire : <mark>[numéro]</mark>. Contact : <mark>[adresse e-mail]</mark>. Hébergeur : <mark>[nom, adresse et téléphone de l'hébergeur]</mark>.</p>
@@ -758,7 +772,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
   </div>
 </section>
 </main>
-<footer class="foot"><span style="white-space:normal" id="footDemo">Démo : tout reste sur cet appareil, sauf l'image des réponses si la lecture par l'IA est activée.</span><span id="syncFoot" hidden></span> · <a href="#legal">CGV et confidentialité</a> · <span>Maquette de concept, décembre 2026</span></footer>
+<footer class="foot"><span style="white-space:normal" id="footDemo">Tout reste sur cet appareil : rien n'est envoyé.</span><span id="syncFoot" hidden></span> · <a href="#legal">CGV et confidentialité</a> · <span>Maquette de concept, décembre 2026</span></footer>
 </div>
 
 <nav class="tabs" aria-label="Sections">
@@ -864,7 +878,8 @@ if(S.vMa!==1){S.vMa=1;if(['5e','4e','3e','2nde','1re'].includes(S.level)){if(Arr
   if(S.run&&!((+S.run.cur||0)>0||S.run.doneIdx!==undefined||(+S.run.ok||0)>0||(+S.run.tries||0)>0))delete S.run;S.fday=null;if((S.log||[]).length||Object.keys(S.doneToday||{}).length)S.mNew=1}}
 if(!S.mFr){if(Array.isArray(S.subj)&&S.subj.includes('Maths')&&!S.subj.includes('Français'))S.subj.splice(S.subj.indexOf('Maths')+1,0,'Français');S.mFr=1}if(!S.lvData)S.lvData={};
 if(S.withDay!==today()||(S.withT&&Date.now()-S.withT>3*36e5)){S.with='';S.withDay=today();S.withT=0}
-const save=()=>{try{syTouch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let plumeStop=false;   /* A4 : vrai après l'effacement des données : plus aucune écriture */
+const save=()=>{if(plumeStop)return;try{syTouch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- Contenu ---------- */
 const SUBJECTS_6E={
@@ -34653,7 +34668,7 @@ let sample=null,canImg=false,demoMode=true;
 window.claude&&typeof window.claude.use==='function'&&window.claude.use('sample').then(async s=>{sample=s;if(s){try{canImg=!!((await s.limits())||{}).images}catch(e){}}aiStatus()}).catch(()=>aiStatus());
 /* A3 : sans lecture par l'IA, le cahier sert de brouillon et la réponse se tape ; un seul bouton de validation */
 function aiOn(){try{return!!S.aiConsent&&!!((sample&&canImg)||S.aiToken)}catch(e){return!!S.aiConsent&&!!S.aiToken}}
-function aiStatus(){const demo=!aiOn();demoMode=demo;document.body.classList.toggle('noai',demo);$('checkBtn').textContent='Vérifier';$('corr1').innerHTML=demo?'1. Tu peux chercher au brouillon (au stylet, au doigt ou à la souris), puis tu tapes ta réponse au clavier.':'1. L\'IA <b>lit</b> ta copie et te montre ce qu\'elle a lu.';if(demo){$('typedBox').open=true;$('typedSum').textContent='Ta réponse au clavier'}else $('typedSum').textContent='Ou tape directement ta réponse au clavier';$('reExplain').hidden=!sample;$('reExample').hidden=!sample;$('aiSoon').hidden=!!sample;$('typed').placeholder=demo?'Ta réponse':'';$('aiState').textContent=S.level==='CP'?'':!demo?'Lecture de l\'écriture active : Plume lit ta copie.':S.aiLost?'La lecture de l\'écriture est coupée : tape ta réponse dans la case.':'Cherche au brouillon si tu veux, puis tape ta réponse dans la case. La correction marche pareil.';try{if(typeof renderToday==='function'&&$('v-aujourdhui').classList.contains('on'))renderToday()}catch(e){}}
+function aiStatus(){const demo=!aiOn();demoMode=demo;try{syInd()}catch(e){}document.body.classList.toggle('noai',demo);$('checkBtn').textContent='Vérifier';$('corr1').innerHTML=demo?'1. Tu peux chercher au brouillon (au stylet, au doigt ou à la souris), puis tu tapes ta réponse au clavier.':'1. L\'IA <b>lit</b> ta copie et te montre ce qu\'elle a lu.';if(demo){$('typedBox').open=true;$('typedSum').textContent='Ta réponse au clavier'}else $('typedSum').textContent='Ou tape directement ta réponse au clavier';$('reExplain').hidden=!sample;$('reExample').hidden=!sample;$('aiSoon').hidden=!!sample;$('typed').placeholder=demo?'Ta réponse':'';$('aiState').textContent=S.level==='CP'?'':!demo?'Lecture de l\'écriture active : Plume lit ta copie.':S.aiLost?'La lecture de l\'écriture est coupée : tape ta réponse dans la case.':'Cherche au brouillon si tu veux, puis tape ta réponse dans la case. La correction marche pareil.';try{if(typeof renderToday==='function'&&$('v-aujourdhui').classList.contains('on'))renderToday()}catch(e){}}
 {const _r3=renderEx;renderEx=function(){const r=_r3.apply(this,arguments);try{aiStatus()}catch(e){}return r}}
 $('typedBox').addEventListener('toggle',()=>{if(demoMode&&!$('typedBox').open)$('typedBox').open=true});
 aiStatus();
@@ -35332,6 +35347,29 @@ $('pinForm').addEventListener('submit',e=>{e.preventDefault();const a=$('pinNew'
   if(bad&&bad[0]==='pinAns')pinQNew();
   if(bad){$('pinErr').textContent=bad[1];$(bad[0]).setAttribute('aria-invalid','true');$(bad[0]).focus();$('pinErr').scrollIntoView({block:'nearest'});return}
   const was=S.pinSet;S.pin=a;S.pinSet=a!=='2580';let sec0=false;if(S.pinSet){S.pinAt=Date.now();pinHistAdd(was?'changé':'choisi');if(!was)syPinOk=true;if(!was||!S.mSecours){S.mSecours=secNew();S.mSecoursVu=false;sec0=true}}save();$('pinErr').textContent='';$('pinOld').value=$('pinNew').value=$('pinNew2').value='';pinQNew();renderPin();cfInfo();renderCf();$('pinSaved').textContent=(was?'Code changé.':'Code choisi.')+(sec0?' Votre code de secours est en haut de cet espace.':'')+(cfUnseen()?' Le message important est en haut de cet espace.':'');setTimeout(()=>$('pinSaved').textContent='',4000);if(sec0&&!syWant){$('secCard').scrollIntoView({block:'start'});$('secH').focus({preventScroll:true})}try{syPinChosen(was)}catch(e2){}});
+/* ---------- A4 : copie et effacement des données de cet appareil ---------- */
+/* clés exclues de la copie : elles ouvrent un accès, permettent d'effacer la copie du serveur, ou sont des alertes */
+const DATA_EXCL=new Set(['pin','mSecours','mSecoursVu','mRelire','aiToken','revokePending','device','sy','syC','sySeen','syOld','syRst','syRstMine','gateF','gateLk','gateLv','concerns','cfz','cfLoc','cfOld','pinHist']);
+$('dataGet').addEventListener('click',()=>{const X={};for(const k of Object.keys(S))if(!DATA_EXCL.has(k))X[k]=S[k];
+  const b=new Blob([JSON.stringify(X,null,1)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='plume-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)});
+const dataErr=t=>{$('dataDelErr').textContent=t||''};
+$('dataDel').addEventListener('click',()=>{const b=$('dataDelBox');b.hidden=!b.hidden;$('dataDelWord').value='';dataErr('');$('dataFail').hidden=true;$('dataDelBtns').hidden=false;if(!b.hidden)$('dataDelWord').focus()});
+$('dataDelNo').addEventListener('click',()=>{$('dataDelBox').hidden=true;$('dataDel').focus()});
+$('dataDelWord').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('dataDelGo').click()}});
+/* retire l'accord IA sur le serveur pour chaque jeton (aiFam, partagé avec la famille, n'est pas touché) ; vrai si tout a marché */
+async function dataRevoke(){const T=[S.aiToken,S.revokePending].filter((t,i,a)=>t&&a.indexOf(t)===i);let ok=true;
+  for(const t of T){let r=null;try{r=await relay({action:'revoke',token:t},12000)}catch(e){}if(!(r&&r.ok))ok=false}return ok}
+function dataWipe(){plumeStop=true;try{clearTimeout(syTm);SY.on=false}catch(e){}   /* plus aucune écriture ni synchro avant le rechargement */
+  const rm=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(SYNC_OLD)}catch(e){}try{sessionStorage.removeItem('plume-reload-av')}catch(e){}};
+  rm();setTimeout(()=>{rm();try{location.reload()}catch(e){}},400)}   /* second passage : un autre onglet a pu réécrire avant d'être prévenu */
+async function dataGo(force){if(plumeStop)return;if(!force&&$('dataDelWord').value.trim().toUpperCase()!=='EFFACER'){dataErr('Tapez EFFACER pour confirmer.');$('dataDelWord').focus();return}
+  $('dataDelGo').disabled=$('dataRetry').disabled=$('dataForce').disabled=true;dataErr(force?'':'Effacement en cours…');
+  const ok=force||await dataRevoke();$('dataDelGo').disabled=$('dataRetry').disabled=$('dataForce').disabled=false;
+  if(!ok){dataErr('Plume n\'a pas pu retirer l\'accord de lecture par l\'IA sur le serveur. Vérifiez la connexion, puis réessayez.');$('dataDelBtns').hidden=true;$('dataFail').hidden=false;$('dataRetry').focus();return}
+  dataErr('Données effacées. Plume redémarre…');dataWipe()}
+$('dataDelGo').addEventListener('click',()=>dataGo(false));
+$('dataRetry').addEventListener('click',()=>dataGo(false));
+$('dataForce').addEventListener('click',()=>dataGo(true));
 /* ---------- Palettes ---------- */
 const PALS=[['cahier','Cahier bleu','#2643a8','#ffd84d'],['menthe','Menthe','#0f5c55','#ff9b73'],['corail','Encre et corail','#1f2430','#ff7a4d'],['tournesol','Tournesol','#ffcf3d','#1d3557'],['prune','Prune','#4a2c6f','#ffc94d']];
 function applyPal(){document.documentElement.dataset.pal=S.pal||'corail';$('pal').innerHTML=PALS.map(p=>`<button type="button" data-p="${p[0]}" aria-label="${p[1]}" title="${p[1]}" aria-pressed="${(S.pal||'corail')===p[0]}" style="background:linear-gradient(135deg,${p[2]} 50%,${p[3]} 50%)"></button>`).join('')}
@@ -35574,7 +35612,7 @@ const syKeys=o=>syObj(o)?Object.keys(o).filter(k=>!SY_BAD.has(k)):[];
 if(!syObj(S.sy)){let o={};try{o=JSON.parse(localStorage.getItem(SYNC_OLD))||{}}catch(e){}S.sy=syObj(o)?o:{}}
 const sySeqN=v=>Math.min(SY_SEQMAX,Math.max(0,Math.floor(+v||0)));   /* seq : entier 32 bits non signé (en-tête du paquet) */
 let SY=S.sy;if(!syObj(SY.mt))SY.mt={};if(!syObj(S.sySeen))S.sySeen={};if(SY.seq!==undefined)SY.seq=sySeqN(SY.seq);
-const sySave=()=>{S.sy=SY;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const sySave=()=>{if(plumeStop)return;S.sy=SY;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function syReset(o){SY=o||{};if(!syObj(SY.mt))SY.mt={};S.sy=SY}
 if(localStorage.getItem(SYNC_OLD)!==null){sySave();try{localStorage.removeItem(SYNC_OLD)}catch(e){}}
 const syCanon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,k2)=>(o[k2]=x[k2],o),{}):x);
@@ -35922,8 +35960,9 @@ const sySay=ch=>/\d/.test(ch)?ch+' : '+SY_SAY[ch]:ch+' comme '+SY_SAY[ch];
 const syHealed=()=>SY.err==='old'||SY.err==='bad'||SY.err==='dec';   /* synchro réussie après réparation du paquet de la famille */
 let syFocus=false,syAskK='',syJoinR=null,syWant=false,syPinOk=false,syProbeAt=0;   /* syPinOk : code parent choisi pendant cette visite */
 function syInd(){const on=!!SY.on,f=$('syncFoot'),d=$('footDemo'),n=$('lgEnfNote'),j=$('syncJumpSt');
-  if(d)d.textContent=on?'Démo : les progrès restent sur cet appareil et sont partagés, chiffrés, avec les appareils de la famille (code famille) ; l\'image des réponses n\'est envoyée que si la lecture par l\'IA est activée.':'Démo : tout reste sur cet appareil, sauf l\'image des réponses si la lecture par l\'IA est activée.';
-  if(n)n.textContent=on?'Dans cette démo, tes progrès restent sur ton appareil ; avec le code famille, ils sont aussi envoyés, sous cadenas, aux autres appareils de ta famille.':'Dans cette démo, tout reste sur ton appareil : rien n\'est envoyé.';
+  {const ia=aiOn()&&S.level!=='CP';   /* A4 : dire vrai dans les 4 cas ; en CP, l'IA ne lit rien */
+  if(d)d.textContent=on?'Les progrès restent sur cet appareil et sont partagés, chiffrés, avec les appareils de la famille (code famille).'+(ia?' Quand on touche « Vérifier », l\'image de la réponse est envoyée à une IA qui la lit.':''):ia?'Les progrès restent sur cet appareil. Quand on touche « Vérifier », l\'image de la réponse est envoyée à une IA qui la lit.':'Tout reste sur cet appareil : rien n\'est envoyé.';
+  if(n)n.textContent=on?'Tes progrès restent sur ton appareil. Avec le code famille, ils sont aussi envoyés, sous cadenas, aux autres appareils de ta famille.'+(ia?' Quand tu touches « Vérifier », l\'image de ta réponse est envoyée à une IA qui la lit.':''):ia?'Tes progrès restent sur ton appareil. Quand tu touches « Vérifier », l\'image de ta réponse est envoyée à une IA qui la lit.':'Tes progrès restent sur ton appareil : rien n\'est envoyé.'}
   const t=on?(SY.err==='new'?'nouvelle version : rechargez la page':SY.err&&!syHealed()?'en attente':SY.at?syWhen(SY.at):'en attente'):'';
   if(f){f.hidden=!on;f.textContent=on?' · Synchro famille : '+t:''}if(j)j.textContent=on?'(active, '+t+')':'(désactivée)'}
 function syRender(){syInd();if(!$('syncCard'))return;try{if(!$('parentOpen').hidden)cfInfo()}catch(e){}const on=!!SY.on,auth=syAuth(),rr=syRecentReset();$('syncOff').hidden=on;$('syncOn').hidden=!on;
@@ -36033,7 +36072,7 @@ addEventListener('pagehide',syFlush);
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#lockBtn');if(b&&SY.on)syLater(1500,1)},true);   /* verrouillage : envoi immédiat */
 addEventListener('hashchange',()=>{if(SY.newer>SY_APPV)syReload()});
 /* deux onglets : l'autre onglet a écrit -> on recharge l'état ici (jamais l'inverse : pas d'écriture en retour) */
-addEventListener('storage',e=>{if(e.key!==KEY||e.newValue==null)return;let n;try{n=JSON.parse(e.newValue)}catch(x){return}if(!syObj(n))return;
+addEventListener('storage',e=>{if((e.key===KEY||e.key===null)&&e.newValue==null){plumeStop=true;try{clearTimeout(syTm);SY.on=false}catch(x){}setTimeout(()=>{try{location.reload()}catch(x){}},50);return}   /* A4 : données effacées dans un autre onglet */if(plumeStop)return;if(e.key!==KEY||e.newValue==null)return;let n;try{n=JSON.parse(e.newValue)}catch(x){return}if(!syObj(n))return;
   const lv0=S.level,vo0=maSg(),run0=JSON.stringify(S.run);for(const k of Object.keys(S))if(!(k in n))delete S[k];for(const k of Object.keys(n))if(!SY_BAD.has(k))S[k]=n[k];
   SY=syObj(S.sy)?S.sy:(S.sy={});if(!syObj(SY.mt))SY.mt={};if(!syObj(S.sySeen))S.sySeen={};sySnap();
   try{if(S.level!==lv0||maSg()!==vo0)applyLevel();if(JSON.stringify(S.run)!==run0&&S.run&&Array.isArray(S.run.set)&&!bonusMode&&!practice&&!freeRun){set=S.run.set;cur=S.run.cur||0;tries=0;hintsUsed=0;if(lastView==='cahier')renderEx()}}catch(x){}
