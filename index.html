@@ -465,6 +465,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
         <span class="muted" id="exCount"></span>
       </div>
       <h1 id="h-cahier" class="sr" tabindex="-1">Cahier</h1>
+      <p class="muted" id="rvNote" style="margin:8px 0 0" hidden></p>
       <p class="q" id="exQ" tabindex="-1"></p><button type="button" class="qmore" id="qMore" hidden aria-controls="exQ" aria-expanded="false">Voir tout l'énoncé</button>
       <div id="exX" class="exx" hidden></div><p class="muted" id="exHelp" style="margin-bottom:10px"></p><div id="cpCh" class="cpch" role="group" aria-label="Choisis ta réponse" hidden></div><div id="cpPad" class="cppad" hidden><output id="cpOut" aria-live="polite" aria-label="Ta réponse"></output><div class="keys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="del" class="kdel" aria-label="Effacer">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="ok" class="kok" aria-label="Valider ma réponse">✔</button></div></div><button type="button" class="btn alt" id="cpDraft" aria-expanded="false" aria-controls="nb" hidden>✏️ Mon brouillon</button>
       <p class="muted" id="nbLab"><b>Brouillon</b> · Cherche ici si tu veux, puis tape ta réponse.</p>
@@ -1063,7 +1064,7 @@ const SKN_6E={'Fractions':'fractions','Nombres décimaux':'nombres décimaux','D
 const MASTER=(v,k)=>{if(!v)return false;if(k===undefined&&S.agg)k=Object.keys(S.agg).find(x=>S.agg[x]===v);if(fxMeth(k))return false;if(fxStrict(k))return fxMaster(v,k);return v.f>=3&&v.k<=1&&v.f>=0.7*(v.f+v.a+v.k)};   /* tour 19 : plus exigeant au collège et au lycée */
 const recomputeMastered=()=>{S.mastered=Object.keys(S.agg).filter(k=>k!=='Question piège'&&MASTER(S.agg[k],k))};
 const notMastered=l=>{const f=l.filter(g=>!S.mastered.includes(g().skill));return f.length?f:l};
-const newSet=(bonus)=>{if(bonus)return[pickBonus()];return fx18Mk(()=>{const _ctl=ctlSet();if(_ctl)return fx18Ctl(_ctl);   /* p22/fixes18.py : hasard commun */
+const newSet=(bonus)=>{if(bonus)return[pickBonus()];return fx18Mk(()=>{const _ctl=ctlSet();if(_ctl)return srMis(fx18Ctl(_ctl));   /* p22/fixes18.py : hasard commun */
   const on0=GEN.filter(g=>fxPer(g)&&S.subj.includes(g().s)),on=on0.length?on0:GEN.filter(fxPer),MN=frMain();const maths=on.filter(g=>g().s===MN),oth=on.filter(g=>g().s!==MN);
   const FO=goalFoci();const inF=f=>on.filter(g=>fx8Has(g,f));const fo=FO[0];const foc=FO.flatMap(inF);
   const two=(l)=>{const a=PICK(l);let b=PICK(l);for(let i=0;i<8&&b===a&&l.length>1;i++)b=PICK(l);return[a,b]};
@@ -1075,7 +1076,42 @@ const newSet=(bonus)=>{if(bonus)return[pickBonus()];return fx18Mk(()=>{const _ct
     const en=oth.filter(g=>g().s==='Anglais'),pc=oth.filter(g=>g().s===PC),ia=oth.filter(g=>g().s!=='Anglais'&&g().s!=='Français'&&g().s!==PC);if(pc.length){const r=pcTour([[en,2,'Anglais'],[pc,2,PC],[ia,ia.length&&en.length?1:2,'IA pour les jeunes']]);c=PICK(r===pc?notMastered(pc):r)}   /* tour 24 : le 3e exercice alterne */
     else c=PICK(en.length&&(!ia.length&&!(MA_NEW.includes(S.level)&&MN==='Maths')||dayNum()%3)?en:ia.length?ia:notMastered(maths))}
   else{const l=notMastered(oth);[a,b]=two(l);c=PICK(l)}
-  return fx15Mis([fx5R(()=>fx4D(a,FR2.length>1?FR2[0]:fx8One(a,FR2))),fx5R(()=>fx4D(b,FR2.length>1?FR2[1]:fx8One(b,FR2))),fx5R(c)],FR2)})};   /* p22/fixes15.py : dictée */   /* tour 22 bis : pas d'énoncé vu récemment */   /* tour 22 : notion annoncée = notion jouée */
+  return srMis(fx15Mis([fx5R(()=>fx4D(a,FR2.length>1?FR2[0]:fx8One(a,FR2))),fx5R(()=>fx4D(b,FR2.length>1?FR2[1]:fx8One(b,FR2))),fx5R(c)],FR2))})};   /* p22/fixes15.py : dictée */   /* tour 22 bis : pas d'énoncé vu récemment */   /* tour 22 : notion annoncée = notion jouée */
+/* ---------- Révision espacée : une notion ratée, ou trouvée après plusieurs essais, revient 2, 7 puis 16 jours plus tard ----------
+   Tout est recalculé à partir du journal (S.log, partagé entre les appareils) : aucun nouveau champ enregistré.
+   Seuls les jours passés comptent, plus les missions entières déjà finies aujourd'hui : deux appareils composent la même mission.
+   Déclarations de fonctions seulement : newSet() s'en sert dès le chargement. */
+function srGap(b){return[2,7,16][Math.max(0,Math.min(2,b-1))]}
+function srDd(a,b){return Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/864e5)}
+function srPlus(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+/* suivi : {notion: {b: étape 1 à 3, due: date, miss: dernier raté, last: dernière date qui compte, nk}} ; une notion réussie trois fois à temps sort du suivi */
+function srTrack(){const td=today(),lv=S.level,T={},D={};let L=(Array.isArray(S.log)?S.log:[]).filter(l=>l&&typeof l.ex==='string'&&/^\d{4}-\d\d-\d\d$/.test(l.d||'')&&(l.lv||'6e')===lv&&l.k!=='défi'&&l.ex!=='Question piège'&&l.d<=td&&srDd(l.d,td)<=60);
+  const M=L.filter(l=>l.d===td&&l.k==='mission').reverse(),ok=new Set(M.slice(0,3*Math.floor(M.length/3)));L=L.filter(l=>l.d<td||ok.has(l));
+  for(const l of L){const o=(D[l.d]=D[l.d]||{}),e=(o[l.ex]=o[l.ex]||{miss:false,good:true,nk:''}),miss=!l.ok||!!l.nc||(+l.tries||1)>1;if(miss){e.miss=true;e.nk=l.nk||''}if(miss||(+l.h||0)>0)e.good=false}
+  for(const d of Object.keys(D).sort())for(const k of Object.keys(D[d])){const e=D[d][k],t=T[k];
+    if(e.miss)T[k]={b:1,due:srPlus(d,srGap(1)),miss:d,last:d,nk:e.nk};
+    else if(t&&e.good&&d>=t.due){if(t.b>=3)delete T[k];else{t.b++;t.last=d;t.due=srPlus(d,srGap(t.b))}}
+    else if(t&&d>=t.due){t.last=d;t.due=srPlus(d,srGap(2))}}   /* avec un indice : même étape, revue 7 jours plus tard */
+  return T}
+function srSkills(){const c=srSkills;if(c.G!==GEN||!c.m){const m={};GEN.forEach(g=>{try{const x=g();if(x&&!(x.skill in m))m[x.skill]=x.s}catch(e){}});for(const k of Object.keys(SUBJECTS))(SUBJECTS[k].chapters||[]).forEach(ch=>{if(!(ch in m)&&GEN.some(g=>fx8Has(g,ch)))m[ch]=k});c.G=GEN;c.m=m}return c.m}
+/* notions suivies, matières cochées seulement ; les plus en retard par rapport à leur délai d'abord */
+function srList(){const T=srTrack(),K=srSkills(),td=today();return Object.keys(T).filter(k=>K[k]&&S.subj.includes(K[k])).map(k=>({k,s:K[k],...T[k],r:srDd(T[k].last,td)/Math.max(1,srDd(T[k].last,T[k].due))})).sort((a,b)=>b.r-a.r||(a.k<b.k?-1:1))}
+function srDue(){const td=today(),vu=new Set((S.log||[]).filter(l=>l&&l.d===td&&l.k!=='mission'&&(l.lv||'6e')===S.level).map(l=>l.ex));return srList().filter(x=>x.due<=td&&!vu.has(x.k))}   /* déjà travaillée aujourd'hui hors mission : pas deux fois le même jour */
+/* avec un objectif, la 3e case garde l'autre matière si elle n'a pas été servie aux 4 derniers jours de mission */
+function srRare(s){const td=today(),K=srSkills(),D={};for(const l of S.log||[])if(l&&l.k==='mission'&&l.d<td&&(l.lv||'6e')===S.level)(D[l.d]=D[l.d]||new Set()).add(K[l.ex]);const J=Object.keys(D).sort().slice(-4);return J.length>=4&&!J.some(d=>D[d].has(s))}
+function srGen(x){const G=GEN.filter(g=>{try{return fxPer(g)&&fx8Has(g,x.k)}catch(e){return false}});if(!G.length)return null;let fb=null;
+  for(let i=0;i<60;i++){let y=null;try{y=fx5R(()=>fx4D(PICK(G),x.k))}catch(e){}if(!y||y.skill!==x.k||fx13Dict(y))continue;if(!x.nk||y.nk===x.nk)return y;if(!fb)fb=y}return fb}
+/* matière déjà servie au dernier jour de mission : la 3e case lui laisse passer un tour (l'anglais et la physique-chimie alternent) */
+function srLastDay(s){const td=today(),lv=S.level,K=srSkills();let d='';for(const l of S.log||[])if(l&&l.k==='mission'&&l.d<td&&(l.lv||'6e')===lv&&l.d>d)d=l.d;return!!d&&(S.log||[]).some(l=>l&&l.d===d&&l.k==='mission'&&(l.lv||'6e')===lv&&K[l.ex]===s)}
+function srMis(M){try{if(!Array.isArray(M)||M.length!==3||ctlSet.busy)return M;
+  const ct=!!M._ctl,x=ct?ctlLive():null;if(ct&&!(x&&x.n>=4))return M;   /* contrôle dans 3 jours ou moins, ou reprise d'un contrôle : toute la mission lui reste */
+  const goal=!!S.goalSet&&goalFoci().length>0,mark=(e,q)=>{e._rv=q.miss;e._rb=q.b;n++},due=srDue(),max=!ct&&!goal&&due.length>6?2:1;let n=0;   /* beaucoup de notions en attente : deux par mission, chacune à la place d'un exercice de sa matière */
+  const lib=!goal||ct||!(M[0]&&M[2]&&M[2].s!==M[0].s&&srRare(M[2].s));
+  for(const q of due){if(n>=max)break;
+    const j=M.findIndex((e,i)=>e&&e.skill===q.k&&!(ct&&i===0));if(j>=0){if(!M[j]._rv)mark(M[j],q);continue}if(!lib)continue;
+    let slots=[2];if(!ct&&!goal){slots=[0,1,2].filter(i=>M[i]&&M[i].s===q.s);if(!slots.length&&!n&&!srLastDay(q.s))slots=[2]}
+    for(const i of slots.reverse()){if(!M[i]||M[i]._rv||fx13Dict(M[i]))continue;const y=srGen(q);if(!y||M.some((e,z)=>z!==i&&e&&e.q===y.q))continue;if(M[i]._cm)y._cm=M[i]._cm;mark(y,q);M[i]=y;break}}
+  return M}catch(e){return M}}
 /* ---------- Contrôle demain (tour 9, p17/controle.py) ---------- */
 function ctlDays(d){return Math.round((Date.parse(d+'T12:00:00')-Date.parse(today()+'T12:00:00'))/864e5)}
 function ctlOf(lv){const c=S.ctl&&S.ctl[lv||S.level];return c&&typeof c==='object'&&typeof c.s==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.d||'')&&Array.isArray(c.ch)?c:null}
@@ -42388,6 +42424,15 @@ function mxKeys(ex){let k=$('mxKeys');const on=mxMa(ex)&&mxCut.test(ex.kind),row
 {const _gd=goalDetect;goalDetect=function(txt,lv){lv=lv||S.level;return pcOn(lv)?pcRun(txt,lv,_gd):_gd.apply(this,arguments)}}
 {const _nt=fx4Notes;fx4Notes=function(txt,lv){lv=lv||S.level;const a=_nt.apply(this,arguments);if(LV[lv]&&LV[lv].pcM&&pcOff(lv)){try{pcOff.no=1;const C=LV[lv].SUBJECTS[PC].chapters;if(goalDetect(txt,lv).some(c=>c===PC||C.includes(c)))return[...a.filter(x=>!/ne propose pas encore cette matière/.test(x)),'La physique-chimie est décochée dans les matières : cochez-la, puis enregistrez, pour que Plume suive cet objectif.']}catch(e){}finally{pcOff.no=0}return a}if(!pcOn(lv))return a;try{const r=goalDetect(txt,lv),C=LV[lv].SUBJECTS[PC].chapters;if(r.length&&r.every(c=>c===PC||C.includes(c)))return a.filter(x=>/J'ai un contrôle|ne propose pas encore cette matière|En sciences, Plume/.test(x))}catch(e){}return a}}
 (function(){const st=document.createElement('style');st.textContent=MX_CSS+'.mxfg{width:100%;max-width:420px}.mxfg svg{width:100%;height:auto}#exQ .mxf{font-size:.95em}.mxkeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mxkeys button{flex:1 1 40px;min-width:40px;max-width:72px;min-height:44px;font:inherit;font-size:20px;font-weight:600;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;cursor:pointer;touch-action:manipulation}.mxpv{margin-top:8px;padding:8px 12px;border-radius:10px;border:1.5px dashed var(--line);font-size:22px;line-height:1.9;overflow-x:auto}.mxpl{font-size:14px;opacity:.8}.qcch .qcl .mxf{font-size:1em}#fb .mxf{font-weight:inherit}#fiche pre,#fiche code{white-space:pre-wrap;overflow-wrap:anywhere}';document.head.appendChild(st)})();
+/* révision espacée : ce que voient l'enfant et le parent */
+function srNote(){const n=$('rvNote'),ex=set&&set[cur];if(!n)return;const on=!!ex&&typeof ex._rv==='string'&&/^\d{4}-\d\d-\d\d$/.test(ex._rv)&&!bonusMode;n.hidden=!on;
+  n.innerHTML=on?'<span class="tag prog">Révision</span> '+(S.level==='CP'?'On revoit cette notion.':(+ex._rb>1?'Tu as réussi cette notion la dernière fois. On vérifie que tu t\'en souviens.':'Tu as cherché cette notion le '+esc(cfDay(Date.parse(ex._rv+'T12:00:00')))+'. On la revoit pour bien la retenir.')):''}
+{const _re=renderEx;renderEx=function(){const r=_re.apply(this,arguments);try{srNote()}catch(e){}return r}}
+{const _rt=renderToday;renderToday=function(){const r=_rt.apply(this,arguments);try{let p=$('rvToday');const d=S.doneToday[today()]||{},R=!d.cahier&&S.run&&S.run.d===today()&&Array.isArray(S.run.set)?S.run.set.find((e,i)=>e&&typeof e._rv==='string'&&i>=(+S.run.cur||0)):null;
+  if(!p){p=document.createElement('p');p.id='rvToday';p.style.marginTop='6px';$('goalLine').after(p)}p.hidden=!R;p.textContent=R?'À revoir aujourd\'hui : '+fxNm(R.skill)+'.':'';typo(p)}catch(e){}return r}}
+{const _rp=renderParent;renderParent=function(){const r=_rp.apply(this,arguments);try{let b=$('rvParent');const L=S.log.length?srList().sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:a.k<b.k?-1:1):[],td=today();
+  if(!b){b=document.createElement('div');b.id='rvParent';b.style.marginTop='14px';$('insNote').after(b)}b.hidden=!S.log.length;
+  b.innerHTML='<h3>Révisions prévues</h3><p class="muted" style="text-align:left;margin-top:4px">Une notion ratée, ou trouvée après plusieurs essais, revient dès que possible, à partir de 2 jours après. Si elle est réussie du premier coup et sans indice, elle revient encore après 7 jours, puis après 16 jours. Avec un indice, elle revient 7 jours après. S\'il y en a beaucoup, elles reviennent une par une, ou deux par mission. Un contrôle proche passe avant. Plume tient compte des 60 derniers jours, dans la limite des 300 derniers exercices.</p>'+(L.length?'<ul class="log" style="margin-top:8px">'+L.slice(0,6).map(x=>'<li><span><b>'+esc(x.k)+'</b><br><span class="muted">ratée ou cherchée le '+esc(cfDay(Date.parse(x.miss+'T12:00:00')))+(x.b>1?', réussie '+(x.b-1)+' fois depuis':'')+'</span></span><span class="tag '+(x.due<=td?'warn':'prog')+'">'+(x.due<=td?'à une prochaine mission':'à partir du '+esc(cfDay(Date.parse(x.due+'T12:00:00'))))+'</span></li>').join('')+'</ul>'+(L.length>6?'<p class="note">Et '+(L.length-6)+' autre'+(L.length>7?'s':'')+'.</p>':''):'<p class="note">Aucune notion à revoir pour le moment.</p>');typo(b)}catch(e){}return r}}
 /* ---------- Démarrage ---------- */
 const rt=S.run&&S.run.d===today()?{t:S.run.tries||0,h:S.run.hints||0}:null;
 restoreFromEx();renderCours();renderEx();if(rt&&rt.t<3){tries=rt.t;hintsUsed=rt.h;renderHints();save()}route();
