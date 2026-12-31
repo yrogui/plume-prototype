@@ -13,7 +13,7 @@ module.exports = [
     let s = await L.state(p); assert.deepStrictEqual([s.kid, s.goal], ['Léa', '']);
     await p.click('#kidOther');
     assert.strictEqual(await p.inputValue('#kidName'), 'Léa'); assert.strictEqual(await vis(p, 'kidAsk'), false);
-    assert.ok(norm(await p.textContent('#kidOne')).includes('Plume suit un seul enfant par appareil pour l\'instant. Pour un autre enfant, utilisez un autre appareil ou un autre navigateur.'));
+    assert.ok(norm(await p.textContent('#kidOne')).includes('Pour un autre enfant, ajoutez-le à part : ses progrès ne se mélangeront pas.'));
     assert.strictEqual(await vis(p, 'kidOne'), true); assert.strictEqual(await vis(p, 'goalPend'), true);
     s = await L.state(p); assert.deepStrictEqual([s.kid, s.goal], ['Léa', '']);
     await p.click('#lockBtn'); await L.parent(p);

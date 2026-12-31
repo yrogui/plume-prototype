@@ -221,7 +221,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,p[tabindex="-1"]:focus,#contract
 #claims li{flex-wrap:wrap}#claims [data-g]{flex:none;white-space:nowrap}
 .chip.soon{border-color:transparent}
 .streak{background:var(--blueBg);border-color:transparent;color:var(--blue)}.streak.zero{border-style:solid;color:var(--blue);font-weight:600}
-header.top{align-items:center}
+.kdb{display:flex;align-items:center;gap:5px;min-width:0;max-width:150px;min-height:44px;padding:4px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--paper);color:inherit;font:inherit;font-weight:700;cursor:pointer}.kdb[hidden]{display:none}.kdb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kdb svg{flex:none}@media(max-width:420px){.kdb{max-width:120px;padding:4px 9px;font-size:14px}body.kd-many header.top .brand svg{width:26px;height:26px}body.kd-many header.top .brand{gap:6px;flex:none}body.kd-many header.top>.row{flex:1 1 auto;justify-content:flex-end}body.kd-many header.top .streak{flex:none}.kdb{flex:0 1 auto}body.kd-many header.top{gap:6px}body.kd-many header.top>.row{gap:6px!important;min-width:0}}#kdList{display:grid;gap:10px}#kdList .btn{width:100%;min-height:56px;font-size:19px;overflow-wrap:anywhere}#kdList small{font-weight:500;opacity:.8}header.top{align-items:center}
 @media(max-height:700px){.notebook canvas{height:clamp(180px,28vh,260px)}}
 @media(max-width:600px){.hero .who{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 #hintText ol{margin:0;padding-left:20px}#hintText li{margin:4px 0}
@@ -375,7 +375,8 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M28 4C16 6 8 14 6 28l3 1c2-5 5-8 9-10l-3-1 7-3-2-2 5-2c2-2 3-4 3-7z" fill="currentColor"/></svg>
     <div>Plume<br><small id="lvTag"></small></div>
   </div>
-  <div class="row" style="gap:14px">
+  <div class="row" style="gap:10px;flex-wrap:nowrap;min-width:0">
+  <button type="button" class="kdb" id="kdBtn" hidden><span id="kdBtnN"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="streak" id="streak" title="Jours de suite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s0 2 2 3c0-4 2-7 2-10z"/></svg><span id="streakN">0</span></div>
   </div>
 </header>
@@ -571,6 +572,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
     <p class="note" id="syncRstNote" role="status" hidden style="margin:-6px 0 12px"></p>
     <div class="card cfalert" id="cfAlert" role="region" aria-labelledby="cfH" hidden></div>
     <div class="card cfinfo" id="cfInfo"></div>
+    <div class="card" id="kdCard" style="margin-bottom:16px"><h2 id="kdH" tabindex="-1">Enfants suivis sur cet appareil</h2><p class="muted" id="kdP" style="margin-top:4px;text-align:left"></p><ul class="log" id="kdKids" style="margin-top:8px"></ul><p class="err" id="kdMsg" aria-live="polite"></p><div class="row" style="margin-top:8px"><button type="button" class="btn alt" id="kdAdd">Ajouter un enfant</button></div><p class="note" id="kdNote" hidden>Changer d'enfant ne demande pas de code : frères et sœurs peuvent ouvrir les missions et les progrès l'un de l'autre. Avec un code famille, chaque enfant se synchronise quand son suivi est ouvert.</p></div>
     <button class="btn alt" type="button" id="ctlPJump">Prochain contrôle</button>
     <div class="card" id="claimsCard" style="margin-bottom:16px"><h2>Demandes de votre enfant</h2><ul class="log" id="claims" style="margin-top:8px"></ul><p class="note">Les récompenses ne passent jamais par l'app : c'est vous qui les donnez, en vrai.</p><p class="note">L'IA lit l'écriture de votre enfant et propose des indices ; c'est le programme, pas l'IA, qui décide si une réponse est juste. Les copies ne servent jamais à entraîner une IA.</p></div>
     <div class="grid g2">
@@ -578,7 +580,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
         <h2>Objectif fixé par vous</h2>
         <div><label for="kidName">Prénom de l'élève</label><input type="text" id="kidName" aria-describedby="goalErr" autocomplete="off" maxlength="40"></div>
         <div id="kidAsk" hidden class="grid" style="gap:8px"><p id="kidAskQ"><b>Est-ce le même enfant ?</b></p><div class="row"><button type="button" class="btn" id="kidSame">Oui, je corrige son prénom</button><button type="button" class="btn alt" id="kidOther">Non, c'est un autre enfant</button></div></div>
-        <p class="note" id="kidOne" hidden>Plume suit un seul enfant par appareil pour l'instant. Pour un autre enfant, utilisez un autre appareil ou un autre navigateur.</p>
+        <p class="note" id="kidOne" hidden>Pour un autre enfant, ajoutez-le à part : ses progrès ne se mélangeront pas. <button type="button" class="linkish" id="kdAdd2">Voir « Ajouter un enfant »</button></p>
         <div><label for="level">Classe</label><select id="level" aria-describedby="goalErr lvNote"><option value="" disabled>Choisir…</option><optgroup label="École"><option value="CP">CP</option><option value="CE1">CE1</option><option value="CE2">CE2</option><option value="CM1">CM1</option><option value="CM2">CM2</option></optgroup><optgroup label="Collège"><option value="6e">6e</option><option value="5e">5e</option><option value="4e">4e</option><option value="3e">3e</option></optgroup><optgroup label="Lycée"><option value="2nde">2nde</option><option value="1re">1re</option></optgroup></select><div id="voieRow" hidden style="margin-top:8px"><label for="voie">Voie en 1re (le programme de maths en dépend)</label><select id="voie"><option value="G">Générale, avec la spécialité maths</option><option value="GI">Générale, sans la spécialité maths</option><option value="T">Technologique</option><option value="TA">Technologique, série STD2A (design et arts appliqués)</option></select><label id="spcRow" style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" id="spc" style="margin-top:2px;width:22px;height:22px;flex:none"> <span>Suit aussi la spécialité physique-chimie</span></label></div><p class="note" id="lvNote" style="margin-top:4px">Maths, français et anglais du CP à la 1re ; physique-chimie dès la 6e (en 1re, avec la spécialité) ; « IA pour les jeunes » jusqu'à la 6e. Pas encore de terminale.</p></div>
         <div><label for="goalText">Objectif (facultatif)</label><input type="text" id="goalText" maxlength="300" aria-describedby="goalErr goalHelp" placeholder="Ex. : avoir au moins 12 au prochain contrôle de fractions"><p class="note" id="goalHelp" style="margin-top:4px">Nommez une notion (fractions, division, aires, anglais…) : Plume lui donnera 2 exercices sur 3.</p><div id="goalUnd" class="goalund"><p id="goalUndTxt" aria-live="polite"></p><details id="goalChBox"><summary>Choisir les chapitres moi-même</summary><p class="note" style="margin:4px 0 8px">Cochez les chapitres à travailler en priorité. Votre choix passe avant ce que Plume a compris.</p><div id="goalChList"></div><button type="button" class="linkish" id="goalChAuto" hidden>Revenir au choix automatique</button></details></div></div>
         <div class="grid g2" style="gap:10px">
@@ -669,8 +671,10 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
           <h2>Données de cet appareil</h2>
           <div class="row"><button class="btn alt" type="button" id="dataGet">Télécharger une copie</button></div>
           <p class="note">Les codes et les messages importants n'y sont pas. Plume ne sait pas recharger ce fichier : il sert à garder une trace.</p>
+          <div class="row"><button type="button" class="linkish" id="dataDel1" hidden style="color:var(--red);min-height:44px;text-align:left"></button></div>
           <div class="row"><button type="button" class="linkish" id="dataDel" style="color:var(--red);min-height:44px">Effacer toutes les données de cet appareil</button></div>
           <div id="dataDelBox" class="choice" hidden>
+            <p id="dataDelKid" hidden style="font-weight:700"></p>
             <p>Les progrès, les réglages et les messages importants seront perdus sur cet appareil. La copie téléchargée ne permet pas de les remettre.</p>
             <p>La copie de synchro sur le serveur et les autres appareils de la famille ne sont pas touchés. Pour les effacer aussi, utilisez d'abord « Supprimer les données de la famille sur le serveur ».</p>
             <div><label for="dataDelWord">Pour confirmer, tapez EFFACER</label><input type="text" id="dataDelWord" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="dataDelErr"></div>
@@ -698,6 +702,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
       <li>Si la lecture est activée, l'image de ta réponse est gardée environ 30 jours par Anthropic, l'entreprise de l'IA, puis effacée. Plume ne la garde pas.</li>
       <li id="lg-enfant-cf">Si Plume lit sur ton cahier un message qui n'est pas une réponse, il ne l'affiche pas et prévient ton parent, sans lui dire ce qui était écrit. Le texte lu n'est ni gardé ni affiché. L'image de ta page, elle, est gardée environ 30 jours par Anthropic (l'entreprise de l'IA), comme les autres, puis effacée. Si tu tapes ta réponse au clavier, Plume la vérifie aussi, sur l'appareil (rien n'est envoyé) : si c'est un message qui inquiète, il prévient ton parent, sans lui montrer ce que tu as écrit. Plume ne garde que les réponses au bon format : un nombre, un seul mot, ou exactement ce que demande l'exercice.</li>
       <li>Tes parents, et les proches à qui ils donnent le code famille, voient tes progrès. Pendant le test, tes parents peuvent aussi choisir d'envoyer à l'équipe de Plume une image de ta page de suivi. Personne d'autre ne voit tes progrès.</li>
+      <li id="lg-enfant-kd">Si tu partages l'appareil avec ton frère ou ta sœur, vos progrès sont séparés. Mais il n'y a pas de code entre vous : chacun peut ouvrir la page de l'autre.</li>
       <li id="lg-enfant-sync">Si tu utilises Plume chez ta maman, chez ton papa ou chez tes grands-parents, tes parents peuvent relier les appareils avec un code famille. Tes progrès te suivent alors d'un appareil à l'autre. Avant de partir sur Internet, tout est mis sous un cadenas que seuls les appareils de ta famille savent ouvrir : même nous, nous ne pouvons pas le lire.</li>
       <li>Pas de publicité, et tes données ne sont jamais vendues.</li>
       <li>Tu peux demander à tes parents d'effacer tes données quand tu veux, ou nous écrire toi-même à <mark>[adresse e-mail]</mark>.</li>
@@ -715,7 +720,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
     <h3>3. Un test gratuit</h3>
     <p>Le test est gratuit : pas d'abonnement, pas de paiement, pas de carte bancaire. Rien ne deviendra payant sans un nouvel accord de votre part.</p>
     <h3>4. Arrêter le test</h3>
-    <p>Vous pouvez arrêter quand vous voulez, sans donner de raison. Si vous avez activé la synchro, touchez d'abord « Supprimer les données de la famille sur le serveur ». Touchez ensuite « Effacer toutes les données de cet appareil », sur chaque appareil utilisé.</p>
+    <p>Vous pouvez arrêter quand vous voulez, sans donner de raison. Si vous avez activé la synchro, touchez d'abord « Supprimer les données de la famille sur le serveur ». Faites-le pour chaque enfant suivi. Touchez ensuite « Effacer toutes les données de cet appareil », sur chaque appareil utilisé.</p>
     <h3>5. Une version de test</h3>
     <p>Plume est encore en test : des erreurs et des interruptions sont possibles. Si quelque chose ne marche pas, écrivez-nous à <mark>[adresse e-mail]</mark>.</p>
     <h3>6. Ce que fait l'IA, et ses limites</h3>
@@ -737,7 +742,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
     <h3>Les données que nous utilisons</h3>
     <ul>
       <li>Les réglages du parent : code parent et code de secours, enregistrés sur l'appareil. Il n'y a pas de compte, et Plume ne demande pas d'adresse e-mail.</li>
-      <li>Le profil de l'enfant : prénom, classe, objectif et matières choisis par le parent. Pas de nom de famille, pas de photo, pas d'école.</li>
+      <li>Le profil de l'enfant : prénom, classe, objectif et matières choisis par le parent. Pas de nom de famille, pas de photo, pas d'école. Un appareil peut suivre plusieurs enfants : chacun a son profil, ses progrès, son accord pour l'IA et son code famille. Ces profils sont séparés, mais accessibles à toute personne qui utilise l'appareil ; seul l'espace parent demande un code.</li>
       <li>Le travail de l'enfant : réponses écrites au stylet, au doigt ou à la souris, ou tapées au clavier, résultats, missions, badges.</li>
       <li>Les accompagnants (autre parent, grands-parents) : prénom seulement, s'il est indiqué ; aucun e-mail n'est demandé.</li>
     </ul>
@@ -760,7 +765,7 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
       <li>Aucun cookie ni traceur publicitaire. <mark>[Outil de suivi des pannes, le cas échéant, et ses données.]</mark></li>
     </ul>
     <h3>Où sont les données, et qui y accède</h3>
-    <p>Les progrès et les réglages sont enregistrés sur votre appareil. Les pages de Plume sont servies par GitHub Pages, un service de GitHub, qui enregistre l'adresse IP des visiteurs pour des raisons de sécurité. Si vous activez la lecture par l'IA ou la synchro, notre serveur, chez <mark>[hébergeur du serveur, pays]</mark>, reçoit les données décrites sur cette page. Anthropic (modèle d'IA Claude) lit l'écriture si vous l'avez accepté. Si vous l'avez accepté dans l'espace parent, l'image d'une réponse et l'énoncé de l'exercice (sans prénom ni nom) passent par notre serveur relais, qui ne les conserve pas, puis sont envoyés à Anthropic pour être lus. Notre serveur garde seulement un identifiant d'appareil tiré au hasard, la date et la version de votre accord, et le nombre de lectures du jour (60 au plus). Selon ses conditions commerciales, Anthropic n'utilise pas ces images pour entraîner ses modèles ; elle supprime les données de l'API sous 30 jours, sauf si une requête est signalée pour non-respect de sa politique d'usage (jusqu'à 2 ans) ou si la loi l'impose. Anthropic agit comme sous-traitant (accord de traitement des données) ; le transfert vers les États-Unis est encadré par <mark>[mécanisme à confirmer dans le DPA d'Anthropic]</mark>. Sans synchro, le retrait de l'accord ne vaut que pour l'appareil où il est fait : retirez-le sur chaque appareil utilisé. Avec la synchro par code famille, un retrait fait sur un appareil coupe aussi la lecture sur les autres appareils de la famille à leur prochaine synchro (l'accord, lui, se donne sur chaque appareil). Si GitHub ou l'hébergeur de notre serveur traitent des données hors de l'UE, le transfert est encadré par <mark>[mécanisme, par exemple clauses contractuelles types]</mark>. Pendant le test, vous pouvez choisir de nous envoyer vous-même une image de la page de suivi : l'app ne l'envoie jamais seule.</p>
+    <p>Les progrès et les réglages sont enregistrés sur votre appareil. Les pages de Plume sont servies par GitHub Pages, un service de GitHub, qui enregistre l'adresse IP des visiteurs pour des raisons de sécurité. Si vous activez la lecture par l'IA ou la synchro, notre serveur, chez <mark>[hébergeur du serveur, pays]</mark>, reçoit les données décrites sur cette page. Anthropic (modèle d'IA Claude) lit l'écriture si vous l'avez accepté. Si vous l'avez accepté dans l'espace parent, l'image d'une réponse et l'énoncé de l'exercice (sans prénom ni nom) passent par notre serveur relais, qui ne les conserve pas, puis sont envoyés à Anthropic pour être lus. Notre serveur garde seulement un identifiant d'appareil tiré au hasard (un par enfant suivi), la date et la version de votre accord, et le nombre de lectures du jour (60 au plus). Selon ses conditions commerciales, Anthropic n'utilise pas ces images pour entraîner ses modèles ; elle supprime les données de l'API sous 30 jours, sauf si une requête est signalée pour non-respect de sa politique d'usage (jusqu'à 2 ans) ou si la loi l'impose. Anthropic agit comme sous-traitant (accord de traitement des données) ; le transfert vers les États-Unis est encadré par <mark>[mécanisme à confirmer dans le DPA d'Anthropic]</mark>. Sans synchro, le retrait de l'accord ne vaut que pour l'appareil où il est fait : retirez-le sur chaque appareil utilisé. Avec la synchro par code famille, un retrait fait sur un appareil coupe aussi la lecture sur les autres appareils de la famille à leur prochaine synchro (l'accord, lui, se donne sur chaque appareil). Si GitHub ou l'hébergeur de notre serveur traitent des données hors de l'UE, le transfert est encadré par <mark>[mécanisme, par exemple clauses contractuelles types]</mark>. Pendant le test, vous pouvez choisir de nous envoyer vous-même une image de la page de suivi : l'app ne l'envoie jamais seule.</p>
     <h3>Combien de temps</h3>
     <p>Les images des réponses : Plume ne les conserve pas, Anthropic les supprime sous 30 jours environ (voir plus haut). Les résultats et les réglages : ils restent sur l'appareil jusqu'à ce que vous les effaciez, ou que le navigateur les efface (Safari peut le faire après plusieurs jours sans visite). Les données de la synchro : jusqu'à ce que vous les supprimiez, ou après 12 mois sans utilisation. L'accord pour la lecture par l'IA (identifiant d'appareil, date, version) : <mark>[durée]</mark>.</p>
     <h3>Sécurité et analyse d'impact</h3>
@@ -792,7 +797,16 @@ body.qc-on #checkBtn{font-size:inherit}body.qc-on #checkBtn::after{content:none}
     <fieldset><legend style="font-weight:600;margin-bottom:6px">Ta classe</legend><div class="lvgrp"><span class="lvg" aria-hidden="true">École</span><div class="row" role="group" aria-label="École"><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="CP"> CP</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="CE1"> CE1</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="CE2"> CE2</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="CM1"> CM1</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="CM2"> CM2</label></div></div><div class="lvgrp"><span class="lvg" aria-hidden="true">Collège</span><div class="row" role="group" aria-label="Collège"><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="6e"> 6e</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="5e"> 5e</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="4e"> 4e</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="3e"> 3e</label></div></div><div class="lvgrp"><span class="lvg" aria-hidden="true">Lycée</span><div class="row" role="group" aria-label="Lycée"><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="2nde"> 2nde</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welLv" value="1re"> 1re</label></div></div></fieldset><fieldset id="welVoie" hidden><legend style="font-weight:600;margin-bottom:6px">Ta voie en 1re</legend><div class="row"><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welVo" value="G"> Générale, avec la spécialité maths</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welVo" value="GI"> Générale, sans la spécialité maths</label><label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="welVo" value="T"> Technologique</label></div><label id="welSpcRow" hidden style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="welSpc" style="width:22px;height:22px;flex:none"> <span>Je suis aussi la spécialité physique-chimie</span></label><p class="note" style="margin:6px 0 0">Série STD2A : un parent le précise dans l'espace Parent. Pas encore de terminale dans Plume.</p></fieldset><p class="cpwel" id="welCP" hidden><b>En CP, c'est un parent qui prépare Plume.</b> <a href="#parent" id="welCPgo">Parent : configurez en 1 minute</a><br>Ensuite, Plume lit les consignes à voix haute : l'enfant écoute et touche sa réponse.</p>
     <p class="err" id="welErr" aria-live="polite"></p>
     <button class="btn" type="submit">C'est parti</button>
+    <button type="button" class="linkish" id="welBack" hidden>Annuler, revenir à l'autre enfant</button>
   </form>
+</div>
+<div class="gate" id="kdGate" role="dialog" aria-modal="true" aria-labelledby="kdT">
+  <div class="card grid" style="gap:12px">
+    <h2 id="kdT">Qui révise ?</h2>
+    <div id="kdList"></div>
+    <p class="note" id="kdWarn" hidden></p>
+    <button type="button" class="linkish" id="kdStay" style="min-height:44px"></button>
+  </div>
 </div>
 <div class="gate" id="ctlGate" role="dialog" aria-modal="true" aria-labelledby="ctlT">
   <form class="card grid" id="ctlForm" novalidate style="gap:12px">
@@ -849,15 +863,47 @@ function plRx(src,fl){try{return new RegExp(src,fl)}catch(e){return new RegExp(s
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='plume-proto-v1';
+const KEY0='plume-proto-v1',KIDX='plume-enfants-v1';
+/* ---------- Plusieurs enfants sur un appareil ----------
+   Un enfant = une clé de stockage (le premier garde l'ancienne clé), donc ses propres progrès, réglages, alertes, accord IA et code famille.
+   L'index KIDX garde la liste, l'enfant ouvert, l'heure du dernier usage et ce qui est commun à l'appareil : le code parent, le code de secours
+   et le verrou. Sans index, l'appareil suit un seul enfant, comme avant. */
+const KD_DEV=['pin','pinSet','pinAt','pinHist','mSecours','mSecoursVu','gateF','gateLk','gateLv'],KD_MAX=6;
+const kdKey=id=>id==='0'?KEY0:KEY0+'~'+id;
+function kdRead(){try{const x=JSON.parse(localStorage.getItem(KIDX));if(x&&typeof x==='object'&&Array.isArray(x.L)){x.L=x.L.filter((i,n,a)=>typeof i==='string'&&/^(?:0|k[a-z0-9]{6,20})$/.test(i)&&a.indexOf(i)===n);
+  if(x.L.length){if(!x.L.includes(x.act))x.act=x.L[0];if(!x.dev||typeof x.dev!=='object'||Array.isArray(x.dev))x.dev={};return x}}}catch(e){}return null}
+/* index absent ou abîmé alors que d'autres enfants sont enregistrés : il est refait à partir de leurs clés */
+const kdKeys=()=>{const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(KEY0)===0)L.push(k)}}catch(e){}return L};
+const kdObj=k=>{try{const o=JSON.parse(localStorage.getItem(k));return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}};
+function kdFix(){const L=kdKeys().filter(k=>/~k[a-z0-9]{6,20}$/.test(k)&&kdObj(k)).map(k=>k.slice(KEY0.length+1)).sort();if(!L.length)return null;if(kdObj(KEY0))L.unshift('0');
+  const x={v:1,act:L[0],L,at:0,dev:{}},b=L.map(i=>kdObj(kdKey(i))).sort((a,c)=>(+c.pinAt||0)-(+a.pinAt||0))[0];for(const k of KD_DEV)if(b[k]!==undefined)x.dev[k]=b[k];try{localStorage.setItem(KIDX,JSON.stringify(x))}catch(e){}return x}
+let KD=kdRead()||kdFix(),kdSnap={};
+/* enfant enregistré mais absent de la liste (créé pendant un retour à l'ancienne version) : il y est remis */
+if(KD){const A=kdKeys().map(k=>k===KEY0?'0':(/~(k[a-z0-9]{6,20})$/.exec(k)||[])[1]).filter(i=>i&&!KD.L.includes(i)&&(kdObj(kdKey(i))||{}).kid).slice(0,Math.max(0,KD_MAX-KD.L.length));if(A.length){for(const i of A)i==='0'?KD.L.unshift(i):KD.L.push(i);kdWrite();
+  if(A.includes('0')){const o=kdObj(KEY0);for(const k of KD_DEV)if(KD.dev[k]===undefined)delete o[k];else o[k]=KD.dev[k];try{localStorage.setItem(KEY0,JSON.stringify(o))}catch(e){}}}}   /* son code ne remplace pas celui de l'appareil */
+/* code changé pendant un retour à l'ancienne version, qui ne connaît que le premier enfant : c'est le plus récent qui compte */
+if(KD&&KD.L.includes('0')){const o=kdObj(KEY0);if(o&&+o.pinAt>(+KD.dev.pinAt||0)){for(const k of KD_DEV)if(o[k]!==undefined)KD.dev[k]=o[k];else delete KD.dev[k];kdWrite()}}
+/* chaque onglet garde son enfant quand il est rechargé */
+const KID=KD?(()=>{let t='';try{t=sessionStorage.getItem('plume-enfant')||''}catch(e){}return KD.L.includes(t)?t:KD.act})():'0',KEY=kdKey(KID);
+const kdTab=id=>{try{sessionStorage.setItem('plume-enfant',id)}catch(e){}};if(KD)kdTab(KID);
+function kdWrite(){try{localStorage.setItem(KIDX,JSON.stringify(KD));return true}catch(e){return false}}
+function kdPull(){for(const k of KD_DEV)if(KD.dev[k]!==undefined)S[k]=JSON.parse(JSON.stringify(KD.dev[k]));else delete S[k];kdSnapIt()}
+function kdSnapIt(){kdSnap={};for(const k of KD_DEV)kdSnap[k]=JSON.stringify(S[k])}
+/* code parent changé, ou essai faux compté ici : l'index est mis à jour, champ par champ (un autre onglet a pu écrire) */
+function kdPush(){if(!KD)return;const ch=KD_DEV.filter(k=>JSON.stringify(S[k])!==kdSnap[k]);if(!ch.length)return;const n=kdRead();if(!n||!n.L.includes(KID))return;KD=n;for(const k of ch)if(S[k]===undefined)delete KD.dev[k];else KD.dev[k]=S[k];const ok=kdWrite();if(ok){kdSnapIt();kdFull=false}else{kdFull=true;KD=kdRead()||KD}
+  if(ok&&KID!=='0'&&KD.L.includes('0')){const o=kdObj(KEY0);if(o){for(const k of KD_DEV)if(KD.dev[k]===undefined)delete o[k];else o[k]=KD.dev[k];try{localStorage.setItem(KEY0,JSON.stringify(o))}catch(e){}}}}   /* le premier enfant garde une copie : un retour à l'ancienne version retrouve le bon code */
+let kdFull=false;
+/* cet enfant a été effacé dans un autre onglet : ne rien réécrire */
+function kdHere(){const n=kdRead();return!!n&&n.L.includes(KID)}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let S={kid:'',goal:'',date:'',perWeek:'3',minutes:'15',subj:['Maths','Français','Anglais','Physique-chimie','IA pour les jeunes'],helpers:'',with:'',days:[],log:[],claims:[],rewards:[[],[],[]],mastered:[],doneToday:{},me:'',noAI:false,level:'6e'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S={...S,...s}}catch(e){}
+if(KD)kdPull();
 if(typeof S.aiConsent!=='boolean'){S.aiConsent=false;S.noAI=true}
 if(!S.device||!/^[a-zA-Z0-9-]{8,64}$/.test(S.device))S.device='p-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));
 const RELAY='https://flow.onextechnology.cloud/webhook/plume-ia',CONSENT_V='2026-12-20';
-async function relay(body,ms){const ac=typeof AbortController==='function'?new AbortController():null,t=setTimeout(()=>{if(ac)ac.abort()},ms||25000);try{const r=await fetch(RELAY,Object.assign({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,device:S.device})},ac?{signal:ac.signal}:{}));let j=null;try{j=await r.json()}catch(e){}return Object.assign(j||{ok:false,error:'réponse vide'},{status:r.status})}catch(e){return{ok:false,error:'injoignable'}}finally{clearTimeout(t)}}
+async function relay(body,ms){const ac=typeof AbortController==='function'?new AbortController():null,t=setTimeout(()=>{if(ac)ac.abort()},ms||25000);try{const r=await fetch(RELAY,Object.assign({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:S.device,...body})},ac?{signal:ac.signal}:{}));let j=null;try{j=await r.json()}catch(e){}return Object.assign(j||{ok:false,error:'réponse vide'},{status:r.status})}catch(e){return{ok:false,error:'injoignable'}}finally{clearTimeout(t)}}
 const canRelay=()=>!!(S.aiConsent&&S.aiToken&&!(sample&&canImg));
 if(!S.mRw2){const o=JSON.stringify(S.rewards);if(/cagnotte|copines|Inviter une amie|seule avec/.test(o))S.rewards=[['Choisir l\'activité du dimanche','Choisir le film en famille','30 min de jeu en plus le week-end'],['Un après-midi dehors avec tes amis','Inviter un ami ou une amie à la maison','Grasse matinée d\'une heure le week-end'],['Une sortie de ton choix (cinéma, piscine, parc)','Un moment en tête-à-tête avec Papa ou Mamie','Choisir la prochaine sortie en famille']];S.mRw2=1}
 if(!S.mR3){const H=()=>{const h=S.helpers.split(',').map(x=>x.trim()).filter(Boolean);return h.slice(0,2).join(' ou ')||'tes parents'};S.rewards=S.rewards.map(l=>l.map(r=>r==='Choisir le dessert ou le repas du soir'?'Choisir l\'activité du dimanche':r==='Un moment en tête-à-tête avec Papa ou Mamie'?'Un moment en tête-à-tête avec '+H():r));if(S.mastered.length===1&&S.mastered[0]==='Nombres entiers'&&!S.log.some(l=>l.ok&&l.ex==='Nombres entiers'))S.mastered=[];if(S.with==='Seul(e)')S.with='En solo';S.log.forEach(l=>{if(l.with==='Seul(e)')l.with='En solo'});S.mR3=1}
@@ -883,7 +929,7 @@ if(S.vPc!==1){S.vPc=1;if(Array.isArray(S.subj)&&!S.subj.includes('Physique-chimi
 if(!S.lvData)S.lvData={};
 if(S.withDay!==today()||(S.withT&&Date.now()-S.withT>3*36e5)){S.with='';S.withDay=today();S.withT=0}
 let plumeStop=false;   /* A4 : vrai après l'effacement des données : plus aucune écriture */
-const save=()=>{if(plumeStop)return;try{syTouch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(plumeStop||KD&&!kdHere())return;let ok=true;try{syTouch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}try{kdPush()}catch(e){}return ok};
 
 /* ---------- Contenu ---------- */
 const SUBJECTS_6E={
@@ -38820,15 +38866,17 @@ const dataErr=t=>{$('dataDelErr').textContent=t||''};
 $('dataDel').addEventListener('click',()=>{const b=$('dataDelBox');b.hidden=!b.hidden;$('dataDelWord').value='';dataErr('');$('dataFail').hidden=true;$('dataDelBtns').hidden=false;if(!b.hidden)$('dataDelWord').focus()});
 $('dataDelNo').addEventListener('click',()=>{$('dataDelBox').hidden=true;$('dataDel').focus()});
 $('dataDelWord').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('dataDelGo').click()}});
+/* tout l'appareil : l'accord de chaque enfant est retiré */
+async function kdRevoke(){let ok=await dataRevoke();if(!kdDel1)for(const x of kdOthers(1))for(const t of x.tk){let r=null;try{r=await relay({action:'revoke',token:t,device:x.dev},12000)}catch(e){}if(!(r&&r.ok))ok=false}return ok}
 /* retire l'accord IA sur le serveur pour chaque jeton (aiFam, partagé avec la famille, n'est pas touché) ; vrai si tout a marché */
 async function dataRevoke(){const T=[S.aiToken,S.revokePending].filter((t,i,a)=>t&&a.indexOf(t)===i);let ok=true;
   for(const t of T){let r=null;try{r=await relay({action:'revoke',token:t},12000)}catch(e){}if(!(r&&r.ok))ok=false}return ok}
 function dataWipe(){plumeStop=true;pdNoWarn=true;try{clearTimeout(syTm);SY.on=false}catch(e){}   /* plus aucune écriture ni synchro avant le rechargement */
-  const rm=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(SYNC_OLD)}catch(e){}try{sessionStorage.removeItem('plume-reload-av')}catch(e){}};
+  const one=kdDel1&&kdMany(),K=one?[KEY]:[KEY].concat(kdKeys()),rm=()=>{try{if(one){const n=kdRead();if(n&&n.L.includes(KID)&&n.L.length>1){n.L=n.L.filter(i=>i!==KID);n.act=n.L[0];n.at=Date.now();localStorage.setItem(KIDX,JSON.stringify(n))}}else localStorage.removeItem(KIDX);K.forEach(k=>localStorage.removeItem(k));localStorage.removeItem(SYNC_OLD)}catch(e){}try{sessionStorage.removeItem('plume-reload-av')}catch(e){}};
   rm();setTimeout(()=>{rm();try{location.reload()}catch(e){}},400)}   /* second passage : un autre onglet a pu réécrire avant d'être prévenu */
 async function dataGo(force){if(plumeStop)return;if(!force&&$('dataDelWord').value.trim().toUpperCase()!=='EFFACER'){dataErr('Tapez EFFACER pour confirmer.');$('dataDelWord').focus();return}
   $('dataDelGo').disabled=$('dataRetry').disabled=$('dataForce').disabled=true;dataErr(force?'':'Effacement en cours…');
-  const ok=force||await dataRevoke();$('dataDelGo').disabled=$('dataRetry').disabled=$('dataForce').disabled=false;
+  const ok=force||await kdRevoke();$('dataDelGo').disabled=$('dataRetry').disabled=$('dataForce').disabled=false;
   if(!ok){dataErr('Plume n\'a pas pu retirer l\'accord de lecture par l\'IA sur le serveur. Vérifiez la connexion, puis réessayez.');$('dataDelBtns').hidden=true;$('dataFail').hidden=false;$('dataRetry').focus();return}
   dataErr('Données effacées. Plume redémarre…');dataWipe()}
 $('dataDelGo').addEventListener('click',()=>dataGo(false));
@@ -39522,7 +39570,7 @@ $('syncJoin').addEventListener('submit',async e=>{e.preventDefault();syErr('');i
   if(!syValid(v)){syErr('Le code famille compte 16 lettres et chiffres, par exemple 7KQM-4XRT-9PWC-2HDN. Vérifiez-le.');$('syncCode').setAttribute('aria-invalid','true');$('syncCode').focus();return}
   $('syncCode').removeAttribute('aria-invalid');const b=$('syncJoinGo');b.disabled=true;b.textContent='Vérification…';
   const SRV='Le serveur ne répond pas, votre code est peut-être bon : réessayez plus tard.';
-  try{const d=await syDerive(v),g=await syReq({action:'get',id:d.id});
+  try{const d=await syDerive(v),kx=kdSyOf(d.id);if(kx){syErr('Ce code famille est déjà utilisé sur cet appareil pour '+kdN(kx)+' : ouvrez son suivi dans la carte « Enfants suivis sur cet appareil ». Un code famille = un enfant.');$('syncCode').focus();return}const g=await syReq({action:'get',id:d.id});
     if(g.status===0){syErr(navigator.onLine===false?'Pas de réseau : réessayez quand l\'appareil est connecté.':SRV);return}
     if(g.status===429){syErr('Trop d\'essais : réessayez dans quelques minutes.');return}
     if(g.status===404){syErr('Code famille inconnu. Vérifiez les lettres et les chiffres, ou demandez le code à l\'adulte qui l\'a créé.');$('syncCode').setAttribute('aria-invalid','true');$('syncCode').focus();return}
@@ -39533,7 +39581,7 @@ $('syncJoin').addEventListener('submit',async e=>{e.preventDefault();syErr('');i
     const nk=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
     const busy=!!((Array.isArray(S.log)&&S.log.length)||(Array.isArray(S.days)&&S.days.length)),other=!!(busy&&mine&&kid&&nk(mine)!==nk(kid));
     const c=$('syncConfirm');c.hidden=false;
-    c.innerHTML=other?`<b>Ce code famille suit ${esc(kid)}${lv?' ('+esc(lv)+')':''}.</b><span>Attention : cet appareil contient déjà les progrès de ${esc(mine)}. Un code famille = un enfant. Ce n'est pas le même enfant ? Utilisez un autre appareil.</span><div class="row"><button type="button" class="btn" id="syncJoinNo">Annuler</button><button type="button" class="btn alt" id="syncJoinYes">Ajouter quand même</button></div>`
+    c.innerHTML=other?`<b>Ce code famille suit ${esc(kid)}${lv?' ('+esc(lv)+')':''}.</b><span>Attention : cet appareil contient déjà les progrès de ${esc(mine)}. Un code famille = un enfant. Ce n'est pas le même enfant ? Annulez, puis touchez « Ajouter un enfant », en haut de cet espace.</span><div class="row"><button type="button" class="btn" id="syncJoinNo">Annuler</button><button type="button" class="btn alt" id="syncJoinYes">Ajouter quand même</button></div>`
       :`<b>Ce code famille suit ${kid?esc(kid):'un enfant'}${lv?' ('+esc(lv)+')':''}.</b><span>${busy?'Les progrès déjà faits sur cet appareil seront ajoutés aux siens, sans rien perdre. ':''}Les réglages de la famille remplaceront ceux de cet appareil ; votre code parent reste celui de cet appareil.</span><div class="row"><button type="button" class="btn" id="syncJoinYes">Oui, suivre ${kid?esc(kid):'cet enfant'} ici</button><button type="button" class="btn alt" id="syncJoinNo">Annuler</button></div>`;
     $(other?'syncJoinNo':'syncJoinYes').focus()}
   catch(e2){syErr('Vérification impossible sur cet appareil (navigateur trop ancien ?).')}
@@ -42433,9 +42481,105 @@ function srNote(){const n=$('rvNote'),ex=set&&set[cur];if(!n)return;const on=!!e
 {const _rp=renderParent;renderParent=function(){const r=_rp.apply(this,arguments);try{let b=$('rvParent');const L=S.log.length?srList().sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:a.k<b.k?-1:1):[],td=today();
   if(!b){b=document.createElement('div');b.id='rvParent';b.style.marginTop='14px';$('insNote').after(b)}b.hidden=!S.log.length;
   b.innerHTML='<h3>Révisions prévues</h3><p class="muted" style="text-align:left;margin-top:4px">Une notion ratée, ou trouvée après plusieurs essais, revient dès que possible, à partir de 2 jours après. Si elle est réussie du premier coup et sans indice, elle revient encore après 7 jours, puis après 16 jours. Avec un indice, elle revient 7 jours après. S\'il y en a beaucoup, elles reviennent une par une, ou deux par mission. Un contrôle proche passe avant. Plume tient compte des 60 derniers jours, dans la limite des 300 derniers exercices.</p>'+(L.length?'<ul class="log" style="margin-top:8px">'+L.slice(0,6).map(x=>'<li><span><b>'+esc(x.k)+'</b><br><span class="muted">ratée ou cherchée le '+esc(cfDay(Date.parse(x.miss+'T12:00:00')))+(x.b>1?', réussie '+(x.b-1)+' fois depuis':'')+'</span></span><span class="tag '+(x.due<=td?'warn':'prog')+'">'+(x.due<=td?'à une prochaine mission':'à partir du '+esc(cfDay(Date.parse(x.due+'T12:00:00'))))+'</span></li>').join('')+'</ul>'+(L.length>6?'<p class="note">Et '+(L.length-6)+' autre'+(L.length>7?'s':'')+'.</p>':''):'<p class="note">Aucune notion à revoir pour le moment.</p>');typo(b)}catch(e){}return r}}
+/* ---------- Plusieurs enfants sur un appareil : écran ---------- */
+let kdDel1=false,kdOth=null,kdBusy=false;
+const kdN=x=>x.kid||'Nouvel enfant';
+/* résumé des autres enfants, lu dans leur propre clé : prénom, classe, dernière mission, messages importants non lus, demandes */
+function kdInfo(id){let s=null;try{s=JSON.parse(localStorage.getItem(kdKey(id)))}catch(e){}if(!s||typeof s!=='object')s={};const C=(Array.isArray(s.concerns)?s.concerns:[]).filter(c=>c&&+c.t);
+  return{id,kid:String(s.kid||'').slice(0,40),lv:s.kid?String(s.level||''):'',un:C.filter(c=>!c.seen).length+((s.cfOld&&+s.cfOld.unseen)||0),rl:!!s.mRelire||(cfLastReset()>(+s.mRstVu||0)&&(C.some(c=>c.seen)||!!(s.cfOld&&+s.cfOld.n>(+s.cfOld.unseen||0)))),cl:(Array.isArray(s.claims)?s.claims:[]).filter(c=>c&&c.status!=='accordée').length,
+    last:(Array.isArray(s.days)?s.days:[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort().pop()||'',sy:s.sy&&typeof s.sy==='object'&&s.sy.on?String(s.sy.id||''):'',tk:[s.aiToken,s.revokePending].filter((t,i,a)=>typeof t==='string'&&t&&a.indexOf(t)===i),dev:String(s.device||'')}}
+function kdOthers(f){if(!KD)return[];if(f||!kdOth)kdOth=KD.L.filter(i=>i!==KID).map(kdInfo);return kdOth}
+const kdMe=()=>({id:KID,kid:S.kid,lv:S.kid?S.level:''});
+const kdAll=()=>KD?KD.L.map(i=>i===KID?kdMe():kdOthers().find(x=>x.id===i)).filter(Boolean):[kdMe()];
+const kdMany=()=>!!KD&&KD.L.length>1;
+function kdSeen(){if(!KD||plumeStop)return;const n=kdRead();if(!n||!n.L.includes(KID))return;const ch=JSON.stringify(n.dev)!==JSON.stringify(KD.dev);KD=n;if(ch)kdPull();KD.at=Date.now();kdWrite()}
+/* ouvrir un autre enfant : progrès envoyés si la synchro en a en attente, puis la page repart sur sa clé */
+async function kdGo(id,par){if(kdBusy||plumeStop||!KD||!KD.L.includes(id))return;if(id===KID){kdClose();return}kdBusy=true;const gardé=save(),raté=t=>{kdBusy=false;kdMsg(t);if($('kdGate').classList.contains('show')){kdOpen();$('kdT').textContent=t}else kdCard()},plein='Changement impossible : ce navigateur n\'a plus de place pour enregistrer.';
+  if(gardé===false){raté(plein);return}   /* changer d'enfant recharge la page : la séance en cours serait perdue */
+  try{if(SY.on&&(syDue||syBusy))await Promise.race([Promise.resolve(syBusy).then(()=>syDue?sync('auto'):0),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const n=kdRead();if(!n||!n.L.includes(id)){raté('Cet enfant n\'est plus suivi sur cet appareil.');return}KD=n;KD.act=id;KD.at=Date.now();if(!kdWrite()){raté(plein);return}kdTab(id);par=par&&cfAuth;try{sessionStorage.setItem('plume-change','1')}catch(e){}
+  try{if(par)sessionStorage.setItem('plume-parent',String(Date.now()));else sessionStorage.removeItem('plume-parent')}catch(e){}
+  pdNoWarn=true;history.replaceState(null,'',par?'#parent':'#aujourdhui');location.reload()}
+function kdRoom(){try{localStorage.setItem('plume-place','x'.repeat(4e5));localStorage.removeItem('plume-place');return true}catch(e){try{localStorage.removeItem('plume-place')}catch(x){}return false}}
+function kdMsg(t){const m=$('kdMsg');if(m)m.textContent=t||''}
+const kdDraft=()=>{let p=false;try{p=pdAny()}catch(e){}if(p)kdMsg('Enregistrez ou annulez d\'abord vos modifications plus bas : elles ne concernent que '+kdN(kdMe())+'.');return p};
+function kdAdd(){if(kdBusy||plumeStop)return;if(!S.pinSet||!cfAuth&&!syPinOk){kdMsg('Choisissez d\'abord votre code parent (carte « Code parent », plus bas) : il sera le même pour tous les enfants.');return}if(kdDraft())return;
+  if(KD&&KD.L.length>=KD_MAX){kdMsg('Plume suit '+KD_MAX+' enfants au plus sur un appareil.');return}
+  if(!kdRoom()){kdMsg('Il n\'y a plus assez de place dans ce navigateur pour un autre enfant.');return}
+  if(!KD){KD={v:1,act:'0',L:['0'],dev:{}};for(const k of KD_DEV)if(S[k]!==undefined)KD.dev[k]=S[k];kdSnapIt()}else{const n=kdRead();if(n)KD=n}
+  if(!S.mRstVu)S.mRstVu=cfLastReset()||1;
+  const e=KD.L.filter(i=>i!==KID).map(kdInfo).find(x=>!x.kid);if(e){kdWrite();save();kdGo(e.id);return}
+  const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);KD.L.push(id);KD.prev=KID;if(!kdWrite()){KD=kdRead();kdMsg('Enregistrement impossible dans ce navigateur.');return}
+  try{localStorage.setItem(kdKey(id),JSON.stringify({kid:'',goalSet:false,me:S.me||'',helpers:S.helpers||'',mPapa:1,mFr:1,vMa:1,vPc:1,mRstVu:cfLastReset()||1}))}catch(x){}
+  save();kdGo(id)}
+/* enfant ajouté mais jamais rempli : « Annuler » le retire et revient au précédent */
+function kdCancel(){if(!kdMany()||S.kid)return;const n=kdRead();if(!n)return;plumeStop=true;KD=n;KD.L=KD.L.filter(i=>i!==KID);KD.act=KD.L.includes(KD.prev)?KD.prev:KD.L[0];KD.at=Date.now();delete KD.prev;kdWrite();kdTab(KD.act);try{localStorage.removeItem(KEY)}catch(e){}pdNoWarn=true;history.replaceState(null,'','#aujourdhui');location.reload()}
+const kdSame=(v,own)=>kdOthers(1).some(x=>x.kid&&kidNorm(x.kid)===kidNorm(v))&&!(own&&kidNorm(S.kid)===kidNorm(v));
+const kdSyOf=id=>kdOthers(1).find(x=>x.sy&&x.sy===id);
+/* « Qui révise ? » */
+function kdOpen(){if(!kdMany())return;if(!$('parentOpen').hidden&&$('v-parent').classList.contains('on')&&kdDraft()){$('kdCard').scrollIntoView({block:'start'});$('kdH').focus({preventScroll:true});return}kdOthers(1);$('kdList').innerHTML=kdAll().map(x=>`<button type="button" class="btn ${x.id===KID?'':'alt'}" data-kd="${esc(x.id)}"${x.id===KID?' aria-current="true"':''}>${esc(kdN(x))}${x.lv?' <small>'+esc(x.lv)+'</small>':''}</button>`).join('');
+  $('kdT').textContent='Qui révise ?';$('kdStay').textContent='Rester sur '+kdN(kdMe());{let p=false;try{p=pdAny()}catch(e){}$('kdWarn').hidden=!p;$('kdWarn').textContent=p?'Espace parent : des réglages de '+kdN(kdMe())+' ne sont pas enregistrés. Ils seront perdus si vous changez d\'enfant.':''}$('kdGate').classList.add('show');typo($('kdGate'));const b=$('kdList').querySelector('[aria-current]')||$('kdList').querySelector('button');requestAnimationFrame(()=>{if(b)b.focus()})}
+function kdClose(){const g=$('kdGate');if(!g.classList.contains('show'))return;g.classList.remove('show');kdSeen();const b=$('kdBtn');if(b&&!b.hidden)b.focus()}
+$('kdList').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(!b)return;if(b.dataset.kd!==KID)b.textContent='Un instant…';kdGo(b.dataset.kd)});
+$('kdStay').addEventListener('click',kdClose);$('kdGate').addEventListener('click',e=>{if(e.target===$('kdGate'))kdClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape')kdClose()});
+$('kdBtn').addEventListener('click',kdOpen);
+/* espace parent : la liste, avec ce qui attend chez les autres enfants */
+function kdCard(){const c=$('kdCard');if(!c)return;const L=kdOthers(1),all=kdAll();
+  $('kdP').textContent=L.length?'Chaque enfant a ses propres progrès, réglages et messages importants. Votre code parent est le même pour tous. Vous voyez ici le suivi de '+kdN(kdMe())+'.':'Cet appareil suit '+(S.kid||'un enfant')+'. Vous pouvez en ajouter d\'autres : chacun aura ses propres progrès et réglages.';
+  $('kdKids').innerHTML=L.length?all.map(x=>x.id===KID?`<li><span><b>${esc(kdN(x))}</b>${x.lv?' · '+esc(x.lv):''}</span><span class="tag good">suivi ouvert</span></li>`
+    :`<li style="flex-wrap:wrap"><span><b>${esc(kdN(x))}</b>${x.lv?' · '+esc(x.lv):''}<br><span class="muted">${x.kid?x.last?'dernière mission réussie le '+esc(cfDay(Date.parse(x.last+'T12:00:00'))):'pas encore de mission réussie':'à compléter'}</span>${x.un?`<br><b style="color:var(--red)">${x.un} message${x.un>1?'s':''} important${x.un>1?'s':''} à lire</b>`:x.rl?'<br><b style="color:var(--red)">messages importants à relire (code réinitialisé)</b>':''}${x.cl?`<br><span>${x.cl} demande${x.cl>1?'s':''} de récompense</span>`:''}</span><button type="button" class="btn alt" data-kdp="${esc(x.id)}">Ouvrir</button></li>`).join(''):'';
+  $('kdNote').hidden=!L.length;$('kdAdd').hidden=all.length>=KD_MAX;typo(c)}
+$('kdKids').addEventListener('click',e=>{const b=e.target.closest('[data-kdp]');if(!b||kdDraft())return;b.disabled=true;b.textContent='Un instant…';kdGo(b.dataset.kdp,!!S.pinSet&&cfAuth)});
+$('kdAdd').addEventListener('click',kdAdd);$('kdAdd2').addEventListener('click',()=>{$('kdCard').scrollIntoView({block:'start'});$('kdH').focus({preventScroll:true})});
+{const _rp=renderParent;renderParent=function(){const r=_rp.apply(this,arguments);try{kdMsg('');kdCard();kdData()}catch(e){}return r}}
+/* un message important non lu chez un autre enfant : même point discret sur l'onglet Parent */
+{const _cu=cfDot;cfDot=function(){const r=_cu.apply(this,arguments);try{if(!cfUnseen()&&kdOthers().some(x=>x.un))document.querySelectorAll('nav.tabs a[data-v=parent],#openGate').forEach(a=>{if(a.querySelector('.cfdot'))return;const d=document.createElement('span');d.className='cfdot';d.innerHTML='<i aria-hidden="true"></i><span class="sr"> (nouveau)</span>';a.append(d)})}catch(e){}return r}}
+/* effacement : un seul enfant, ou tout l'appareil */
+function kdData(){const m=kdMany(),n=kdN(kdMe());$('dataDel1').hidden=!m;$('dataDel1').textContent='Effacer les données de '+n;$('dataGet').textContent=m?'Télécharger une copie ('+n+')':'Télécharger une copie';
+  $('dataDelKid').textContent=!m?'':kdDel1?'Seul le suivi de '+n+' sera effacé. Les autres enfants ne sont pas touchés.':'Le suivi de tous les enfants de cet appareil sera effacé : '+kdAll().map(kdN).join(', ')+'.';$('dataDelKid').hidden=!m;typo($('dataCard'))}
+$('dataDel1').addEventListener('click',()=>{const b=$('dataDelBox'),o=b.hidden||!kdDel1;b.hidden=true;if(o)$('dataDel').click();kdDel1=true;kdData()});
+$('dataDel').addEventListener('click',()=>{kdDel1=false;kdData()});
+/* prénom déjà pris sur cet appareil */
+$('welForm').addEventListener('submit',e=>{const v=$('welName').value.trim();if(!v||!kdSame(v))return;e.preventDefault();e.stopImmediatePropagation();$('welErr').textContent='Ce prénom est déjà pris sur cet appareil. Ajoute une lettre pour ne pas confondre.';$('welName').setAttribute('aria-invalid','true');$('welName').focus()},true);
+$('goalForm').addEventListener('submit',e=>{const v=$('kidName').value.trim();if(!v||!kdSame(v,1))return;e.preventDefault();e.stopImmediatePropagation();$('kidName').closest('div').after($('goalErr'));$('goalErr').textContent='Ce prénom est déjà pris sur cet appareil. Ajoutez une lettre pour ne pas confondre.';$('kidName').setAttribute('aria-invalid','true');$('kidName').focus()},true);
+$('welBack').addEventListener('click',kdCancel);
+/* code parent réinitialisé pendant qu'un autre enfant était ouvert : même suite ici (relecture des messages, 7 jours, famille prévenue) */
+function kdRst(){const r=cfLastReset();if(!r||!KD)return;if(!(r>(+S.mRstVu||0)))return;S.mRstVu=r;
+  const O=S.cfOld&&S.cfOld.n?S.cfOld:null;if(cfList().filter(c=>c.seen).length+(O?O.n-O.unseen:0))S.mRelire=r;S.syRs=Math.max(+S.syRs||0,r);
+  if(SY.on&&SY.id){const an='r'+syRid().slice(0,10);if(!syObj(S.syRst))S.syRst={};S.syRst[an]=r;S.syRstMine=(Array.isArray(S.syRstMine)?S.syRstMine:[]).concat([an]).slice(-20)}save()}
+{const _sr=secReset;secReset=function(){const R=['mRelire','syRs','syRst','syRstMine','mRstVu'],av=JSON.stringify(R.map(k=>S[k]===undefined?null:S[k]));S.mRstVu=Date.now()+1;const r=_sr.apply(this,arguments);S.mRstVu=cfLastReset();save();
+  if(kdFull){kdFull=false;kdPull();JSON.parse(av).forEach((v,i)=>{if(v===null)delete S[R[i]];else S[R[i]]=v});save();   /* rien n'a changé : ni relecture, ni famille prévenue */
+    renderParent();kdMsg('Le nouveau code n\'a pas pu être enregistré : ce navigateur n\'a plus de place. L\'ancien code parent et l\'ancien code de secours restent valables.');$('kdCard').scrollIntoView({block:'start'});$('kdH').focus({preventScroll:true})}
+  return r}}
+/* relit l'index : un autre onglet a pu ajouter ou effacer un enfant, ou changer le code (certains navigateurs ne préviennent pas : refait au retour sur l'onglet) */
+function kdFresh(){if(plumeStop)return false;const n=kdRead();if(!n){if(KD){plumeStop=true;pdNoWarn=true;setTimeout(()=>location.reload(),60);return false}return true}
+  if(!n.L.includes(KID)){plumeStop=true;pdNoWarn=true;setTimeout(()=>location.reload(),60);return false}
+  if(KD&&JSON.stringify({...n,at:0})===JSON.stringify({...KD,at:0})){KD=n;return true}
+  KD=n;kdPull();kdRst();kdOth=null;kdUI();try{if(!$('parentOpen').hidden){renderPin();kdCard();kdData()}}catch(x){}cfDot();return true}
+addEventListener('focus',kdFresh);
+addEventListener('storage',e=>{if(!e.key)return;if(e.key===KIDX)kdFresh();
+  else if(e.key!==KEY&&e.key.indexOf(KEY0)===0){kdOth=null;try{if(!$('parentOpen').hidden)kdCard()}catch(x){}cfDot()}});
+function kdUI(){const m=kdMany(),b=$('kdBtn');b.hidden=!m||!S.kid;if(m){$('kdBtnN').textContent=kdN(kdMe());b.setAttribute('aria-label','Enfant : '+kdN(kdMe())+'. Changer d\'enfant');b.setAttribute('aria-haspopup','dialog');document.title='Plume · '+kdN(kdMe())}document.body.classList.toggle('kd-many',m);
+  const w=m&&!S.kid;$('welBack').hidden=!w;if(w){$('welT').textContent='Un nouvel enfant dans Plume'}}
+{const _rt=route;route=function(){const r=_rt.apply(this,arguments);try{kdUI()}catch(e){}return r}}
+/* plusieurs enfants sur un petit écran : la place va au prénom, la série de semaines reste dans l'onglet Moi */
+{const _ss=showStreak;showStreak=function(){const r=_ss.apply(this,arguments);try{if(kdMany()&&innerWidth<=480)$('streakN').textContent=(innerWidth<=360?'':'Sem. ')+fxWk(inWeek(0),pw(0))}catch(e){}return r}}
+/* index non enregistré (plus de place) : ne pas annoncer un code qui sera perdu */
+{const _sv=$('pinGo');if(_sv)_sv.addEventListener('click',()=>setTimeout(()=>{if(!kdFull)return;kdFull=false;$('pinSaved').textContent='';$('pinErr').textContent='Le nouveau code n\'a pas pu être enregistré : ce navigateur n\'a plus de place. L\'ancien code reste valable.';kdPull();save();renderPin()},60))}
+/* retour après plus de 30 minutes : Plume demande qui révise */
+const kdAway=()=>kdMany()&&!!S.kid&&!!(+KD.at)&&Date.now()-KD.at>18e5;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){kdSeen();return}if(kdFresh()&&KD&&kdAway()&&!document.querySelector('.gate.show'))kdOpen()});
+addEventListener('pagehide',kdSeen);
 /* ---------- Démarrage ---------- */
 const rt=S.run&&S.run.d===today()?{t:S.run.tries||0,h:S.run.hints||0}:null;
 restoreFromEx();renderCours();renderEx();if(rt&&rt.t<3){tries=rt.t;hintsUsed=rt.h;renderHints();save()}route();
+/* plusieurs enfants : ouverture */
+try{kdRst();let p=0;try{p=+sessionStorage.getItem('plume-parent')||0;sessionStorage.removeItem('plume-parent')}catch(e){}
+  if(KD&&p&&Math.abs(Date.now()-p)<15000&&S.pinSet&&!gateLeft()&&S.kid&&location.hash==='#parent'){cfAuth=true;syPinOk=false;S.pvPrev=S.pvLast||0;S.pvLast=Date.now();save();$('parentLocked').hidden=true;$('parentOpen').hidden=false;$('vidParentCard').hidden=true;renderParent();renderRewards();$('parentH').focus()}
+  else if(kdAway()&&!document.querySelector('.gate.show'))kdOpen();
+  else kdSeen();kdUI();showStreak();cfDot();
+  let g='';try{g=sessionStorage.getItem('plume-change')||'';sessionStorage.removeItem('plume-change')}catch(e){}if(g&&KD&&S.kid&&!document.querySelector('.gate.show')&&$('parentOpen').hidden){const h=$('hello');h.tabIndex=-1;h.focus({preventScroll:true})}}catch(e){}
 }
 </script>
 </body>
